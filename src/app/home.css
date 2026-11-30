@@ -74,12 +74,6 @@
   margin-left: 16px;
 }
 
-.home-hero__visual img {
-  min-height: 330px;
-  object-fit: cover;
-  object-position: left center;
-}
-
 .home-chaos-list {
   border-bottom: 1px solid var(--line);
 }
@@ -232,14 +226,6 @@ details[open] > summary > .disclosure-symbol::after {
   gap: 32px;
   align-items: center;
   padding-bottom: 40px;
-}
-
-.home-benefit:not(:first-child) .product-screen {
-  margin-top: 20px;
-}
-
-.home-benefit:last-child .product-screen {
-  width: min(100%, 220px);
 }
 
 .home-benefit .product-screen__bar {
@@ -651,16 +637,6 @@ details[open] > summary > .disclosure-symbol::after {
   .home-hero__visual {
     width: 100%;
     margin: 0;
-  }
-
-  .home-hero__visual img {
-    min-height: 0;
-    aspect-ratio: 1.95;
-    object-position: 35% center;
-  }
-
-  .home-hero__visual .product-screen__bar {
-    display: none;
   }
 
   .product-accordion {

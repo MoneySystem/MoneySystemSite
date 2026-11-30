@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 
 import { ArrowIcon } from "@/components/ArrowIcon";
+import { DashboardPreview, FinancePreview, OverviewPreview } from "@/components/DashboardPreview";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductAccordion } from "@/components/ProductAccordion";
 import { ProductScreen } from "@/components/ProductScreen";
@@ -9,12 +10,9 @@ import { SaleStory } from "@/components/SaleStory";
 import { getBlogPost } from "@/content/blog";
 import type { BlogPost } from "@/content/types";
 
-import dashboard from "../../public/images/ordem/painel.webp";
 import agenda from "../../public/images/ordem/agenda.webp";
 import dre from "../../public/images/ordem/dre.webp";
 import mobile from "../../public/images/ordem/mobile.webp";
-import accounts from "../../public/images/ordem/contas.webp";
-import indicators from "../../public/images/ordem/indicadores.webp";
 
 import "./home.css";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -69,7 +67,7 @@ const benefits = [
   {
     href: "/recursos/controle-financeiro",
     title: "Pare de descobrir cobranças quando já estão atrasadas.",
-    screen: { src: accounts, alt: "Filtros financeiros e aviso de contas pendentes no MoneySystem" },
+    preview: <FinancePreview />,
     text: "Você enxerga o que vence, o que entrou e o que ainda precisa da sua atenção.",
   },
   {
@@ -85,7 +83,7 @@ const benefits = [
   {
     href: "/recursos/clientes-e-vendas",
     title: "Tenha a empresa inteira no mesmo contexto.",
-    screen: { src: indicators, alt: "Indicadores de clientes, produtos, pedidos e faturamento do MoneySystem" },
+    preview: <OverviewPreview />,
     text: "Clientes, serviços, equipe, metas, comissões e histórico deixam de viver em ferramentas separadas.",
   },
 ];
@@ -249,14 +247,7 @@ export default function HomePage() {
               </ul>
             </div>
 
-            <ProductScreen
-              src={dashboard}
-              alt="Dashboard do MoneySystem com agenda, clientes, produtos, pedidos e indicadores financeiros"
-              sizes="(max-width: 820px) 94vw, (max-width: 1248px) 64vw, calc(50vw + 150px)"
-              preload
-              caption="A informação acompanha você onde o trabalho acontece."
-              className="home-hero__visual"
-            />
+            <DashboardPreview />
           </div>
         </section>
 
@@ -313,7 +304,7 @@ export default function HomePage() {
             />
             <div className="home-benefits__grid">
               {benefits.map((benefit) => (
-                <article className={`home-benefit${benefit.screen ? " home-benefit--screen" : ""}`} key={benefit.title}>
+                <article className="home-benefit" key={benefit.title}>
                   <div>
                     <h3><a href={benefit.href}>{benefit.title} <ArrowIcon /></a></h3>
                     <p>{benefit.text}</p>
@@ -321,9 +312,9 @@ export default function HomePage() {
                   {benefit.screen ? (
                     <ProductScreen
                       {...benefit.screen}
-                      sizes={benefit.screen.src === indicators ? "220px" : "(max-width: 720px) 92vw, 620px"}
+                      sizes="(max-width: 720px) 92vw, 680px"
                     />
-                  ) : null}
+                  ) : benefit.preview}
                 </article>
               ))}
             </div>
