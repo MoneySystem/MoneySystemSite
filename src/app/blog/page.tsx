@@ -108,12 +108,8 @@ export default function BlogPage() {
             </article>
 
             <div className="post-grid">
-              {posts.map((post, index) => (
+              {posts.map((post) => (
                 <article className="post-card" key={post.slug}>
-                  <div className="post-card__index">
-                    <span>{String(index + 2).padStart(2, "0")}</span>
-                    <small>{post.categories[0]}</small>
-                  </div>
                   <div className="article-tags">
                     {post.categories.map((category) => (
                       <span key={category}>{category}</span>

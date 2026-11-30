@@ -226,11 +226,6 @@
 }
 
 @media (max-width: 720px) {
-  :root {
-    --gutter: 16px;
-    --header-h: 64px;
-  }
-
   .site-header__inner {
     gap: 8px;
   }

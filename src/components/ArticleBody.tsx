@@ -1,10 +1,12 @@
 import type { ContentSection } from "@/content/types";
 
-export function ArticleBody({ sections }: { sections: ContentSection[] }) {
+export function ArticleBody({
+  sections, sectionIds,
+}: { sections: ContentSection[]; sectionIds?: string[] }) {
   return (
     <div className="article-body">
-      {sections.map((section) => (
-        <section key={section.heading}>
+      {sections.map((section, index) => (
+        <section key={section.heading} id={sectionIds?.[index]}>
           <h2>{section.heading}</h2>
           {section.paragraphs?.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>

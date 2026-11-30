@@ -113,6 +113,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         ]
       : []),
   ];
+  const sectionIds = visibleSections.map((_, index) => `secao-${index + 1}`);
   const howToSections = post.shortAnswer
     ? post.sections.filter((section) => section.numbered?.length)
     : [];
@@ -211,12 +212,17 @@ export default async function BlogPostPage({ params }: PageProps) {
           </header>
 
           <div className="container article-layout">
-            <div className="article-layout__aside" aria-hidden="true">
-              <span>MoneySystem</span>
-              <div />
-              <small>Gestão empresarial</small>
-            </div>
-            <ArticleBody sections={visibleSections} />
+            <nav className="article-layout__aside" aria-label="Índice do artigo">
+              <p>Neste artigo</p>
+              <ul>
+                {visibleSections.map(({ heading }, index) => (
+                  <li key={sectionIds[index]}>
+                    <a href={`#${sectionIds[index]}`}>{heading}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <ArticleBody sections={visibleSections} sectionIds={sectionIds} />
           </div>
         </article>
 

@@ -95,12 +95,11 @@ export default function SolutionsPage() {
               </p>
             </div>
             <div className="solution-directory__grid">
-              {allSolutions.map((solution, index) => (
+              {allSolutions.map((solution) => (
                 <Link
                   href={`/solucoes/${solution.slug}`}
                   key={solution.slug}
                 >
-                  <span>{String(index + 1).padStart(2, "0")}</span>
                   <h2>{solution.title}</h2>
                   <p>{solution.description}</p>
                   <small>

@@ -11,6 +11,7 @@ import { siteEntityGraph } from "@/lib/schema";
 import { absoluteUrl, SITE_NAME, SITE_URL } from "@/lib/site";
 
 import "./globals.css";
+import "./editorial.css";
 
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],

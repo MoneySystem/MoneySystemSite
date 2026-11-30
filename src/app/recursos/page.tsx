@@ -82,12 +82,11 @@ export default function ResourcesPage() {
               </p>
             </div>
             <div className="knowledge-card-grid">
-              {resources.map((resource, index) => (
+              {resources.map((resource) => (
                 <Link
                   href={`/recursos/${resource.slug}`}
                   key={resource.slug}
                 >
-                  <span>{String(index + 1).padStart(2, "0")}</span>
                   <p>{resource.eyebrow}</p>
                   <h2>{resource.title}</h2>
                   <small>

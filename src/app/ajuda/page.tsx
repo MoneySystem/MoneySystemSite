@@ -121,7 +121,7 @@ export default function HelpCenterPage() {
               </p>
             </div>
             <div className="category-grid">
-              {helpCategories.map((category, index) => {
+              {helpCategories.map((category) => {
                 const count = helpArticles.filter(
                   (article) => article.category === category.slug,
                 ).length;
@@ -131,12 +131,7 @@ export default function HelpCenterPage() {
                     href={`/ajuda/categoria/${category.slug}`}
                     key={category.slug}
                   >
-                    <div>
-                      <span>{String(index + 1).padStart(2, "0")}</span>
-                      <small>
-                        {count} {count === 1 ? "artigo" : "artigos"}
-                      </small>
-                    </div>
+                    <small>{count} {count === 1 ? "artigo" : "artigos"}</small>
                     <h3>{category.title}</h3>
                     <p>{category.description}</p>
                     <ArrowIcon />

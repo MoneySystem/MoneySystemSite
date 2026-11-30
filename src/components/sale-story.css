@@ -206,34 +206,17 @@
 
   [data-enhanced] .flow-intro,
   [data-enhanced] .flow-steps {
-    width: 44%;
+    padding-left: 19px;
+    border-left: 1px solid var(--dark-line);
   }
 
-  [data-enhanced] .flow-intro h2 {
-    font-size: clamp(2rem, 3.2vw, 3rem);
-  }
-
-  [data-enhanced] .flow-intro p {
-    margin-block: 12px 20px;
-  }
-
-  [data-enhanced] .flow-steps {
-    padding-left: 20px;
-  }
-
-  [data-enhanced] .flow-steps::before,
-  [data-enhanced] .flow-steps::after {
+  [data-enhanced] .flow-steps::before {
     position: absolute;
     inset-inline-start: 0;
     width: 1px;
-    height: var(--flow-steps-h);
-    background: var(--dark-line);
-    content: "";
-  }
-
-  [data-enhanced] .flow-steps::after {
     height: calc(var(--flow-steps-h) * var(--p, 0));
     background: var(--green);
+    content: "";
   }
 
   [data-enhanced] .flow-steps > li {

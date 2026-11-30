@@ -86,7 +86,7 @@ export default function CompanyPage() {
             </div>
             <div className="company-principles__grid">
               <article>
-                <span>01</span>
+
                 <h3>Reunião completa e sem custo.</h3>
                 <p>
                   A equipe apresenta o sistema de ponta a ponta, entende a
@@ -94,7 +94,7 @@ export default function CompanyPage() {
                 </p>
               </article>
               <article>
-                <span>02</span>
+
                 <h3>Migração sem custo adicional.</h3>
                 <p>
                   Na contratação, produtos, clientes e lançamentos financeiros
@@ -102,7 +102,7 @@ export default function CompanyPage() {
                 </p>
               </article>
               <article>
-                <span>03</span>
+
                 <h3>Suporte 100% humano.</h3>
                 <p>
                   O atendimento é feito por pessoas, com resposta em até 5
@@ -110,7 +110,7 @@ export default function CompanyPage() {
                 </p>
               </article>
               <article>
-                <span>04</span>
+
                 <h3>Conhecimento aberto.</h3>
                 <p>
                   Blog, guias e Central de Ajuda explicam gestão e uso do

@@ -61,17 +61,23 @@ export default async function SolutionPage({ params }: PageProps) {
                 { label: solution.title },
               ]}
             />
-            <p className="eyebrow eyebrow--bright">{solution.eyebrow}</p>
-            <h1>{solution.title}</h1>
-            <p>{solution.description}</p>
-            <a
-              className="button button--primary"
-              href={createWhatsAppUrl(message)}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Falar sobre minha empresa <ArrowIcon />
-            </a>
+            <div className="segment-hero__grid">
+              <div className="segment-hero__content">
+                <h1>{solution.title}</h1>
+                <p>{solution.description}</p>
+                <a
+                  className="button button--primary"
+                  href={createWhatsAppUrl(message)}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Falar sobre minha empresa <ArrowIcon />
+                </a>
+              </div>
+              <p className="asset-placeholder segment-hero__asset">
+                TODO-ASSET: captura do MoneySystem para este segmento
+              </p>
+            </div>
           </div>
         </header>
 
