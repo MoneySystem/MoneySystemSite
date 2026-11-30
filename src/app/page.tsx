@@ -53,7 +53,7 @@ const painPoints = [
   },
   {
     label: "Na decisão",
-    title: "A resposta existe — só está espalhada em lugares diferentes.",
+    title: "A resposta existe, só está espalhada em lugares diferentes.",
   },
 ];
 
@@ -88,11 +88,17 @@ const benefits = [
   },
 ];
 
+const annualBillingMonths = 10;
+const planPrice = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+  maximumFractionDigits: 0,
+});
+
 const plans = [
   {
     name: "Prata",
-    price: "R$ 240",
-    suffix: "/mês",
+    monthlyPrice: 190,
     description: "Para colocar os números e a rotina essencial em ordem.",
     features: [
       "DRE",
@@ -104,8 +110,7 @@ const plans = [
   },
   {
     name: "Ouro",
-    price: "R$ 360",
-    suffix: "/mês",
+    monthlyPrice: 290,
     description: "Para acompanhar a operação e emitir notas fiscais.",
     features: [
       "Tudo do plano Prata",
@@ -119,8 +124,7 @@ const plans = [
   },
   {
     name: "Diamante",
-    price: "R$ 850",
-    suffix: "/mês",
+    monthlyPrice: 790,
     description: "Para uma operação completa e uma equipe maior.",
     features: [
       "Tudo do plano Ouro",
@@ -133,8 +137,7 @@ const plans = [
   },
   {
     name: "Distribuidoras",
-    price: "R$ 1.580",
-    suffix: "/mês",
+    monthlyPrice: 1190,
     description: "Para rotas, frota e uma distribuição organizada.",
     features: [
       "Recursos do Diamante",
@@ -278,7 +281,7 @@ export default function HomePage() {
         <section className="home-product section">
           <div className="container">
             <SectionHeading
-              title="Abra o sistema e encontre respostas — não mais trabalho."
+              title="Abra o sistema e veja o que precisa da sua atenção."
               description={
                 <p>
                   A tela reúne o que mudou, o que ficou pendente e o que merece
@@ -354,7 +357,9 @@ export default function HomePage() {
                   O suporte é 100% humano e responde em até 5 minutos nos canais
                   e períodos informados pela equipe.
                 </p>
-                <p className="asset-placeholder">TODO-ASSET: foto e primeiro nome do suporte</p>
+                <a className="text-link home-migration__help" href="/ajuda">
+                  Consultar a Central de Ajuda <ArrowIcon />
+                </a>
               </article>
             </div>
             <WhatsAppCta
@@ -441,7 +446,14 @@ export default function HomePage() {
                 Ler a história da LunarFilm <ArrowIcon />
               </a>
             </div>
-            <p className="asset-placeholder">TODO-ASSET: foto da loja ou equipe da LunarFilm</p>
+            <div className="home-case__ledger">
+              <p>O que passou a ficar conectado</p>
+              <dl>
+                <div><dt>Clientes</dt><dd>Histórico de atendimento</dd></div>
+                <div><dt>Materiais</dt><dd>Movimentações de estoque</dd></div>
+                <div><dt>Serviços</dt><dd>Documentos e financeiro</dd></div>
+              </dl>
+            </div>
           </div>
         </section>
 
@@ -465,7 +477,7 @@ export default function HomePage() {
                   </div>
                   <div className="home-knowledge__meta">
                     {post && href !== "/erp" ? <span>{readingMinutes(post)} min de leitura</span> : null}
-                    <a className="text-link" href={href} aria-label={`${action} – ${title}`}><ArrowIcon /></a>
+                    <a className="text-link" href={href} aria-label={`${action}: ${title}`}><ArrowIcon /></a>
                   </div>
                 </article>
               ))}
@@ -484,6 +496,10 @@ export default function HomePage() {
                 </p>
               }
             />
+            <div className="pricing-annual">
+              <strong>2 meses grátis no anual</strong>
+              <p>Você tem 12 meses de acesso e paga o equivalente a 10 mensalidades.</p>
+            </div>
             <div className="pricing-grid">
               {plans.map((plan) => (
                 <article
@@ -498,10 +514,16 @@ export default function HomePage() {
                     {plan.mony ? <small>Inclui Mony</small> : null}
                   </div>
                   <p className="plan-card__description">{plan.description}</p>
-                  <p className="plan-card__price">
-                    <strong>{plan.price}</strong>
-                    <span>{plan.suffix}</span>
-                  </p>
+                  <div>
+                    <p className="plan-card__price">
+                      <strong>{planPrice.format(plan.monthlyPrice)}</strong>
+                      <span>/mês</span>
+                    </p>
+                    <p className="plan-card__annual">
+                      <strong>{planPrice.format(plan.monthlyPrice * annualBillingMonths)}</strong>
+                      <span>/ano</span>
+                    </p>
+                  </div>
                   <ul>
                     {plan.features.map((feature) => (
                       <li key={feature}>{feature}</li>
@@ -594,7 +616,7 @@ export default function HomePage() {
         data={combineSchemaGraphs(
           webPageSchema({
             path: "/",
-            name: "MoneySystem — O sistema que coloca sua empresa em ordem",
+            name: "MoneySystem, o sistema que coloca sua empresa em ordem",
             description:
               "ERP brasileiro para organizar financeiro, estoque, vendas, notas fiscais, serviços, clientes e equipe.",
           }),
@@ -626,13 +648,24 @@ export default function HomePage() {
               "Ordens de serviço e agenda",
               "Gestão de equipe",
             ],
-            offers: plans.map((plan) => ({
-              "@type": "Offer",
-              name: `Plano ${plan.name}`,
-              priceCurrency: "BRL",
-              price: plan.price.replace(/\D/g, ""),
-              url: absoluteUrl("/#planos"),
-            })),
+            offers: plans.flatMap(({ name, monthlyPrice }) => [
+              {
+                "@type": "Offer",
+                name: `Plano ${name}`,
+                description: "Assinatura mensal.",
+                priceCurrency: "BRL",
+                price: monthlyPrice,
+                url: absoluteUrl("/#planos"),
+              },
+              {
+                "@type": "Offer",
+                name: `Plano ${name} anual`,
+                description: "12 meses de acesso pelo preço de 10 mensalidades.",
+                priceCurrency: "BRL",
+                price: monthlyPrice * annualBillingMonths,
+                url: absoluteUrl("/#planos"),
+              },
+            ]),
           },
           faqSchema("/", faqs),
         )}

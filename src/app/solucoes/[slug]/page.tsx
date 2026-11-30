@@ -6,6 +6,7 @@ import { ArticleBody } from "@/components/ArticleBody";
 import { ArrowIcon } from "@/components/ArrowIcon";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
+import { SegmentPreview } from "@/components/SegmentPreview";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { WhatsAppCta } from "@/components/WhatsAppCta";
@@ -74,9 +75,7 @@ export default async function SolutionPage({ params }: PageProps) {
                   Falar sobre minha empresa <ArrowIcon />
                 </a>
               </div>
-              <p className="asset-placeholder segment-hero__asset">
-                TODO-ASSET: captura do MoneySystem para este segmento
-              </p>
+              <SegmentPreview slug={solution.slug} />
             </div>
           </div>
         </header>

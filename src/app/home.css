@@ -262,8 +262,9 @@ details[open] > summary > .disclosure-symbol::after {
   color: var(--ink-2);
 }
 
-.home-migration .asset-placeholder {
-  min-height: 56px;
+.home-migration__help {
+  margin-top: 12px;
+  font-size: var(--caption-size);
 }
 
 .home-segments__grid .section-heading {
@@ -301,6 +302,7 @@ details[open] > summary > .disclosure-symbol::after {
   display: flex;
   grid-column: span 2;
   flex-direction: column;
+  align-self: start;
   color: var(--ink-2);
   font-size: var(--caption-size);
 }
@@ -327,10 +329,39 @@ details[open] > summary > .disclosure-symbol::after {
   color: var(--ink-2);
 }
 
-.home-case .asset-placeholder {
+.home-case__ledger {
   grid-column: span 4;
-  min-height: 0;
-  aspect-ratio: 4 / 3;
+  align-self: center;
+}
+
+.home-case__ledger > p {
+  margin-bottom: 12px;
+  color: var(--ink-2);
+  font-size: var(--caption-size);
+  font-weight: 600;
+}
+
+.home-case__ledger dl {
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.home-case__ledger dl div {
+  display: grid;
+  grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
+  gap: 12px;
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+  font-size: var(--caption-size);
+}
+
+.home-case__ledger dt {
+  font-weight: 600;
+}
+
+.home-case__ledger dd {
+  margin: 0;
+  color: var(--ink-2);
 }
 
 .home-knowledge {
@@ -392,6 +423,26 @@ details[open] > summary > .disclosure-symbol::after {
 
 .pricing-section {
   border-top: 1px solid var(--line);
+}
+
+.pricing-annual {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 20px;
+  margin-bottom: 20px;
+  padding-block: 16px;
+  border-block: 1px solid var(--line);
+}
+
+.pricing-annual strong {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.pricing-annual p {
+  margin: 0;
+  color: var(--ink-2);
 }
 
 .pricing-grid {
@@ -466,6 +517,21 @@ details[open] > summary > .disclosure-symbol::after {
   font-weight: 560;
   letter-spacing: -.055em;
   line-height: 1;
+}
+
+.plan-card__annual {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 8px 0 0;
+  color: var(--ink-2);
+  font-size: var(--caption-size);
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-card__annual strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .plan-card ul {
@@ -605,10 +671,8 @@ details[open] > summary > .disclosure-symbol::after {
     grid-column: span 9;
   }
 
-  .home-case .asset-placeholder {
+  .home-case__ledger {
     grid-column: 4 / -1;
-    min-height: 96px;
-    aspect-ratio: auto;
   }
 }
 
@@ -698,7 +762,7 @@ details[open] > summary > .disclosure-symbol::after {
 
   .home-case__number,
   .home-case__content,
-  .home-case .asset-placeholder {
+  .home-case__ledger {
     grid-column: 1;
   }
 

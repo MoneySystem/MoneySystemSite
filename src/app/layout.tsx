@@ -55,7 +55,7 @@ oaiq("measure", "page_viewed", {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "MoneySystem — Sua empresa em ordem",
+    default: "MoneySystem | Sua empresa em ordem",
     template: "%s | MoneySystem",
   },
   description:
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "MoneySystem — Sua empresa em ordem",
+    title: "MoneySystem | Sua empresa em ordem",
     description:
       "Vendas, financeiro, estoque, notas fiscais e serviços em um só lugar.",
     images: [
@@ -83,13 +83,13 @@ export const metadata: Metadata = {
         url: absoluteUrl("/opengraph-image"),
         width: 1200,
         height: 630,
-        alt: "MoneySystem — Sua empresa em ordem",
+        alt: "MoneySystem | Sua empresa em ordem",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "MoneySystem — Sua empresa em ordem",
+    title: "MoneySystem | Sua empresa em ordem",
     description:
       "Vendas, financeiro, estoque, notas fiscais e serviços em um só lugar.",
     images: [absoluteUrl("/opengraph-image")],

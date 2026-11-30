@@ -337,22 +337,18 @@ table,
   gap: 32px;
 }
 
-.segment-hero__grid p:not(.asset-placeholder) {
+.segment-hero__content > p {
   max-width: 52ch;
   margin: 24px 0 0;
   color: var(--ink-2);
 }
 
-.segment-hero__asset {
-  min-height: min(28vw, 260px);
-}
-
-.solution-hero__screen figcaption,
-.segment-screen-note {
+.solution-hero .demo-segment figcaption,
+.solution-hero__mobile-note {
   color: var(--dark-ink-2);
 }
 
-.segment-screen-note {
+.solution-hero__mobile-note {
   margin: 8px 0 0;
   font-size: var(--caption-size);
 }
@@ -415,10 +411,6 @@ table,
   .segment-hero__grid,
   .article-layout {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .segment-hero__asset {
-    min-height: 96px;
   }
 
   .article-layout__aside {

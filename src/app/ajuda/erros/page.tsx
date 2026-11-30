@@ -10,7 +10,7 @@ import { helpErrors } from "@/content/help";
 import { collectionPageSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Erros frequentes — Central de Ajuda",
+  title: "Erros frequentes | Central de Ajuda",
   description:
     "Diagnóstico para rejeições fiscais, certificado digital, emissão de NF-e, estoque e tributação no MoneySystem.",
   alternates: { canonical: "/ajuda/erros" },
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export default function HelpErrorsPage() {
   const structuredData = collectionPageSchema({
     path: "/ajuda/erros",
-    name: "Erros frequentes — Central de Ajuda MoneySystem",
+    name: "Erros frequentes | Central de Ajuda MoneySystem",
     description:
       "Diagnóstico para rejeições fiscais, certificado digital, emissão de NF-e, estoque e tributação no MoneySystem.",
     breadcrumbs: [

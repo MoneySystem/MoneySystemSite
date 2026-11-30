@@ -26,7 +26,7 @@ export async function generateMetadata({
   if (!article) return {};
 
   return {
-    title: `${article.title} — Ajuda`,
+    title: `${article.title} | Ajuda`,
     description: article.summary,
     alternates: { canonical: `/ajuda/erros/${article.slug}` },
   };

@@ -33,7 +33,7 @@ export function Logo({
     <a
       className={`brand-logo ${className}`.trim()}
       href={href}
-      aria-label="MoneySystem — página inicial"
+      aria-label="MoneySystem, página inicial"
     >
       {image}
     </a>

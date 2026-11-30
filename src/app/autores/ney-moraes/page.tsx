@@ -12,7 +12,7 @@ import { personProfileSchema } from "@/lib/schema";
 const path = "/autores/ney-moraes";
 
 export const metadata: Metadata = {
-  title: "Ney Moraes — autor no Blog MoneySystem",
+  title: "Ney Moraes | autor no Blog MoneySystem",
   description:
     "Artigos de Ney Moraes sobre gestão empresarial, financeiro, ERP e o mercado de películas no Blog MoneySystem.",
   alternates: { canonical: path },

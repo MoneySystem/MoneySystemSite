@@ -4,8 +4,7 @@ import Link from "next/link";
 import { ArrowIcon } from "@/components/ArrowIcon";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
-import { ProductScreen } from "@/components/ProductScreen";
-import dashboard from "../../../../public/images/ordem/painel.webp";
+import { SegmentPreview } from "@/components/SegmentPreview";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -123,15 +122,9 @@ export default function AutomotiveSolutionPage() {
                   <li>Resposta humana em até 5 min</li>
                 </ul>
               </div>
-              <div className="solution-hero__screen">
-                <ProductScreen
-                  src={dashboard}
-                  alt="Tela real do painel do MoneySystem com atalhos, agenda e indicadores"
-                  sizes="(max-width: 920px) 94vw, 52vw"
-                  preload
-                  caption="Acompanhe a operação também pelo celular."
-                />
-                <p className="segment-screen-note">TODO-ASSET: captura da agenda e da ordem de serviço automotiva</p>
+              <div>
+                <SegmentPreview slug="automotivo" />
+                <p className="solution-hero__mobile-note">Acompanhe a operação também pelo celular.</p>
               </div>
             </div>
           </div>

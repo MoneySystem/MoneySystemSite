@@ -13,7 +13,7 @@ const movements = [
   { date: "09/12", title: "Serviços", status: "A vencer", amount: "R$\u00a0450,00" },
 ];
 
-function DashboardBar({ label }: { label: string }) {
+export function DashboardBar({ label }: { label: string }) {
   return (
     <div className="demo-screen__top">
       <span className="demo-screen__dots" aria-hidden="true"><i /><i /><i /></span>

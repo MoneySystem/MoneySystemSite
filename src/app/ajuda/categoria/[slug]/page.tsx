@@ -30,7 +30,7 @@ export async function generateMetadata({
   if (!category) return {};
 
   return {
-    title: `${category.title} — Central de Ajuda`,
+    title: `${category.title} | Central de Ajuda`,
     description: category.description,
     alternates: { canonical: `/ajuda/categoria/${category.slug}` },
   };
@@ -44,7 +44,7 @@ export default async function HelpCategoryPage({ params }: PageProps) {
   const path = `/ajuda/categoria/${category.slug}`;
   const structuredData = collectionPageSchema({
     path,
-    name: `${category.title} — Central de Ajuda MoneySystem`,
+    name: `${category.title} | Central de Ajuda MoneySystem`,
     description: category.description,
     breadcrumbs: [
       { name: "Início", path: "/" },
