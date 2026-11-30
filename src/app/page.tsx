@@ -5,6 +5,7 @@ import { ArrowIcon } from "@/components/ArrowIcon";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductAccordion } from "@/components/ProductAccordion";
 import { ProductScreen } from "@/components/ProductScreen";
+import { SaleStory } from "@/components/SaleStory";
 import { getBlogPost } from "@/content/blog";
 import type { BlogPost } from "@/content/types";
 
@@ -56,14 +57,6 @@ const painPoints = [
     label: "Na decisão",
     title: "A resposta existe — só está espalhada em lugares diferentes.",
   },
-];
-
-const connectedFlow = [
-  ["01", "A venda acontece"],
-  ["02", "O estoque acompanha"],
-  ["03", "A nota fica no fluxo"],
-  ["04", "O recebimento não some"],
-  ["05", "O resultado aparece"],
 ];
 
 const benefits = [
@@ -289,27 +282,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="home-flow section" id="como-funciona">
-          <div className="container">
-            <SectionHeading
-              title="Você registra uma vez. O restante deixa de se perder pelo caminho."
-              description={
-                <p>
-                  Uma parte da empresa atualiza a próxima. Menos repetição,
-                  menos conferência e uma visão mais clara do resultado.
-                </p>
-              }
-            />
-            <div className="home-flow__line" aria-label="Fluxo conectado da operação">
-              {connectedFlow.map(([number, title]) => (
-                <article className="home-flow__step" key={title}>
-                  <span>{number}</span>
-                  <h3>{title}</h3>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+        <SaleStory />
 
         <section className="home-product section">
           <div className="container">
