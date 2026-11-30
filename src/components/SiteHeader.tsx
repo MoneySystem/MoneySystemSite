@@ -1,5 +1,6 @@
 import { ArrowIcon } from "@/components/ArrowIcon";
 import { Logo } from "@/components/Logo";
+import { MobileMenu } from "@/components/MobileMenu";
 import { WhatsAppCta } from "@/components/WhatsAppCta";
 import {
   HOME_WHATSAPP_MESSAGE,
@@ -11,7 +12,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <Logo priority />
+        <Logo />
 
         <nav className="site-header__nav" aria-label="Navegação principal">
           {NAVIGATION.map((item) => (
@@ -27,7 +28,7 @@ export function SiteHeader() {
           </a>
           <WhatsAppCta
             message={HOME_WHATSAPP_MESSAGE}
-            className="button button--header"
+            className="button button--primary button--header"
           >
             Falar com especialista
           </WhatsAppCta>
@@ -35,16 +36,12 @@ export function SiteHeader() {
 
         <WhatsAppCta
           message={HOME_WHATSAPP_MESSAGE}
-          className="button site-header__mobile-cta"
+          className="button button--primary site-header__mobile-cta"
         >
           Falar agora
         </WhatsAppCta>
 
-        <details className="mobile-menu">
-          <summary aria-label="Abrir menu">
-            <span />
-            <span />
-          </summary>
+        <MobileMenu>
           <div className="mobile-menu__panel">
             <nav aria-label="Navegação móvel">
               {NAVIGATION.map((item) => (
@@ -64,7 +61,7 @@ export function SiteHeader() {
               Falar com especialista
             </WhatsAppCta>
           </div>
-        </details>
+        </MobileMenu>
       </div>
     </header>
   );
