@@ -1,9 +1,21 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- Native links keep the static marketing page free of client-side navigation work. */
 import type { Metadata } from "next";
-import Image from "next/image";
 
 import { ArrowIcon } from "@/components/ArrowIcon";
 import { JsonLd } from "@/components/JsonLd";
+import { ProductAccordion } from "@/components/ProductAccordion";
+import { ProductScreen } from "@/components/ProductScreen";
+import { getBlogPost } from "@/content/blog";
+import type { BlogPost } from "@/content/types";
+
+import dashboard from "../../public/images/ordem/painel.webp";
+import agenda from "../../public/images/ordem/agenda.webp";
+import dre from "../../public/images/ordem/dre.webp";
+import mobile from "../../public/images/ordem/mobile.webp";
+import accounts from "../../public/images/ordem/contas.webp";
+import indicators from "../../public/images/ordem/indicadores.webp";
+
+import "./home.css";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -56,33 +68,31 @@ const connectedFlow = [
 
 const benefits = [
   {
-    number: "01",
     href: "/recursos/fluxo-de-caixa-e-dre",
     title: "Saiba exatamente quanto sobra no fim do mês.",
+    screen: { src: dre, alt: "DRE do MoneySystem com faturamento, despesas e evolução mensal" },
     text: "Entradas, saídas, contas e DRE ficam claras sem você remontar a empresa em uma planilha.",
   },
   {
-    number: "02",
     href: "/recursos/controle-financeiro",
     title: "Pare de descobrir cobranças quando já estão atrasadas.",
+    screen: { src: accounts, alt: "Filtros financeiros e aviso de contas pendentes no MoneySystem" },
     text: "Você enxerga o que vence, o que entrou e o que ainda precisa da sua atenção.",
   },
   {
-    number: "03",
     href: "/recursos/controle-de-estoque",
     title: "Descubra antes quando o estoque está acabando.",
     text: "Acompanhe movimentações e disponibilidade antes que a falta interrompa uma venda ou serviço.",
   },
   {
-    number: "04",
     href: "/recursos/emissao-de-nota-fiscal",
     title: "Emita a nota sem refazer o trabalho da venda.",
     text: "Pedido, faturamento e emissão fiscal continuam no mesmo caminho, com menos conferência manual.",
   },
   {
-    number: "05",
     href: "/recursos/clientes-e-vendas",
     title: "Tenha a empresa inteira no mesmo contexto.",
+    screen: { src: indicators, alt: "Indicadores de clientes, produtos, pedidos e faturamento do MoneySystem" },
     text: "Clientes, serviços, equipe, metas, comissões e histórico deixam de viver em ferramentas separadas.",
   },
 ];
@@ -90,7 +100,7 @@ const benefits = [
 const plans = [
   {
     name: "Prata",
-    price: "R$ 240",
+    price: "R$ 240",
     suffix: "/mês",
     description: "Para colocar os números e a rotina essencial em ordem.",
     features: [
@@ -103,7 +113,7 @@ const plans = [
   },
   {
     name: "Ouro",
-    price: "R$ 360",
+    price: "R$ 360",
     suffix: "/mês",
     description: "Para acompanhar a operação e emitir notas fiscais.",
     features: [
@@ -118,7 +128,7 @@ const plans = [
   },
   {
     name: "Diamante",
-    price: "R$ 850",
+    price: "R$ 850",
     suffix: "/mês",
     description: "Para uma operação completa e uma equipe maior.",
     features: [
@@ -132,7 +142,7 @@ const plans = [
   },
   {
     name: "Distribuidoras",
-    price: "R$ 1.580",
+    price: "R$ 1.580",
     suffix: "/mês",
     description: "Para rotas, frota e uma distribuição organizada.",
     features: [
@@ -179,15 +189,46 @@ const faqs = [
   },
 ];
 
+const productItems = [
+  {
+    title: "Comece o dia sabendo onde olhar.",
+    description: "Agenda, números e pendências aparecem na mesma visão.",
+    screen: <ProductScreen src={agenda} alt="Detalhe da tela real do MoneySystem com a agenda da operação" sizes="(max-width: 820px) 92vw, 650px" />,
+  },
+  {
+    title: "Entenda a empresa sem montar relatório.",
+    description: "Financeiro, vendas e operação permanecem conectados.",
+    screen: <ProductScreen src={dre} alt="DRE do MoneySystem com indicadores e curva mensal" sizes="(max-width: 820px) 92vw, 650px" />,
+  },
+  {
+    title: "Leve a informação com você.",
+    description: "A mesma rotina pode ser acompanhada no computador e no celular.",
+    screen: <ProductScreen src={mobile} alt="Painel real do MoneySystem no celular, com atalhos e indicadores" sizes="240px" className="product-screen--mobile" />,
+  },
+];
+
+const guides = [
+  { title: "O que é um ERP e como funciona?", action: "Ler a explicação", href: "/erp", post: getBlogPost("o-que-e-erp") },
+  { title: "Como organizar uma empresa?", action: "Ver o passo a passo", href: "/blog/como-organizar-uma-empresa", post: getBlogPost("como-organizar-uma-empresa") },
+  { title: "Como escolher um ERP?", action: "Comparar com segurança", href: "/blog/como-escolher-um-erp", post: getBlogPost("como-escolher-um-erp") },
+];
+
+function readingMinutes(post: BlogPost) {
+  const text = post.sections.flatMap(({ heading, paragraphs, bullets, numbered, note }) => [
+    heading, ...(paragraphs ?? []), ...(bullets ?? []), ...(numbered ?? []), note ?? "",
+  ]).join(" ").trim();
+  return Math.max(1, Math.ceil(text.split(/\s+/).length / 220));
+}
+
 export default function HomePage() {
   return (
     <>
       <SiteHeader />
-      <main id="conteudo">
+      <main id="conteudo" className="home">
         <section className="home-hero">
           <div className="container home-hero__grid">
             <div className="home-hero__content">
-              <p className="eyebrow">O sistema que coloca sua empresa em ordem</p>
+              <p className="home-hero__intro">O sistema que coloca sua empresa em ordem</p>
               <h1>Sua empresa não precisa morar na sua cabeça.</h1>
               <p className="home-hero__lead">
                 O MoneySystem organiza a operação e mostra o que precisa da sua
@@ -197,12 +238,12 @@ export default function HomePage() {
               <div className="button-row">
                 <WhatsAppCta
                   message={HOME_WHATSAPP_MESSAGE}
-                  className="button button--primary button--hero"
+                  className="button button--primary"
                 >
                   Quero minha empresa em ordem
                 </WhatsAppCta>
                 <a
-                  className="button button--soft"
+                  className="button button--secondary"
                   href="#como-funciona"
                 >
                   Entender como funciona <ArrowIcon direction="down" />
@@ -215,53 +256,20 @@ export default function HomePage() {
               </ul>
             </div>
 
-            <div className="home-hero__visual" aria-label="MoneySystem em uso">
-              <div className="home-stage-glow home-stage-glow--blue" aria-hidden="true" />
-              <div
-                className="home-stage-glow home-stage-glow--purple"
-                aria-hidden="true"
-              />
-              <figure className="home-product-stage">
-                <div className="home-product-stage__top">
-                  <span>
-                    <i aria-hidden="true" />
-                    Tela real do MoneySystem
-                  </span>
-                  <span>Computador + celular</span>
-                </div>
-                <Image
-                  src="/images/dashboard-devices.png"
-                  alt="MoneySystem aberto em um notebook e em um celular, mostrando a visão geral de clientes, produtos, serviços, vendas e financeiro"
-                  width={962}
-                  height={698}
-                  sizes="(max-width: 900px) 94vw, 56vw"
-                />
-                <figcaption>
-                  A informação acompanha você onde o trabalho acontece.
-                </figcaption>
-              </figure>
-              <div className="home-stage-note home-stage-note--top">
-                <span aria-hidden="true" />
-                <div>
-                  <small>Em poucos segundos</small>
-                  <strong>Veja o que pede atenção hoje</strong>
-                </div>
-              </div>
-              <div className="home-stage-note home-stage-note--bottom">
-                <span aria-hidden="true" />
-                <div>
-                  <small>Uma única operação</small>
-                  <strong>Tudo conversa no mesmo lugar</strong>
-                </div>
-              </div>
-            </div>
+            <ProductScreen
+              src={dashboard}
+              alt="Dashboard do MoneySystem com agenda, clientes, produtos, pedidos e indicadores financeiros"
+              sizes="(max-width: 820px) 94vw, (max-width: 1248px) 64vw, calc(50vw + 150px)"
+              preload
+              caption="A informação acompanha você onde o trabalho acontece."
+              className="home-hero__visual"
+            />
           </div>
         </section>
 
         <section className="home-problem section">
           <div className="container home-problem__grid">
             <SectionHeading
-              eyebrow="A rotina real de quem empreende"
               title="O problema não é falta de esforço. É informação espalhada."
               description={
                 <p>
@@ -271,13 +279,10 @@ export default function HomePage() {
               }
             />
             <div className="home-chaos-list">
-              {painPoints.map((item, index) => (
-                <article className="home-chaos-item home-reveal" key={item.title}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <div>
-                    <small>{item.label}</small>
-                    <h3>{item.title}</h3>
-                  </div>
+              {painPoints.map((item) => (
+                <article className="home-chaos-item" key={item.title}>
+                  <p>{item.label}</p>
+                  <h3>{item.title}</h3>
                 </article>
               ))}
             </div>
@@ -287,7 +292,6 @@ export default function HomePage() {
         <section className="home-flow section" id="como-funciona">
           <div className="container">
             <SectionHeading
-              eyebrow="Quando a informação se encontra"
               title="Você registra uma vez. O restante deixa de se perder pelo caminho."
               description={
                 <p>
@@ -298,7 +302,7 @@ export default function HomePage() {
             />
             <div className="home-flow__line" aria-label="Fluxo conectado da operação">
               {connectedFlow.map(([number, title]) => (
-                <article className="home-flow__step home-reveal" key={title}>
+                <article className="home-flow__step" key={title}>
                   <span>{number}</span>
                   <h3>{title}</h3>
                 </article>
@@ -310,7 +314,6 @@ export default function HomePage() {
         <section className="home-product section">
           <div className="container">
             <SectionHeading
-              eyebrow="O MoneySystem por dentro"
               title="Abra o sistema e encontre respostas — não mais trabalho."
               description={
                 <p>
@@ -319,58 +322,14 @@ export default function HomePage() {
                 </p>
               }
             />
-            <div className="home-product__story">
-              <figure className="home-product__focus">
-                <div className="home-product__crop">
-                  <Image
-                    src="/images/dashboard-devices.png"
-                    alt="Detalhe da tela real do MoneySystem com agenda e indicadores da operação"
-                    width={962}
-                    height={698}
-                    loading="lazy"
-                    sizes="(max-width: 900px) 92vw, 58vw"
-                  />
-                </div>
-                <figcaption>Tela real do produto, sem ilustração genérica.</figcaption>
-              </figure>
-              <ol className="home-product__answers">
-                <li className="home-reveal">
-                  <span>01</span>
-                  <div>
-                    <h3>Comece o dia sabendo onde olhar.</h3>
-                    <p>
-                      Agenda, números e pendências aparecem na mesma visão.
-                    </p>
-                  </div>
-                </li>
-                <li className="home-reveal">
-                  <span>02</span>
-                  <div>
-                    <h3>Entenda a empresa sem montar relatório.</h3>
-                    <p>
-                      Financeiro, vendas e operação permanecem conectados.
-                    </p>
-                  </div>
-                </li>
-                <li className="home-reveal">
-                  <span>03</span>
-                  <div>
-                    <h3>Leve a informação com você.</h3>
-                    <p>
-                      A mesma rotina pode ser acompanhada no computador e no
-                      celular.
-                    </p>
-                  </div>
-                </li>
-              </ol>
-            </div>
+            <ProductAccordion items={productItems} />
+            <p className="home-product__caption">Tela real do produto, sem ilustração genérica.</p>
           </div>
         </section>
 
         <section className="home-benefits section" id="recursos">
           <div className="container">
             <SectionHeading
-              eyebrow="O que muda na prática"
               title="Menos dúvida no dia. Mais controle no fim do mês."
               description={
                 <p>
@@ -381,15 +340,18 @@ export default function HomePage() {
             />
             <div className="home-benefits__grid">
               {benefits.map((benefit) => (
-                <a
-                  className="home-benefit home-reveal"
-                  href={benefit.href}
-                  key={benefit.title}
-                >
-                  <span>{benefit.number}</span>
-                  <h3>{benefit.title}</h3>
-                  <p>{benefit.text}</p>
-                </a>
+                <article className={`home-benefit${benefit.screen ? " home-benefit--screen" : ""}`} key={benefit.title}>
+                  <div>
+                    <h3><a href={benefit.href}>{benefit.title} <ArrowIcon /></a></h3>
+                    <p>{benefit.text}</p>
+                  </div>
+                  {benefit.screen ? (
+                    <ProductScreen
+                      {...benefit.screen}
+                      sizes={benefit.screen.src === indicators ? "220px" : "(max-width: 720px) 92vw, 620px"}
+                    />
+                  ) : null}
+                </article>
               ))}
             </div>
             <a className="text-link home-benefits__more" href="/recursos">
@@ -401,7 +363,6 @@ export default function HomePage() {
         <section className="home-migration section">
           <div className="container">
             <div className="home-migration__intro">
-              <p className="eyebrow">Troca sem recomeço</p>
               <h2>Você muda de sistema. Seus dados e sua história vêm junto.</h2>
               <p>
                 Nossa equipe prepara a mudança com você para a empresa continuar
@@ -409,29 +370,27 @@ export default function HomePage() {
               </p>
             </div>
             <div className="home-migration__steps">
-              <article className="home-reveal">
-                <span>01</span>
+              <article>
                 <h3>Conhecemos sua operação.</h3>
                 <p>
                   Uma reunião completa e sem custo apresenta o sistema de ponta
                   a ponta e responde às suas dúvidas.
                 </p>
               </article>
-              <article className="home-reveal">
-                <span>02</span>
+              <article>
                 <h3>Levamos o que já é seu.</h3>
                 <p>
                   Na contratação, transferimos produtos, clientes e lançamentos
                   financeiros sem custo adicional.
                 </p>
               </article>
-              <article className="home-reveal">
-                <span>03</span>
+              <article>
                 <h3>Você fala com uma pessoa.</h3>
                 <p>
                   O suporte é 100% humano e responde em até 5 minutos nos canais
                   e períodos informados pela equipe.
                 </p>
+                <p className="asset-placeholder">TODO-ASSET: foto e primeiro nome do suporte</p>
               </article>
             </div>
             <WhatsAppCta
@@ -446,7 +405,6 @@ export default function HomePage() {
         <section className="home-segments section">
           <div className="container home-segments__grid">
             <SectionHeading
-              eyebrow="Feito para operações reais"
               title="Sua empresa tem um jeito próprio de funcionar. O sistema acompanha."
               description={
                 <p>
@@ -462,7 +420,6 @@ export default function HomePage() {
                   label: "Automotivo",
                   href: "/solucoes/automotivo",
                   description: "Oficinas, autopeças, películas e PPF",
-                  featured: true,
                 },
                 {
                   label: "Gráficas",
@@ -489,23 +446,11 @@ export default function HomePage() {
                   href: "/solucoes",
                   description: "Veja todas as soluções",
                 },
-              ].map((segment, index) => (
-                <a
-                  className={`home-segment${segment.featured ? " home-segment--featured" : ""}`}
-                  href={segment.href}
-                  key={segment.label}
-                >
-                  <span>
-                    <strong>{segment.label}</strong>
-                    <small>{segment.description}</small>
-                  </span>
-                  {segment.featured ? (
-                    <ArrowIcon />
-                  ) : (
-                    <span className="home-segment__number">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  )}
+              ].map((segment) => (
+                <a className="home-segment" href={segment.href} key={segment.label}>
+                  <h3>{segment.label}</h3>
+                  <p>{segment.description}</p>
+                  <ArrowIcon />
                 </a>
               ))}
             </div>
@@ -517,7 +462,6 @@ export default function HomePage() {
               <span>anos de história</span>
             </div>
             <div className="home-case__content">
-              <p className="eyebrow">Uma empresa real, uma mudança consciente</p>
               <h2>
                 A LunarFilm modernizou a gestão sem ignorar a experiência
                 construída no mercado.
@@ -533,14 +477,14 @@ export default function HomePage() {
                 Ler a história da LunarFilm <ArrowIcon />
               </a>
             </div>
+            <p className="asset-placeholder">TODO-ASSET: foto da loja ou equipe da LunarFilm</p>
           </div>
         </section>
 
-        <section className="knowledge-links section section--warm">
+        <section className="home-knowledge section">
           <div className="container">
             <div className="knowledge-section-heading">
               <div>
-                <p className="eyebrow">Entenda antes de decidir</p>
                 <h2>Conhecimento para escolher um sistema com clareza.</h2>
               </div>
               <p>
@@ -548,36 +492,26 @@ export default function HomePage() {
                 precisam continuar conectados.
               </p>
             </div>
-            <div className="knowledge-links__grid">
-              <a href="/erp">
-                <p className="eyebrow">Guia principal</p>
-                <h2>O que é um ERP e como funciona?</h2>
-                <span>
-                  Ler a explicação <ArrowIcon />
-                </span>
-              </a>
-              <a href="/blog/como-organizar-uma-empresa">
-                <p className="eyebrow">Gestão na prática</p>
-                <h2>Como organizar uma empresa?</h2>
-                <span>
-                  Ver o passo a passo <ArrowIcon />
-                </span>
-              </a>
-              <a href="/blog/como-escolher-um-erp">
-                <p className="eyebrow">Critérios de escolha</p>
-                <h2>Como escolher um ERP?</h2>
-                <span>
-                  Comparar com segurança <ArrowIcon />
-                </span>
-              </a>
+            <div className="home-knowledge__list">
+              {guides.map(({ title, action, href, post }) => (
+                <article key={href}>
+                  <div>
+                    <h2><a href={href}>{title}</a></h2>
+                    <p>{post?.excerpt}</p>
+                  </div>
+                  <div className="home-knowledge__meta">
+                    {post && href !== "/erp" ? <span>{readingMinutes(post)} min de leitura</span> : null}
+                    <a className="text-link" href={href} aria-label={`${action} – ${title}`}><ArrowIcon /></a>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
-        <section className="pricing-section pricing-section--premium section" id="planos">
+        <section className="pricing-section section" id="planos">
           <div className="container">
             <SectionHeading
-              eyebrow="Planos claros"
               title="Escolha pelo momento da sua empresa."
               description={
                 <p>
@@ -625,7 +559,7 @@ export default function HomePage() {
               ))}
               <article className="plan-card plan-card--custom">
                 <div>
-                  <p className="eyebrow">Projeto customizado</p>
+                  <p className="plan-card__project-label">Projeto customizado</p>
                   <h3>Quando a operação precisa de uma configuração própria.</h3>
                   <p>
                     Funcionalidades exclusivas, infraestrutura dedicada,
@@ -650,7 +584,6 @@ export default function HomePage() {
         <section className="faq-section section">
           <div className="container faq-section__grid">
             <SectionHeading
-              eyebrow="Antes de conversar"
               title="Respostas diretas. Sem letra pequena."
               description={
                 <p>
@@ -664,7 +597,7 @@ export default function HomePage() {
                 <details key={faq.question}>
                   <summary>
                     <span>{faq.question}</span>
-                    <span aria-hidden="true">+</span>
+                    <span className="disclosure-symbol" aria-hidden="true" />
                   </summary>
                   <p>{faq.answer}</p>
                 </details>
@@ -675,23 +608,19 @@ export default function HomePage() {
 
         <section className="home-final section">
           <div className="container home-final__inner">
-            <p className="eyebrow eyebrow--bright">O próximo passo é uma conversa</p>
-            <h2>Você cuida do negócio. O MoneySystem coloca a rotina em ordem.</h2>
-            <p>
-              Conheça o sistema, tire suas dúvidas e veja como mudar sem
-              recadastrar tudo.
-            </p>
-            <WhatsAppCta
-              message={HOME_WHATSAPP_MESSAGE}
-              className="button button--light button--hero"
-            >
-              Quero conhecer o MoneySystem
-            </WhatsAppCta>
-            <ul aria-label="Condições do atendimento">
-              <li>Reunião sem custo</li>
-              <li>Atendimento humano</li>
-              <li>Resposta em até 5 minutos</li>
-            </ul>
+            <div>
+              <h2>Você cuida do negócio. O MoneySystem coloca a rotina em ordem.</h2>
+              <p>Conheça o sistema, tire suas dúvidas e veja como mudar sem recadastrar tudo.</p>
+              <WhatsAppCta message={HOME_WHATSAPP_MESSAGE}>
+                Quero conhecer o MoneySystem
+              </WhatsAppCta>
+              <p className="home-final__proof">Reunião sem custo · Atendimento humano</p>
+            </div>
+            <figure className="home-conversation">
+              <figcaption>WhatsApp</figcaption>
+              <blockquote><p>{HOME_WHATSAPP_MESSAGE}</p></blockquote>
+              <p>Resposta humana em até 5 min nos canais e períodos informados.</p>
+            </figure>
           </div>
         </section>
       </main>
