@@ -73,7 +73,7 @@
   width: 12px;
   height: 12px;
   border: 2px solid var(--demo-mint-ink);
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   transform: rotate(45deg);
 }
 
@@ -219,7 +219,7 @@
 .demo-chart i {
   width: 15%;
   height: var(--bar-height);
-  border-radius: 4px 4px 0 0;
+  border-radius: 6px 6px 0 0;
   background: #7099ed;
 }
 
@@ -361,5 +361,12 @@
 
   .demo-dashboard__activity {
     display: none;
+  }
+}
+
+
+@media (min-width: 821px) {
+  .demo-dashboard__main {
+    padding-right: 80px;
   }
 }

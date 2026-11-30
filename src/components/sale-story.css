@@ -206,6 +206,18 @@
 
   [data-enhanced] .flow-intro,
   [data-enhanced] .flow-steps {
+    width: 44%;
+  }
+
+  [data-enhanced] .flow-intro h2 {
+    font-size: clamp(2rem, 3.2vw, 3rem);
+  }
+
+  [data-enhanced] .flow-intro p {
+    margin-block: 12px 20px;
+  }
+
+  [data-enhanced] .flow-steps {
     padding-left: 19px;
     border-left: 1px solid var(--dark-line);
   }

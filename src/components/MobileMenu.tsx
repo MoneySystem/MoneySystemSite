@@ -19,10 +19,10 @@ export function MobileMenu({ children }: { children: ReactNode }) {
         }
 
         if (event.key !== "Tab") return;
-        const lastLink = menu.querySelector("a:last-child:is(.button)");
+        const lastLink = menu.querySelector<HTMLAnchorElement>(".mobile-menu__panel > a:last-child");
         if (event.shiftKey && event.target === toggle.current) {
           event.preventDefault();
-          (lastLink as HTMLElement | null)?.focus();
+          lastLink?.focus();
         } else if (!event.shiftKey && event.target === lastLink) {
           event.preventDefault();
           toggle.current?.focus();

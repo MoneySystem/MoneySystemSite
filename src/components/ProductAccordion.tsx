@@ -21,7 +21,8 @@ export function ProductAccordion({ items }: { items: Item[] }) {
       default: return;
     }
     event.preventDefault();
-    document.getElementById(`product-trigger-${next}`)?.focus();
+    event.currentTarget.closest(".product-accordion")
+      ?.querySelector<HTMLButtonElement>(`#product-trigger-${next}`)?.focus();
   }
 
   return (
@@ -33,6 +34,7 @@ export function ProductAccordion({ items }: { items: Item[] }) {
               type="button"
               id={`product-trigger-${index}`}
               aria-expanded={active === index}
+              aria-disabled={active === index ? true : undefined}
               aria-controls={`product-panel-${index}`}
               onClick={() => setActive(index)}
               onKeyDown={(event) => moveFocus(event, index)}
