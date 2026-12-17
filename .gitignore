@@ -42,3 +42,13 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+
+# playwright / lighthouse ci
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/.lighthouseci/
+
+# GIFs e vídeos gerados
+video/out/
