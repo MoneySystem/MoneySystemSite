@@ -29,12 +29,25 @@ type FieldErrors = Partial<
   >
 >;
 
-type FormState = {
-  nome: string;
-  whatsapp: string;
-  possuiFiliais: boolean | null;
-  desejaEmitirNota: boolean | null;
+type Step = "contact" | "details";
+
+type LeadApiResult = {
+  ok?: boolean;
+  whatsappUrl?: string;
+  leadId?: string;
+  submissionId?: string;
+  errors?: FieldErrors;
 };
+
+type AdLeadFormProps = {
+  /** `Ref` do WhatsApp e coluna `origem` da planilha (ex.: "ad-oficinas-form"). */
+  origem?: string;
+  /** Horário/tempo de resposta, só quando o time tiver fornecido. */
+  supportNote?: string | null;
+};
+
+const GENERIC_ERROR =
+  "Não conseguimos enviar seus dados agora. Confira sua conexão e tente novamente.";
 
 function maskWhatsApp(value: string) {
   let digits = value.replace(/\D/g, "");
@@ -77,115 +90,181 @@ function collectAttribution() {
   return attribution;
 }
 
-export function AdLeadForm() {
-  const [form, setForm] = useState<FormState>({
-    nome: "",
-    whatsapp: "",
-    possuiFiliais: null,
-    desejaEmitirNota: null,
+async function postLead(body: Record<string, unknown>) {
+  const response = await fetch("/api/leads", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
   });
-  const [errors, setErrors] = useState<FieldErrors>({});
-  const [status, setStatus] = useState<"idle" | "submitting" | "success">(
-    "idle",
+  const result = (await response.json().catch(() => null)) as
+    | LeadApiResult
+    | null;
+
+  return { response, result };
+}
+
+function ProgressIndicator({ step }: { step: 1 | 2 }) {
+  return (
+    <div className="lead-progress">
+      <p className="lead-form__step">
+        <span>Passo {step} de 2</span>
+        <span>{step === 1 ? "Reunião sem custo" : "Opcional"}</span>
+      </p>
+      <div
+        className="lead-progress__track"
+        role="progressbar"
+        aria-label="Progresso do formulário"
+        aria-valuemin={1}
+        aria-valuemax={2}
+        aria-valuenow={step}
+        aria-valuetext={`Passo ${step} de 2`}
+      >
+        <span data-step={step} />
+      </div>
+    </div>
   );
-  const [successUrl, setSuccessUrl] = useState("");
+}
+
+function ChoiceField({
+  name,
+  legend,
+  value,
+  onChange,
+  error,
+  errorId,
+}: {
+  name: "possuiFiliais" | "desejaEmitirNota";
+  legend: string;
+  value: boolean | null;
+  onChange: (value: boolean) => void;
+  error?: string;
+  errorId: string;
+}) {
+  return (
+    <fieldset
+      className="form-field form-choice"
+      aria-describedby={error ? errorId : undefined}
+    >
+      <legend>{legend}</legend>
+      <div className="choice-grid">
+        {[true, false].map((option) => (
+          <label key={String(option)}>
+            <input
+              type="radio"
+              name={name}
+              value={option ? "sim" : "nao"}
+              checked={value === option}
+              onChange={() => onChange(option)}
+            />
+            <span>{option ? "Sim" : "Não"}</span>
+          </label>
+        ))}
+      </div>
+      {error ? (
+        <p className="field-error" id={errorId}>
+          {error}
+        </p>
+      ) : null}
+    </fieldset>
+  );
+}
+
+export function AdLeadForm({
+  origem = "ad-form",
+  supportNote = null,
+}: AdLeadFormProps) {
+  const [nome, setNome] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
+  const [possuiFiliais, setPossuiFiliais] = useState<boolean | null>(null);
+  const [desejaEmitirNota, setDesejaEmitirNota] = useState<boolean | null>(
+    null,
+  );
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [step, setStep] = useState<Step>("contact");
+  const [submitting, setSubmitting] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState("");
   const startedAt = useRef(0);
   const honeypot = useRef("");
+  const submissionId = useRef("");
+  const leadTracked = useRef(false);
   const nameRef = useRef<HTMLInputElement>(null);
   const whatsappRef = useRef<HTMLInputElement>(null);
-  const branchRef = useRef<HTMLInputElement>(null);
-  const invoiceRef = useRef<HTMLInputElement>(null);
+  const detailsHeadingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     startedAt.current = Date.now();
   }, []);
 
-  function validate() {
+  useEffect(() => {
+    if (step === "details") detailsHeadingRef.current?.focus();
+  }, [step]);
+
+  function getSubmissionId() {
+    // Um id por formulário: uma nova tentativa depois de erro de rede não cria
+    // outra linha (o Apps Script deduplica) e o evento mantém o mesmo id.
+    if (!submissionId.current) submissionId.current = crypto.randomUUID();
+    return submissionId.current;
+  }
+
+  function validateContact() {
     const nextErrors: FieldErrors = {};
 
-    if (!form.nome.trim()) {
+    if (!nome.trim()) {
       nextErrors.nome = "Informe seu nome.";
-    } else if (form.nome.trim().length < 2) {
+    } else if (nome.trim().length < 2) {
       nextErrors.nome =
         "Digite seu nome completo ou como prefere ser chamado.";
     }
 
-    if (!form.whatsapp.trim()) {
+    if (!whatsapp.trim()) {
       nextErrors.whatsapp = "Informe seu número de WhatsApp.";
-    } else if (!normalizeBrazilianWhatsApp(form.whatsapp)) {
+    } else if (!normalizeBrazilianWhatsApp(whatsapp)) {
       nextErrors.whatsapp = "Confira o DDD e o número informado.";
     }
 
-    if (form.possuiFiliais === null) {
-      nextErrors.possuiFiliais = "Selecione uma opção para continuar.";
-    }
-
-    if (form.desejaEmitirNota === null) {
-      nextErrors.desejaEmitirNota = "Selecione uma opção para continuar.";
-    }
-
     setErrors(nextErrors);
-
-    const firstError = Object.keys(nextErrors)[0] as keyof FieldErrors;
-    if (firstError === "nome") nameRef.current?.focus();
-    if (firstError === "whatsapp") whatsappRef.current?.focus();
-    if (firstError === "possuiFiliais") branchRef.current?.focus();
-    if (firstError === "desejaEmitirNota") invoiceRef.current?.focus();
+    if (nextErrors.nome) nameRef.current?.focus();
+    else if (nextErrors.whatsapp) whatsappRef.current?.focus();
 
     return Object.keys(nextErrors).length === 0;
   }
 
-  function navigateAfterAnalytics(whatsappUrl: string) {
-    let navigated = false;
-    const navigate = () => {
-      if (navigated) return;
-      navigated = true;
-      window.location.assign(whatsappUrl);
-    };
+  function trackLeadOnce(leadId: string | undefined) {
+    if (leadTracked.current) return;
+    leadTracked.current = true;
 
+    trackMetaEvent(
+      "Lead",
+      {
+        content_name: "Demonstração personalizada",
+        content_category: "Página de anúncios",
+      },
+      leadId,
+    );
+    trackOpenAIAdsEvent("lead_created", { type: "customer_action" }, leadId);
     if (typeof window.gtag === "function") {
-      window.gtag("event", "generate_lead", {
-        event_callback: navigate,
-        event_timeout: 650,
-      });
-      window.setTimeout(navigate, 700);
-      return;
+      window.gtag("event", "generate_lead", { origem });
     }
-
-    window.setTimeout(navigate, 350);
   }
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleContactSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (status === "submitting" || !validate()) return;
+    if (submitting || !validateContact()) return;
 
-    setStatus("submitting");
+    setSubmitting(true);
     setErrors({});
 
     try {
-      const response = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          nome: form.nome,
-          whatsapp: form.whatsapp,
-          possuiFiliais: form.possuiFiliais,
-          desejaEmitirNota: form.desejaEmitirNota,
-          submissionId: crypto.randomUUID(),
-          attribution: collectAttribution(),
-          website: honeypot.current,
-          startedAt: startedAt.current,
-        }),
+      const { response, result } = await postLead({
+        action: "create",
+        nome,
+        whatsapp,
+        submissionId: getSubmissionId(),
+        origem,
+        attribution: collectAttribution(),
+        website: honeypot.current,
+        startedAt: startedAt.current,
       });
-
-      const result = (await response.json().catch(() => null)) as
-        | {
-            ok?: boolean;
-            whatsappUrl?: string;
-            leadId?: string;
-            errors?: FieldErrors;
-          }
-        | null;
 
       if (!response.ok || !result?.ok || !result.whatsappUrl) {
         if (response.status === 400 && result?.errors) {
@@ -199,57 +278,112 @@ export function AdLeadForm() {
             form: "Já recebemos uma tentativa recente. Aguarde alguns minutos e envie novamente.",
           });
         } else {
-          setErrors({
-            form: "Não conseguimos enviar seus dados agora. Confira sua conexão e tente novamente.",
-          });
+          setErrors({ form: GENERIC_ERROR });
         }
-        setStatus("idle");
         return;
       }
 
-      setSuccessUrl(result.whatsappUrl);
-      trackMetaEvent(
-        "Lead",
-        {
-          content_name: "Demonstração personalizada",
-          content_category: "Página de anúncios",
-        },
-        result.leadId,
-      );
-      trackOpenAIAdsEvent(
-        "lead_created",
-        { type: "customer_action" },
-        result.leadId,
-      );
-      setStatus("success");
-      navigateAfterAnalytics(result.whatsappUrl);
+      setWhatsappUrl(result.whatsappUrl);
+      trackLeadOnce(result.leadId ?? result.submissionId);
+      setStep("details");
     } catch {
-      setErrors({
-        form: "Não conseguimos enviar seus dados agora. Confira sua conexão e tente novamente.",
-      });
-      setStatus("idle");
+      setErrors({ form: GENERIC_ERROR });
+    } finally {
+      setSubmitting(false);
     }
   }
 
-  if (status === "success") {
+  async function handleDetailsSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (submitting) return;
+
+    // Sem respostas, segue direto: o lead já está salvo.
+    if (possuiFiliais === null && desejaEmitirNota === null) {
+      window.location.assign(whatsappUrl);
+      return;
+    }
+
+    setSubmitting(true);
+    setErrors({});
+    let nextUrl = whatsappUrl;
+
+    try {
+      const { response, result } = await postLead({
+        action: "update",
+        submissionId: getSubmissionId(),
+        nome,
+        origem,
+        ...(possuiFiliais !== null ? { possuiFiliais } : {}),
+        ...(desejaEmitirNota !== null ? { desejaEmitirNota } : {}),
+      });
+      if (response.ok && result?.ok && result.whatsappUrl) {
+        nextUrl = result.whatsappUrl;
+      }
+    } catch {
+      // A atualização é opcional; a conversa continua com a mensagem do passo 1.
+    }
+
+    window.location.assign(nextUrl);
+  }
+
+  const microcopy = (
+    <p className="lead-form__support">
+      A primeira mensagem vem de uma pessoa da equipe.
+      {supportNote ? ` ${supportNote}` : null}
+    </p>
+  );
+
+  if (step === "details") {
     return (
-      <div className="lead-success" role="status" aria-live="polite">
-        <div className="lead-success__mark" aria-hidden="true">
-          ✓
+      <form
+        className="lead-form lead-form--details"
+        id="lead-form"
+        onSubmit={handleDetailsSubmit}
+        noValidate
+      >
+        <ProgressIndicator step={2} />
+        <div className="lead-form__heading">
+          <p className="lead-form__saved" role="status">
+            <span aria-hidden="true">✓</span> Recebemos seus dados.
+          </p>
+          <h2 ref={detailsHeadingRef} tabIndex={-1}>
+            Ajude a preparar sua demonstração
+          </h2>
+          <p>
+            Duas respostas rápidas para a equipe chegar preparada. Se preferir,
+            pule e siga para o WhatsApp.
+          </p>
         </div>
-        <p className="eyebrow">Dados recebidos</p>
-        <h2>Pronto. Agora vamos abrir o WhatsApp.</h2>
-        <p>
-          Seus dados já foram enviados. Uma pessoa da equipe MoneySystem
-          continuará a conversa com você.
-        </p>
-        <p className="lead-success__human">
-          Atendimento 100% humano · resposta em até 5 minutos
-        </p>
-        <a className="button button--primary button--full" href={successUrl}>
-          Continuar para o WhatsApp
+
+        <ChoiceField
+          name="possuiFiliais"
+          legend="Sua empresa possui filiais?"
+          value={possuiFiliais}
+          onChange={setPossuiFiliais}
+          error={errors.possuiFiliais}
+          errorId="lead-branches-error"
+        />
+        <ChoiceField
+          name="desejaEmitirNota"
+          legend="Deseja emitir nota fiscal?"
+          value={desejaEmitirNota}
+          onChange={setDesejaEmitirNota}
+          error={errors.desejaEmitirNota}
+          errorId="lead-invoice-error"
+        />
+
+        <button
+          className="button button--primary button--full lead-form__submit"
+          type="submit"
+          disabled={submitting}
+        >
+          {submitting ? "Abrindo o WhatsApp…" : "Continuar para o WhatsApp"}
+        </button>
+        <a className="lead-form__skip" href={whatsappUrl} data-cta={origem}>
+          Pular e abrir o WhatsApp
         </a>
-      </div>
+        {microcopy}
+      </form>
     );
   }
 
@@ -257,27 +391,18 @@ export function AdLeadForm() {
     <form
       className="lead-form"
       id="lead-form"
-      onSubmit={handleSubmit}
+      onSubmit={handleContactSubmit}
       noValidate
     >
+      <ProgressIndicator step={1} />
       <div className="lead-form__heading">
-        <div className="lead-form__step">
-          <span>4 respostas rápidas</span>
-          <span>Reunião sem custo</span>
-        </div>
-        <p className="eyebrow">Uma conversa sobre o seu negócio automotivo</p>
+        <p className="eyebrow">Demonstração sem custo</p>
         <h2>Veja o MoneySystem na sua operação.</h2>
         <p>
-          Preencha os campos abaixo. Depois do envio, você segue para o WhatsApp
-          e fala com uma pessoa da nossa equipe.
+          Deixe seu nome e WhatsApp. Depois do envio, você segue para o
+          WhatsApp e fala com uma pessoa da nossa equipe.
         </p>
       </div>
-
-      <ul className="lead-form__proof" aria-label="Como será o atendimento">
-        <li>Demonstração personalizada</li>
-        <li>Atendimento sem robôs</li>
-        <li>Sem compromisso</li>
-      </ul>
 
       <div className="form-field">
         <label htmlFor="lead-name">Nome</label>
@@ -286,10 +411,8 @@ export function AdLeadForm() {
           id="lead-name"
           name="nome"
           type="text"
-          value={form.nome}
-          onChange={(event) =>
-            setForm((current) => ({ ...current, nome: event.target.value }))
-          }
+          value={nome}
+          onChange={(event) => setNome(event.target.value)}
           placeholder="Como podemos chamar você?"
           autoComplete="name"
           aria-invalid={Boolean(errors.nome)}
@@ -311,13 +434,8 @@ export function AdLeadForm() {
           name="whatsapp"
           type="tel"
           inputMode="tel"
-          value={form.whatsapp}
-          onChange={(event) =>
-            setForm((current) => ({
-              ...current,
-              whatsapp: maskWhatsApp(event.target.value),
-            }))
-          }
+          value={whatsapp}
+          onChange={(event) => setWhatsapp(maskWhatsApp(event.target.value))}
           placeholder="(00) 00000-0000"
           autoComplete="tel"
           aria-invalid={Boolean(errors.whatsapp)}
@@ -334,74 +452,6 @@ export function AdLeadForm() {
           </p>
         ) : null}
       </div>
-
-      <fieldset
-        className="form-field form-choice"
-        aria-describedby={
-          errors.possuiFiliais ? "lead-branches-error" : undefined
-        }
-      >
-        <legend>Sua empresa possui filiais?</legend>
-        <div className="choice-grid">
-          {[true, false].map((value, index) => (
-            <label key={String(value)}>
-              <input
-                ref={index === 0 ? branchRef : undefined}
-                type="radio"
-                name="possuiFiliais"
-                value={value ? "sim" : "nao"}
-                checked={form.possuiFiliais === value}
-                onChange={() =>
-                  setForm((current) => ({
-                    ...current,
-                    possuiFiliais: value,
-                  }))
-                }
-              />
-              <span>{value ? "Sim" : "Não"}</span>
-            </label>
-          ))}
-        </div>
-        {errors.possuiFiliais ? (
-          <p className="field-error" id="lead-branches-error">
-            {errors.possuiFiliais}
-          </p>
-        ) : null}
-      </fieldset>
-
-      <fieldset
-        className="form-field form-choice"
-        aria-describedby={
-          errors.desejaEmitirNota ? "lead-invoice-error" : undefined
-        }
-      >
-        <legend>Deseja emitir nota?</legend>
-        <div className="choice-grid">
-          {[true, false].map((value, index) => (
-            <label key={String(value)}>
-              <input
-                ref={index === 0 ? invoiceRef : undefined}
-                type="radio"
-                name="desejaEmitirNota"
-                value={value ? "sim" : "nao"}
-                checked={form.desejaEmitirNota === value}
-                onChange={() =>
-                  setForm((current) => ({
-                    ...current,
-                    desejaEmitirNota: value,
-                  }))
-                }
-              />
-              <span>{value ? "Sim" : "Não"}</span>
-            </label>
-          ))}
-        </div>
-        {errors.desejaEmitirNota ? (
-          <p className="field-error" id="lead-invoice-error">
-            {errors.desejaEmitirNota}
-          </p>
-        ) : null}
-      </fieldset>
 
       <div className="honeypot" aria-hidden="true">
         <label htmlFor="lead-website">Site da empresa</label>
@@ -423,25 +473,31 @@ export function AdLeadForm() {
         </p>
       ) : null}
 
+      <p className="lead-form__privacy" id="lead-consent">
+        Ao enviar, você concorda que a equipe MoneySystem use seu nome e
+        WhatsApp para falar com você sobre a demonstração. Para medir os
+        anúncios, os pixels da Meta e da OpenAI registram o envio e podem
+        receber seu telefone e nome em formato de hash (codificados, sem o
+        número aberto).{" "}
+        <Link href="/termos#privacidade">
+          Leia os Termos e a Política de Privacidade.
+        </Link>
+      </p>
+
       <button
         className="button button--primary button--full lead-form__submit"
         type="submit"
-        disabled={status === "submitting"}
+        disabled={submitting}
+        aria-describedby="lead-consent"
       >
-        {status === "submitting"
+        {submitting
           ? "Enviando seus dados…"
-          : "Quero ver como funciona"}
+          : "Receber a demonstração no WhatsApp"}
       </button>
-
-      <p className="lead-form__privacy">
-        Usaremos seus dados apenas para entrar em contato sobre o MoneySystem.{" "}
-        <Link href="/termos">Leia os Termos e a Política de Privacidade.</Link>
-      </p>
-      <p className="lead-form__support">
-        Atendimento 100% humano · resposta em até 5 minutos · sem robôs
-      </p>
+      {microcopy}
       <noscript>
-        Ative o JavaScript para enviar o formulário e continuar pelo WhatsApp.
+        Ative o JavaScript para enviar o formulário ou use o botão de WhatsApp
+        ao lado.
       </noscript>
     </form>
   );

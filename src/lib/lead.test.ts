@@ -1,12 +1,17 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  buildFeedbackUpstreamPayload,
+  buildLeadUpdateUpstreamPayload,
   buildLeadUpstreamPayload,
   buildLeadWhatsAppMessage,
   formatBrazilianWhatsApp,
+  getLeadAction,
+  LEAD_CONSENT_VERSION,
   normalizeBrazilianWhatsApp,
   sanitizeSpreadsheetCell,
   validateLeadInput,
+  validateLeadUpdateInput,
 } from "./lead";
 
 const validLead = {
@@ -115,6 +120,184 @@ describe("integrações", () => {
       emite_nf: "Não",
       fonte: "/ad | utm_source=google | utm_campaign=erp",
       user_agent: "Vitest",
+      secret: "secret",
+    });
+  });
+});
+
+describe("passo 1: criação só com nome e WhatsApp", () => {
+  const stepOne = {
+    nome: "Ney Moraes",
+    whatsapp: "(48) 98874-5520",
+    submissionId: "0f3a7377-a54a-4f64-b938-2a4051136b34",
+  };
+
+  it("aceita lead sem as perguntas do passo 2 e usa a origem padrão", () => {
+    const result = validateLeadInput(stepOne);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.data.possuiFiliais).toBeUndefined();
+    expect(result.data.desejaEmitirNota).toBeUndefined();
+    expect(result.data.origem).toBe("ad-form");
+  });
+
+  it("aceita action create e origem de segmento", () => {
+    const result = validateLeadInput({
+      ...stepOne,
+      action: "create",
+      origem: "ad-peliculas-e-ppf-form",
+    });
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(result.data.origem).toBe("ad-peliculas-e-ppf-form");
+  });
+
+  it.each(["home-hero", "ad-form; DROP", "=ad-form", "AD-FORM", 42])(
+    "recusa origem fora do padrão (%s)",
+    (origem) => {
+      expect(validateLeadInput({ ...stepOne, origem }).ok).toBe(false);
+    },
+  );
+
+  it("recusa outra action no validador de criação", () => {
+    expect(validateLeadInput({ ...stepOne, action: "update" }).ok).toBe(false);
+  });
+
+  it("deixa as colunas 5 e 6 vazias e grava origem e consentimento", () => {
+    const result = validateLeadInput({
+      ...stepOne,
+      origem: "ad-oficinas-form",
+    });
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+
+    const payload = buildLeadUpstreamPayload(result.data, "Vitest");
+    expect(payload).toMatchObject({
+      action: "create",
+      possui_filiais: "",
+      emite_nf: "",
+      fonte: "/ad",
+      submission_id: stepOne.submissionId,
+      origem: "ad-oficinas-form",
+      consentimento: LEAD_CONSENT_VERSION,
+    });
+    expect(payload).not.toHaveProperty("secret");
+  });
+
+  it("monta mensagem sem respostas do passo 2", () => {
+    const message = buildLeadWhatsAppMessage({ nome: "Ney" });
+    expect(message).toBe(
+      "Olá! Sou Ney e acabei de preencher o formulário do MoneySystem. Quero receber a demonstração e falar com uma pessoa da equipe.",
+    );
+  });
+});
+
+describe("passo 2: atualização pelo submissionId", () => {
+  const stepTwo = {
+    action: "update",
+    submissionId: "0f3a7377-a54a-4f64-b938-2a4051136b34",
+    nome: "Ney Moraes",
+    origem: "ad-form",
+    possuiFiliais: true,
+    desejaEmitirNota: false,
+  };
+
+  it("identifica a operação pedida", () => {
+    expect(getLeadAction({})).toBe("create");
+    expect(getLeadAction({ action: "create" })).toBe("create");
+    expect(getLeadAction({ action: "update" })).toBe("update");
+    expect(getLeadAction({ action: "feedback" })).toBeNull();
+    expect(getLeadAction(null)).toBeNull();
+    expect(getLeadAction([])).toBeNull();
+  });
+
+  it("aceita uma atualização válida", () => {
+    const result = validateLeadUpdateInput(stepTwo);
+    expect(result).toEqual({
+      ok: true,
+      data: {
+        submissionId: stepTwo.submissionId,
+        nome: "Ney Moraes",
+        origem: "ad-form",
+        possuiFiliais: true,
+        desejaEmitirNota: false,
+      },
+    });
+  });
+
+  it("aceita só uma das respostas", () => {
+    const result = validateLeadUpdateInput({
+      action: "update",
+      submissionId: stepTwo.submissionId,
+      nome: stepTwo.nome,
+      possuiFiliais: true,
+    });
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+
+    const payload = buildLeadUpdateUpstreamPayload(result.data, "secret");
+    expect(payload).toMatchObject({
+      action: "update",
+      submission_id: stepTwo.submissionId,
+      possui_filiais: "Sim",
+      secret: "secret",
+    });
+    expect(payload).not.toHaveProperty("emite_nf");
+    expect(payload).not.toHaveProperty("nome");
+    expect(buildLeadWhatsAppMessage(result.data)).toContain(
+      "Minha empresa possui filiais.",
+    );
+  });
+
+  it("exige pelo menos uma resposta", () => {
+    const result = validateLeadUpdateInput({
+      action: "update",
+      submissionId: stepTwo.submissionId,
+      nome: "Ney",
+    });
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.errors.form).toBeTruthy();
+  });
+
+  it("recusa submissionId inválido, campos extras e telefone", () => {
+    expect(
+      validateLeadUpdateInput({ ...stepTwo, submissionId: "abc" }).ok,
+    ).toBe(false);
+    expect(
+      validateLeadUpdateInput({ ...stepTwo, whatsapp: "48988745520" }),
+    ).toEqual({ ok: false, errors: { form: "Dados inválidos." } });
+    expect(validateLeadUpdateInput({ ...stepTwo, action: "create" }).ok).toBe(
+      false,
+    );
+  });
+
+  it("recusa resposta que não é booleana", () => {
+    const result = validateLeadUpdateInput({
+      ...stepTwo,
+      possuiFiliais: "sim",
+    });
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.errors.possuiFiliais).toBeTruthy();
+  });
+});
+
+describe("feedback", () => {
+  it("monta o payload da aba Feedback com a mesma proteção de planilha", () => {
+    expect(
+      buildFeedbackUpstreamPayload(
+        {
+          path: "/ajuda/emitir-nota",
+          helpful: false,
+          comment: "=HYPERLINK(1)",
+          createdAt: "2026-12-17T12:00:00.000Z",
+        },
+        "secret",
+      ),
+    ).toEqual({
+      action: "feedback",
+      path: "/ajuda/emitir-nota",
+      helpful: false,
+      comment: "'=HYPERLINK(1)",
+      createdAt: "2026-12-17T12:00:00.000Z",
       secret: "secret",
     });
   });
