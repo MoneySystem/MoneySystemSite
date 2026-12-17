@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 
 import { JsonLd } from "@/components/JsonLd";
@@ -12,11 +13,23 @@ import { absoluteUrl, SITE_NAME, SITE_URL } from "@/lib/site";
 
 import "./globals.css";
 import "./editorial.css";
+import "./motion.css";
 
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
   variable: "--font-instrument-sans",
   display: "swap",
+});
+
+// Apfel Grotezk (Collletttivo, SIL OFL 1.1), só o peso Mittel (500) para títulos.
+const apfelGrotezk = localFont({
+  src: "./fonts/ApfelGrotezk-Mittel.woff2",
+  weight: "500",
+  style: "normal",
+  display: "swap",
+  variable: "--font-heading",
+  adjustFontFallback: "Arial",
+  fallback: ["Arial", "sans-serif"],
 });
 
 const metaPixelScript = `!function(f,b,e,v,n,t,s)
@@ -104,8 +117,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#111411" },
-    { media: "(prefers-color-scheme: dark)", color: "#111411" },
+    { media: "(prefers-color-scheme: light)", color: "#0b0f0c" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0f0c" },
   ],
   colorScheme: "light",
 };
@@ -118,7 +131,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={instrumentSans.variable}
+      className={`${instrumentSans.variable} ${apfelGrotezk.variable}`}
       data-scroll-behavior="smooth"
     >
       <body>
