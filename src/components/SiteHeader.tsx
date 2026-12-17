@@ -12,7 +12,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <Logo />
+        <Logo priority />
 
         <nav className="site-header__nav" aria-label="Navegação principal">
           {NAVIGATION.map((item) => (
@@ -29,6 +29,7 @@ export function SiteHeader() {
           <WhatsAppCta
             message={HOME_WHATSAPP_MESSAGE}
             className="button button--primary button--header"
+            cta="header"
           >
             Falar com especialista
           </WhatsAppCta>
@@ -37,6 +38,7 @@ export function SiteHeader() {
         <WhatsAppCta
           message={HOME_WHATSAPP_MESSAGE}
           className="button button--primary site-header__mobile-cta"
+          cta="header-mobile"
         >
           Falar agora
         </WhatsAppCta>
@@ -57,6 +59,7 @@ export function SiteHeader() {
             <WhatsAppCta
               message={HOME_WHATSAPP_MESSAGE}
               className="button button--primary button--full"
+              cta="menu-mobile"
             >
               Falar com especialista
             </WhatsAppCta>

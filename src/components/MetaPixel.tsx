@@ -29,6 +29,7 @@ export function MetaPixel() {
 
       trackMetaEvent("Contact", {
         content_name: link.textContent?.trim().slice(0, 100) || "WhatsApp",
+        content_category: link.dataset.cta || "sem-origem",
       });
     };
 

@@ -71,6 +71,18 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
       {
+        source: "/:file(icons\\.svg)",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+      {
+        source: "/:dir(fonts|videos)/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+      {
         source: "/api/:path*",
         headers: [
           {

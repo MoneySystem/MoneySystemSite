@@ -23,8 +23,34 @@ export const HOME_WHATSAPP_MESSAGE =
 export const AUTOMOTIVE_WHATSAPP_MESSAGE =
   "Olá! Vim pela página da solução automotiva e quero agendar uma reunião sem custo para conhecer o MoneySystem.";
 
-export function createWhatsAppUrl(message: string) {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+export type SupportHours = {
+  /** Texto exibido, ex.: "Segunda a sexta, das 8h às 18h". */
+  label: string;
+  /** Dias da semana com atendimento (0 = domingo). */
+  days: readonly number[];
+  open: number;
+  close: number;
+};
+
+/**
+ * Horário oficial de atendimento. PENDENTE DO TIME (PLANO-MELHORIA.md, seção 10):
+ * enquanto for null, o site não mostra horário nem o selo "aberto agora".
+ */
+export const SUPPORT_HOURS: SupportHours | null = null;
+
+/**
+ * Tempo de primeira resposta medido (P75), ex.: "15 minutos". PENDENTE DO TIME:
+ * enquanto for null, o site não promete prazo de resposta.
+ */
+export const MEASURED_RESPONSE_TIME: string | null = null;
+
+/**
+ * Monta o link do WhatsApp. `ref` identifica a origem do clique (ex.: "home-hero")
+ * e vai no fim da mensagem para o comercial registrar na planilha.
+ */
+export function createWhatsAppUrl(message: string, ref?: string) {
+  const text = ref ? `${message}\n\nRef: ${ref}` : message;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
 export function absoluteUrl(path = "/") {

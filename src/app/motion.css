@@ -1,0 +1,199 @@
+/*
+ * Tokens de movimento e cor do plano "Ordem Viva".
+ * Curvas do easings.net; elastic/bounce em linear() vêm da biblioteca de design.
+ * Regra: só transform e opacity são animados.
+ */
+:root {
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Mola leve (overshoot ~6%), gerada como linear() para não precisar de JS. */
+  --ease-spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%, 1.067, 1.077 24.1%, 1.064 27.3%, 1.016 33.6%, 0.997 37.9%, 0.993 42.3%, 1.001 55.7%, 1);
+  --dur-1: 160ms;
+  --dur-2: 280ms;
+  --dur-3: 520ms;
+  --dur-4: 900ms;
+
+  /* Paleta "Ordem Viva" */
+  --carbono: #0b0f0c;
+  --carbono-2: #141a15;
+  --carbono-3: #222a23;
+  --papel: #f6f5f0;
+  --papel-2: #eceae0;
+  --tinta: #121512;
+  --tinta-2: #3f473f;
+  --tinta-3: #5b635b;
+  --verde-vivo: #a8ec5e;
+  --ambar: #f2b23a;
+  --vermelho: #c8372d;
+
+  /* Aliases semânticos no formato do tweakcn, apontando para os tokens atuais. */
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --primary: var(--green);
+  --primary-foreground: var(--dark);
+  --muted: var(--green-tint);
+  --muted-foreground: var(--ink-2);
+  --border: var(--line);
+  --ring: var(--green-ink);
+  --chart-1: var(--green);
+  --chart-2: var(--green-ink);
+  --chart-3: var(--verde-vivo);
+  --chart-4: var(--ambar);
+  --chart-5: var(--tinta-3);
+  --radius: var(--radius-md);
+}
+
+.icon {
+  flex: none;
+  vertical-align: middle;
+}
+
+/* Seções escuras: os componentes leem os mesmos nomes de token. */
+[data-theme="dark"] {
+  --background: var(--carbono);
+  --foreground: #eef1ec;
+  --card: var(--carbono-2);
+  --border: var(--carbono-3);
+  --muted-foreground: #b4bdb3;
+  --focus: var(--verde-vivo);
+  color: var(--foreground);
+  background: var(--background);
+  color-scheme: dark;
+}
+
+[data-theme="dark"] ::selection {
+  background: var(--verde-vivo);
+  color: var(--carbono);
+}
+
+/* Entrada de seção sem JS: só onde o navegador suporta rolagem ligada à animação. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* Animista "pulsate-fwd", suavizado, só para o selo do plano em destaque. */
+@keyframes pulsate {
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Tipografia "Ordem Viva" (global) ---------- */
+h1,
+h2 {
+  font-family: var(--font-heading), var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.028em;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  color: var(--verde-vivo);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* O traço do fio antes do eyebrow. */
+.eyebrow::before {
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  content: "";
+}
+
+.eyebrow--ink {
+  color: var(--green-ink);
+}
+
+/* ---------- Header: sombra ao rolar e fio como progresso de leitura (CSS puro) ---------- */
+.site-header::before,
+.site-header::after {
+  position: absolute;
+  pointer-events: none;
+  content: "";
+}
+
+.site-header::before {
+  inset: 100% 0 auto;
+  height: 16px;
+  background: linear-gradient(rgb(0 0 0 / 28%), transparent);
+  opacity: 0;
+}
+
+.site-header::after {
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--verde-vivo);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@supports (animation-timeline: scroll()) {
+  .site-header::before {
+    animation: header-shadow linear both;
+    animation-range: 0 120px;
+    animation-timeline: scroll(root);
+  }
+
+  .site-header::after {
+    animation: reading-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes header-shadow {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes reading-progress {
+  to {
+    transform: scaleX(1);
+  }
+}

@@ -8,6 +8,8 @@ type WhatsAppCtaProps = {
   message: string;
   className?: string;
   ariaLabel?: string;
+  /** Origem do clique: vira `data-cta` (lido pelo MetaPixel) e `Ref:` na mensagem. */
+  cta?: string;
 };
 
 export function WhatsAppCta({
@@ -15,11 +17,13 @@ export function WhatsAppCta({
   message,
   className = "button button--primary",
   ariaLabel,
+  cta,
 }: WhatsAppCtaProps) {
   return (
     <a
       className={className}
-      href={createWhatsAppUrl(message)}
+      href={createWhatsAppUrl(message, cta)}
+      data-cta={cta}
       target="_blank"
       rel="noreferrer"
       aria-label={ariaLabel}
