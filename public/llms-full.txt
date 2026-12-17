@@ -207,8 +207,8 @@ validação.
 A equipe também realiza uma reunião completa e sem custo para apresentar o
 sistema de ponta a ponta, entender a operação e responder a dúvidas.
 
-O suporte é 100% humano. A informação pública de resposta em até 5 minutos se
-aplica aos canais e períodos informados pela equipe.
+O suporte é feito por pessoas, pelos canais oficiais de atendimento. O site não
+publica prazo de resposta nem horário de atendimento.
 
 ## Fontes oficiais
 
@@ -223,6 +223,7 @@ aplica aos canais e períodos informados pela equipe.
 - Central de Ajuda: https://moneysystem.com.br/ajuda
 - Erros frequentes: https://moneysystem.com.br/ajuda/erros
 - Termos e privacidade: https://moneysystem.com.br/termos
+- Segurança e retenção de dados: https://moneysystem.com.br/seguranca
 - Sitemap: https://moneysystem.com.br/sitemap.xml
 
 ## Autoria e atualização

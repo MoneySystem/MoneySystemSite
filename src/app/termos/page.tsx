@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { WhatsAppCta } from "@/components/WhatsAppCta";
 import { webPageSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
@@ -178,10 +180,10 @@ export default function TermsPage() {
                 serviço.
               </p>
               <p>
-                O suporte MoneySystem é 100% humano e responde em até 5 minutos
-                nos canais e períodos informados comercialmente. O tempo de
-                resposta não representa necessariamente o tempo de solução,
-                que depende da natureza e de terceiros envolvidos.
+                O suporte MoneySystem é feito por pessoas, nos canais e
+                períodos informados comercialmente. O tempo de resposta não
+                representa necessariamente o tempo de solução, que depende da
+                natureza e de terceiros envolvidos.
               </p>
             </section>
 
@@ -274,6 +276,14 @@ export default function TermsPage() {
                 de direitos e à prevenção de fraude. Depois disso, podem ser
                 eliminados ou anonimizados de forma segura.
               </p>
+              <p>
+                Um resumo destas práticas, com orientações para proteger o
+                acesso da sua equipe, está em{" "}
+                <Link className="text-link" href="/seguranca">
+                  Segurança e dados
+                </Link>
+                .
+              </p>
             </section>
 
             <section id="terceiros">
@@ -319,14 +329,13 @@ export default function TermsPage() {
               <p>
                 Para dúvidas, solicitações de privacidade ou exercício de
                 direitos, fale com o atendimento oficial pelo WhatsApp{" "}
-                <a
+                <WhatsAppCta
+                  message="Olá! Tenho uma dúvida sobre privacidade ou sobre os Termos de Uso do MoneySystem."
+                  cta="termos"
                   className="text-link"
-                  href="https://wa.me/5548988745520"
-                  target="_blank"
-                  rel="noreferrer"
                 >
                   +55 48 98874-5520
-                </a>
+                </WhatsAppCta>
                 . A identificação jurídica completa também consta nos documentos
                 da contratação.
               </p>

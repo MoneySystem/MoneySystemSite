@@ -21,11 +21,26 @@ export type ResourceContent = {
   faqs: ContentFaq[];
   related: ContentLink[];
   entities: string[];
+  /** "Como funciona em 3 passos": só o que o texto do recurso já descreve. */
+  steps: [ResourceStep, ResourceStep, ResourceStep];
+  /** Artigos da Central de Ajuda relacionados (slugs de helpArticles ou helpErrors). */
+  helpSlugs: string[];
+};
+
+export type ResourceStep = {
+  title: string;
+  text: string;
 };
 
 export const resources: ResourceContent[] = [
   {
     slug: "controle-financeiro",
+    steps: [
+      { title: "Registre", text: "Lance contas a pagar e a receber com valor, vencimento e categoria." },
+      { title: "Acompanhe", text: "Vendas, recebimentos e despesas entram no caixa, no mesmo contexto." },
+      { title: "Consulte", text: "Veja vencimentos, relatórios e DRE para entender o resultado do mês." },
+    ],
+    helpSlugs: ["financeiro-fluxo-caixa-basico", "conciliacao-bancaria", "dashboard-relatorios-gestao"],
     title: "Controle financeiro para saber o que entra, sai e sobra",
     metaTitle: "Sistema para controle financeiro empresarial",
     description:
@@ -79,6 +94,12 @@ export const resources: ResourceContent[] = [
   },
   {
     slug: "controle-de-estoque",
+    steps: [
+      { title: "Cadastre", text: "Organize produtos e materiais com dados consistentes." },
+      { title: "Movimente", text: "Entradas, saídas e ajustes ficam registrados com histórico." },
+      { title: "Confira", text: "Use saldos e inventário para achar diferenças antes que faltem itens." },
+    ],
+    helpSlugs: ["cadastrar-produtos", "gerenciar-estoque", "produto-sem-estoque"],
     title: "Controle de estoque ligado à rotina da empresa",
     metaTitle: "Sistema para controle de estoque empresarial",
     description:
@@ -132,6 +153,12 @@ export const resources: ResourceContent[] = [
   },
   {
     slug: "emissao-de-nota-fiscal",
+    steps: [
+      { title: "Prepare", text: "Confira cadastros, certificado e tributação validada com a contabilidade." },
+      { title: "Emita", text: "Gere o documento a partir da venda ou do serviço já registrado." },
+      { title: "Acompanhe", text: "Consulte autorizações e trate rejeições com a Central de Ajuda." },
+    ],
+    helpSlugs: ["emitir-nfe", "certificado-digital-nfe", "configurar-tributacoes"],
     title: "Emissão de nota fiscal dentro do fluxo da empresa",
     metaTitle: "Sistema para emissão de NF-e, NFC-e e NFS-e",
     description:
@@ -185,6 +212,12 @@ export const resources: ResourceContent[] = [
   },
   {
     slug: "ordem-de-servico",
+    steps: [
+      { title: "Abra", text: "Registre cliente, necessidade, serviços, responsável e prazo." },
+      { title: "Execute", text: "Vincule materiais usados e acompanhe o andamento pela equipe." },
+      { title: "Conclua", text: "Feche com documentos, garantia e financeiro no histórico." },
+    ],
+    helpSlugs: ["ordens-de-servico-agenda", "nfs-e-prestador-servico", "gerenciar-estoque"],
     title: "Ordens de serviço com prazos, responsáveis e histórico",
     metaTitle: "Sistema para ordem de serviço e agenda",
     description:
@@ -239,6 +272,12 @@ export const resources: ResourceContent[] = [
   },
   {
     slug: "fluxo-de-caixa-e-dre",
+    steps: [
+      { title: "Lance", text: "Registre receitas, custos, despesas e transferências com categoria." },
+      { title: "Compare", text: "Confira vencimentos e recebimentos previstos com o realizado." },
+      { title: "Feche", text: "Leia caixa e DRE lado a lado e corrija diferenças antes do fim do mês." },
+    ],
+    helpSlugs: ["financeiro-fluxo-caixa-basico", "conciliacao-bancaria", "exportacoes-contabeis"],
     title: "Fluxo de caixa e DRE para entender o presente e o resultado",
     metaTitle: "Sistema com fluxo de caixa e DRE",
     description:
@@ -293,6 +332,12 @@ export const resources: ResourceContent[] = [
   },
   {
     slug: "clientes-e-vendas",
+    steps: [
+      { title: "Cadastre", text: "Mantenha clientes e produtos organizados em uma base comum." },
+      { title: "Venda", text: "Registre o pedido e siga para estoque, nota e financeiro sem redigitar." },
+      { title: "Consulte", text: "Veja o histórico do cliente, das vendas e dos recebimentos." },
+    ],
+    helpSlugs: ["cadastrar-clientes-fornecedores", "fluxo-vendas-pedido-faturamento", "emitir-nfe"],
     title: "Clientes e vendas no mesmo histórico",
     metaTitle: "Sistema para clientes, vendas e faturamento",
     description:

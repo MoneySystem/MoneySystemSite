@@ -1,3 +1,5 @@
+@import "./pages.css";
+
 /* Directory, support and article layouts */
 
 main:not(.ad-page) .eyebrow {

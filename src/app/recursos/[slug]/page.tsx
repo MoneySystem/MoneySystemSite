@@ -5,10 +5,12 @@ import { notFound } from "next/navigation";
 import { ArticleBody } from "@/components/ArticleBody";
 import { ArrowIcon } from "@/components/ArrowIcon";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { WhatsAppCta } from "@/components/WhatsAppCta";
+import { getHelpArticle, getHelpError } from "@/content/help";
 import {
   getResource,
   resources,
@@ -47,6 +49,16 @@ export default async function ResourcePage({ params }: PageProps) {
   const resource = getResource(slug);
   if (!resource) notFound();
   const path = `/recursos/${resource.slug}`;
+  const helpLinks = resource.helpSlugs.flatMap((helpSlug) => {
+    const article = getHelpArticle(helpSlug);
+    if (article) {
+      return [{ href: `/ajuda/${article.slug}`, title: article.title, summary: article.summary }];
+    }
+    const error = getHelpError(helpSlug);
+    return error
+      ? [{ href: `/ajuda/erros/${error.slug}`, title: error.title, summary: error.summary }]
+      : [];
+  });
 
   return (
     <>
@@ -86,6 +98,22 @@ export default async function ResourcePage({ params }: PageProps) {
                 ))}
               </section>
 
+              <section className="resource-steps" aria-labelledby="como-funciona">
+                <p className="eyebrow">Na prática</p>
+                <h2 id="como-funciona">Como funciona em 3 passos</h2>
+                <ol>
+                  {resource.steps.map((step, index) => (
+                    <li key={step.title}>
+                      <span className="resource-steps__number" aria-hidden="true">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <strong>{step.title}</strong>
+                      <p>{step.text}</p>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+
               <ArticleBody sections={resource.sections} />
 
               <section className="topic-checklist">
@@ -120,6 +148,7 @@ export default async function ResourcePage({ params }: PageProps) {
                 </p>
                 <WhatsAppCta
                   message={HOME_WHATSAPP_MESSAGE}
+                  cta={`recurso-${resource.slug}`}
                   className="button button--primary"
                 >
                   Ver na minha empresa
@@ -148,6 +177,34 @@ export default async function ResourcePage({ params }: PageProps) {
             </div>
           </div>
         </section>
+
+        {helpLinks.length > 0 ? (
+          <section className="resource-help section">
+            <div className="container">
+              <div className="knowledge-section-heading">
+                <div>
+                  <p className="eyebrow eyebrow--icon">
+                    <Icon name="book-open" size={16} />
+                    Na Central de Ajuda
+                  </p>
+                  <h2>Passo a passo para quem já usa.</h2>
+                </div>
+                <Link className="text-link" href="/ajuda">
+                  Ver a Central de Ajuda <ArrowIcon />
+                </Link>
+              </div>
+              <div className="related-help__grid">
+                {helpLinks.map((item) => (
+                  <Link href={item.href} key={item.href}>
+                    <h3>{item.title}</h3>
+                    <p>{item.summary}</p>
+                    <ArrowIcon />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
 
         <section className="knowledge-related section">
           <div className="container">

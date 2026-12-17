@@ -4,9 +4,12 @@ import Link from "next/link";
 import { ArrowIcon } from "@/components/ArrowIcon";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { HelpSearch } from "@/components/HelpSearch";
+import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { WhatsAppCta } from "@/components/WhatsAppCta";
+import { helpCategoryIcon } from "@/components/help-icons";
 import { blogPosts } from "@/content/blog";
 import {
   helpArticles,
@@ -14,7 +17,7 @@ import {
   helpErrors,
 } from "@/content/help";
 import { collectionPageSchema } from "@/lib/schema";
-import { createWhatsAppUrl } from "@/lib/site";
+import { MEASURED_RESPONSE_TIME, SUPPORT_HOURS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Central de Ajuda",
@@ -88,7 +91,18 @@ export default function HelpCenterPage() {
               Orientações objetivas para configurar e usar o MoneySystem com
               segurança.
             </p>
-            <HelpSearch items={searchItems} />
+            <HelpSearch
+              items={searchItems}
+              emptyAction={
+                <WhatsAppCta
+                  message="Olá! Não encontrei minha dúvida na Central de Ajuda e preciso de ajuda com o MoneySystem."
+                  cta="ajuda-busca-vazia"
+                  className="help-search__empty-whatsapp"
+                >
+                  Perguntar ao suporte
+                </WhatsAppCta>
+              }
+            />
           </div>
         </section>
 
@@ -108,7 +122,7 @@ export default function HelpCenterPage() {
           </div>
         </section>
 
-        <section className="help-categories section">
+        <section className="help-categories section" id="categorias">
           <div className="container">
             <div className="help-section-heading">
               <div>
@@ -132,7 +146,12 @@ export default function HelpCenterPage() {
                     key={category.slug}
                   >
                     <small>{count} {count === 1 ? "artigo" : "artigos"}</small>
-                    <h3>{category.title}</h3>
+                    <h3>
+                      <span className="category-card__icon" aria-hidden="true">
+                        <Icon name={helpCategoryIcon(category.slug)} size={20} />
+                      </span>
+                      {category.title}
+                    </h3>
                     <p>{category.description}</p>
                     <ArrowIcon />
                   </Link>
@@ -146,22 +165,24 @@ export default function HelpCenterPage() {
           <div className="container help-human__grid">
             <div>
               <p className="eyebrow">Ainda precisa de ajuda?</p>
-              <h2>Nosso suporte é 100% humano.</h2>
+              <h2>Nosso suporte é feito por pessoas.</h2>
               <p>
                 Envie o contexto da dúvida e, se possível, a mensagem exibida
-                pelo sistema. Respondemos em até 5 minutos.
+                pelo sistema.
+                {/* Prazo e horário só aparecem quando o time informar (src/lib/site.ts). */}
+                {SUPPORT_HOURS ? ` Atendimento: ${SUPPORT_HOURS.label}.` : null}
+                {MEASURED_RESPONSE_TIME
+                  ? ` Primeira resposta medida: ${MEASURED_RESPONSE_TIME}.`
+                  : null}
               </p>
             </div>
-            <a
+            <WhatsAppCta
+              message="Olá! Preciso de ajuda com o MoneySystem."
+              cta="ajuda-home"
               className="button button--dark"
-              href={createWhatsAppUrl(
-                "Olá! Preciso de ajuda com o MoneySystem.",
-              )}
-              target="_blank"
-              rel="noreferrer"
             >
-              Falar com o suporte <ArrowIcon />
-            </a>
+              Falar com o suporte
+            </WhatsAppCta>
           </div>
         </section>
 

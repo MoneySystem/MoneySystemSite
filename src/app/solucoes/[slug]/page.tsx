@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -5,6 +6,7 @@ import { notFound } from "next/navigation";
 import { ArticleBody } from "@/components/ArticleBody";
 import { ArrowIcon } from "@/components/ArrowIcon";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { SegmentPreview } from "@/components/SegmentPreview";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -12,13 +14,10 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { WhatsAppCta } from "@/components/WhatsAppCta";
 import {
   getSolution,
+  segmentAccent,
   solutions,
 } from "@/content/solutions";
 import { servicePageSchema } from "@/lib/schema";
-import {
-  createWhatsAppUrl,
-  HOME_WHATSAPP_MESSAGE,
-} from "@/lib/site";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -52,7 +51,11 @@ export default async function SolutionPage({ params }: PageProps) {
   return (
     <>
       <SiteHeader />
-      <main id="conteudo">
+      <main
+        id="conteudo"
+        className="segment-page"
+        style={{ "--acc": segmentAccent(solution.accentHue) } as CSSProperties}
+      >
         <header className="topic-hero topic-hero--solution">
           <div className="container">
             <Breadcrumbs
@@ -64,16 +67,21 @@ export default async function SolutionPage({ params }: PageProps) {
             />
             <div className="segment-hero__grid">
               <div className="segment-hero__content">
+                <div className="segment-badge">
+                  <span className="segment-badge__tile" aria-hidden="true">
+                    <Icon name={solution.icon} size={24} />
+                  </span>
+                  <p className="eyebrow segment-eyebrow">{solution.eyebrow}</p>
+                </div>
                 <h1>{solution.title}</h1>
                 <p>{solution.description}</p>
-                <a
-                  className="button button--primary"
-                  href={createWhatsAppUrl(message)}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Falar sobre minha empresa <ArrowIcon />
-                </a>
+                <p className="segment-story">
+                  <Icon name="clock" size={16} />
+                  <span>{solution.story}</span>
+                </p>
+                <WhatsAppCta message={message} cta={`solucao-${solution.slug}-hero`}>
+                  Falar sobre minha empresa
+                </WhatsAppCta>
               </div>
               <SegmentPreview slug={solution.slug} />
             </div>
@@ -131,14 +139,12 @@ export default async function SolutionPage({ params }: PageProps) {
                   sistema anterior. Também apresenta o MoneySystem de ponta a
                   ponta em uma reunião sem custo.
                 </p>
-                <a
-                  className="button button--primary"
-                  href={createWhatsAppUrl(message)}
-                  target="_blank"
-                  rel="noreferrer"
+                <WhatsAppCta
+                  message={message}
+                  cta={`solucao-${solution.slug}-migracao`}
                 >
                   Agendar minha reunião
-                </a>
+                </WhatsAppCta>
               </aside>
             </div>
           </div>
@@ -199,7 +205,8 @@ export default async function SolutionPage({ params }: PageProps) {
               da equipe.
             </p>
             <WhatsAppCta
-              message={HOME_WHATSAPP_MESSAGE}
+              message={message}
+              cta={`solucao-${solution.slug}-final`}
               className="button button--light"
             >
               Conhecer o MoneySystem

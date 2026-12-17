@@ -4,20 +4,22 @@ import { notFound } from "next/navigation";
 
 import { ArticleBody } from "@/components/ArticleBody";
 import { ArrowIcon } from "@/components/ArrowIcon";
+import { AuthorBox } from "@/components/AuthorBox";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ContentCta, topicFromCategories } from "@/components/ContentCta";
 import { JsonLd } from "@/components/JsonLd";
+import { ShareLinks } from "@/components/ShareLinks";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { WhatsAppCta } from "@/components/WhatsAppCta";
 import { blogPosts, getBlogPost } from "@/content/blog";
-import type { ContentSection } from "@/content/types";
+import type { BlogPost, ContentSection } from "@/content/types";
 import {
   articleSchema,
   combineSchemaGraphs,
   faqSchema,
   articleId,
 } from "@/lib/schema";
-import { HOME_WHATSAPP_MESSAGE, absoluteUrl } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -30,6 +32,27 @@ function formatDate(date: string) {
     year: "numeric",
     timeZone: "America/Sao_Paulo",
   }).format(new Date(`${date}T12:00:00-03:00`));
+}
+
+/** Até 4 relacionados: os escolhidos no conteúdo, completados por posts da mesma categoria. */
+function getRelatedPosts(post: BlogPost, limit = 4) {
+  const picked = (post.relatedSlugs ?? []).flatMap((relatedSlug) => {
+    const relatedPost = getBlogPost(relatedSlug);
+    return relatedPost && relatedPost.slug !== post.slug ? [relatedPost] : [];
+  });
+  const sameCategory = blogPosts.filter(
+    (item) =>
+      item.slug !== post.slug &&
+      !picked.includes(item) &&
+      item.categories.some((category) => post.categories.includes(category)),
+  );
+  const others = blogPosts.filter(
+    (item) =>
+      item.slug !== post.slug &&
+      !picked.includes(item) &&
+      !sameCategory.includes(item),
+  );
+  return [...picked, ...sameCategory, ...others].slice(0, limit);
 }
 
 export function generateStaticParams() {
@@ -82,12 +105,8 @@ export default async function BlogPostPage({ params }: PageProps) {
     { name: "Blog", path: "/blog" },
     { name: post.title },
   ];
-  const related = post.relatedSlugs?.length
-    ? post.relatedSlugs.flatMap((relatedSlug) => {
-        const relatedPost = getBlogPost(relatedSlug);
-        return relatedPost ? [relatedPost] : [];
-      })
-    : blogPosts.filter((item) => item.slug !== post.slug).slice(0, 3);
+  const related = getRelatedPosts(post);
+  const topic = topicFromCategories(post.categories);
   const visibleSections: ContentSection[] = [
     ...(post.shortAnswer
       ? [
@@ -114,6 +133,11 @@ export default async function BlogPostPage({ params }: PageProps) {
       : []),
   ];
   const sectionIds = visibleSections.map((_, index) => `secao-${index + 1}`);
+  // CTA do meio: depois da metade do texto, só quando há seções suficientes.
+  const midIndex =
+    visibleSections.length >= 4
+      ? Math.floor(visibleSections.length / 2) - 1
+      : -1;
   const howToSections = post.shortAnswer
     ? post.sections.filter((section) => section.numbered?.length)
     : [];
@@ -222,30 +246,32 @@ export default async function BlogPostPage({ params }: PageProps) {
                 ))}
               </ul>
             </nav>
-            <ArticleBody sections={visibleSections} sectionIds={sectionIds} />
+            <div className="article-main">
+              <ArticleBody
+                sections={visibleSections}
+                sectionIds={sectionIds}
+                insert={
+                  midIndex >= 0
+                    ? {
+                        afterIndex: midIndex,
+                        node: (
+                          <ContentCta
+                            topic={topic}
+                            source="blog"
+                            placement="meio"
+                          />
+                        ),
+                      }
+                    : undefined
+                }
+              />
+              <ShareLinks url={absoluteUrl(path)} title={post.title} />
+              <AuthorBox author={post.author} />
+            </div>
           </div>
         </article>
 
-        <section className="article-cta">
-          <div className="container article-cta__inner">
-            <div>
-              <p className="eyebrow eyebrow--bright">
-                Leve essa organização para a empresa
-              </p>
-              <h2>Conheça o MoneySystem de ponta a ponta.</h2>
-              <p>
-                A reunião é completa, sem custo e feita por uma pessoa da nossa
-                equipe.
-              </p>
-            </div>
-            <WhatsAppCta
-              message={HOME_WHATSAPP_MESSAGE}
-              className="button button--light"
-            >
-              Falar com especialista
-            </WhatsAppCta>
-          </div>
-        </section>
+        <ContentCta topic={topic} source="blog" placement="fim" />
 
         <section className="related-posts section">
           <div className="container">

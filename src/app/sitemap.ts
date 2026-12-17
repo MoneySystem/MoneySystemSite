@@ -121,6 +121,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     {
+      url: absoluteUrl("/seguranca"),
+      lastModified: new Date("2026-12-17T12:00:00-03:00"),
+      changeFrequency: "yearly",
+      priority: 0.4,
+    },
+    {
       url: absoluteUrl("/termos"),
       lastModified: currentDate,
       changeFrequency: "yearly",

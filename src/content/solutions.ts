@@ -1,3 +1,5 @@
+import type { IconName } from "@/components/Icon";
+
 import type { ContentSection } from "./types";
 import type { ContentFaq, ContentLink } from "./resources";
 
@@ -12,6 +14,12 @@ export type SolutionContent = {
   faqs: ContentFaq[];
   related: ContentLink[];
   entities: string[];
+  /** Matiz OKLCH do acento do segmento (±50° em torno do verde da marca, ~135). */
+  accentHue: number;
+  /** Ícone do sprite usado no selo do segmento. */
+  icon: IconName;
+  /** Micro-história de uma linha: uma cena plausível do dia a dia, não uma afirmação. */
+  story: string;
 };
 
 const commonMigration =
@@ -48,6 +56,9 @@ const solution = (
 export const solutions: SolutionContent[] = [
   solution({
     slug: "oficinas",
+    accentHue: 95,
+    icon: "wrench",
+    story: "Terça, 14h: o cliente liga para saber se o carro fica pronto hoje.",
     title: "Sistema de gestão para oficinas",
     metaTitle: "Sistema para oficina com ordem de serviço",
     description: "Organize clientes, veículos, peças, ordens de serviço, notas e financeiro no MoneySystem.",
@@ -71,6 +82,9 @@ export const solutions: SolutionContent[] = [
   }),
   solution({
     slug: "autopecas",
+    accentHue: 110,
+    icon: "cog",
+    story: "Sábado, 9h: o mecânico pergunta no balcão se ainda tem a pastilha de freio.",
     title: "Sistema de gestão para autopeças",
     metaTitle: "Sistema para autopeças com estoque e vendas",
     description: "Centralize produtos, estoque, vendas, notas fiscais, clientes e financeiro da autopeça.",
@@ -94,6 +108,9 @@ export const solutions: SolutionContent[] = [
   }),
   solution({
     slug: "peliculas-e-ppf",
+    accentHue: 175,
+    icon: "sun",
+    story: "Quinta, 10h: o cliente volta e pergunta até quando vale a garantia da película.",
     title: "Sistema para películas automotivas e PPF",
     metaTitle: "Sistema para insulfilm, películas e PPF",
     description: "Ligue orçamento, agenda, ordem de serviço, materiais, garantia, nota e financeiro.",
@@ -117,6 +134,9 @@ export const solutions: SolutionContent[] = [
   }),
   solution({
     slug: "prestadores-de-servico",
+    accentHue: 160,
+    icon: "briefcase",
+    story: "Segunda, 8h: a equipe sai para três atendimentos e alguém pergunta qual já foi faturado.",
     title: "Sistema de gestão para prestadores de serviço",
     metaTitle: "Sistema para empresa prestadora de serviços",
     description: "Organize clientes, agenda, ordens, equipe, emissão fiscal e financeiro dos serviços.",
@@ -140,6 +160,9 @@ export const solutions: SolutionContent[] = [
   }),
   solution({
     slug: "comercio",
+    accentHue: 125,
+    icon: "store",
+    story: "Sexta, 18h: a loja fecha e fica a pergunta de sempre: quanto entrou hoje?",
     title: "Sistema de gestão para comércio",
     metaTitle: "Sistema para loja e comércio",
     description: "Conecte clientes, produtos, vendas, estoque, notas e financeiro em uma rotina comum.",
@@ -163,6 +186,9 @@ export const solutions: SolutionContent[] = [
   }),
   solution({
     slug: "distribuidoras",
+    accentHue: 180,
+    icon: "truck",
+    story: "Quarta, 7h: o caminhão está carregado e falta confirmar se o pedido saiu faturado.",
     title: "Sistema de gestão para distribuidoras",
     metaTitle: "Sistema para distribuidora com rotas e estoque",
     description: "Organize pedidos, estoque, financeiro, rotas, frota e operação de distribuição.",
@@ -186,6 +212,9 @@ export const solutions: SolutionContent[] = [
   }),
   solution({
     slug: "pequenas-empresas",
+    accentHue: 140,
+    icon: "sprout",
+    story: "Dia 5: o boleto do fornecedor vence e você quer saber se o caixa aguenta.",
     title: "ERP para pequenas empresas",
     metaTitle: "ERP brasileiro para pequenas empresas",
     description: "Organize financeiro, estoque, vendas, serviços e notas fiscais sem espalhar a empresa em várias ferramentas.",
@@ -209,6 +238,9 @@ export const solutions: SolutionContent[] = [
   }),
   solution({
     slug: "medias-empresas",
+    accentHue: 150,
+    icon: "building",
+    story: "Fim do mês: a diretoria pede o resultado e cada área tem uma planilha diferente.",
     title: "ERP para médias empresas",
     metaTitle: "ERP brasileiro para médias empresas",
     description:
@@ -255,6 +287,9 @@ export const solutions: SolutionContent[] = [
   }),
   solution({
     slug: "graficas",
+    accentHue: 90,
+    icon: "printer",
+    story: "Terça, 16h: o cliente quer o banner para amanhã e você precisa saber se tem lona.",
     title: "Sistema de gestão para gráficas",
     metaTitle: "Sistema para gráfica com serviços e estoque",
     description: "Organize clientes, orçamentos, serviços, materiais, notas e financeiro da gráfica.",
@@ -278,6 +313,9 @@ export const solutions: SolutionContent[] = [
   }),
   solution({
     slug: "lojas-de-moveis",
+    accentHue: 100,
+    icon: "sofa",
+    story: "Sábado, 11h: o cliente pergunta quando o armário chega e quanto falta pagar.",
     title: "Sistema de gestão para lojas de móveis",
     metaTitle: "Sistema para loja de móveis",
     description: "Organize clientes, produtos, pedidos, estoque, notas e financeiro da loja de móveis.",
@@ -301,6 +339,9 @@ export const solutions: SolutionContent[] = [
   }),
   solution({
     slug: "joalherias",
+    accentHue: 170,
+    icon: "gem",
+    story: "Véspera do Dia das Mães: a vitrine vende e o estoque precisa acompanhar.",
     title: "Sistema de gestão para joalherias",
     metaTitle: "Sistema para joalheria com estoque e vendas",
     description: "Centralize produtos, clientes, vendas, estoque, notas e resultado financeiro da joalheria.",
@@ -326,4 +367,16 @@ export const solutions: SolutionContent[] = [
 
 export function getSolution(slug: string) {
   return solutions.find((item) => item.slug === slug);
+}
+
+/** Acento, ícone e micro-história da página-guarda-chuva /solucoes/automotivo. */
+export const automotiveSegment = {
+  accentHue: 115,
+  icon: "car",
+  story: "Terça, 14h: o cliente pergunta se a peça chegou.",
+} as const satisfies Pick<SolutionContent, "accentHue" | "icon" | "story">;
+
+/** Valor de `--acc` para um matiz: L e C fixos, só o matiz muda (PLANO-MELHORIA.md, 3.2). */
+export function segmentAccent(hue: number) {
+  return `oklch(0.80 0.16 ${hue})`;
 }

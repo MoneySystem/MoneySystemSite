@@ -11,7 +11,7 @@ import {
   ORGANIZATION_ID,
   webPageSchema,
 } from "@/lib/schema";
-import { HOME_WHATSAPP_MESSAGE } from "@/lib/site";
+import { HOME_WHATSAPP_MESSAGE, MEASURED_RESPONSE_TIME } from "@/lib/site";
 
 const path = "/empresa";
 
@@ -103,10 +103,14 @@ export default function CompanyPage() {
               </article>
               <article>
 
-                <h3>Suporte 100% humano.</h3>
+                <h3>Suporte feito por pessoas.</h3>
                 <p>
-                  O atendimento é feito por pessoas, com resposta em até 5
-                  minutos nos canais e períodos informados.
+                  O atendimento é feito por pessoas da equipe, pelos canais
+                  oficiais.
+                  {/* Prazo só com medição (src/lib/site.ts). */}
+                  {MEASURED_RESPONSE_TIME
+                    ? ` Primeira resposta medida: ${MEASURED_RESPONSE_TIME}.`
+                    : null}
                 </p>
               </article>
               <article>
@@ -157,6 +161,7 @@ export default function CompanyPage() {
             </p>
             <WhatsAppCta
               message={HOME_WHATSAPP_MESSAGE}
+              cta="empresa"
               className="button button--light"
             >
               Agendar uma conversa

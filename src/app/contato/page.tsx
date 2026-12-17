@@ -6,13 +6,15 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { WhatsAppCta } from "@/components/WhatsAppCta";
 import {
   ORGANIZATION_ID,
   webPageSchema,
 } from "@/lib/schema";
 import {
-  createWhatsAppUrl,
   HOME_WHATSAPP_MESSAGE,
+  MEASURED_RESPONSE_TIME,
+  SUPPORT_HOURS,
 } from "@/lib/site";
 
 const path = "/contato";
@@ -59,14 +61,9 @@ export default function ContactPage() {
                 Conte o tipo de empresa, se há filiais, quantas pessoas usarão
                 o sistema e se precisa emitir notas fiscais.
               </p>
-              <a
-                className="button button--primary"
-                href={createWhatsAppUrl(HOME_WHATSAPP_MESSAGE)}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Falar com especialista <ArrowIcon />
-              </a>
+              <WhatsAppCta message={HOME_WHATSAPP_MESSAGE} cta="contato">
+                Falar com especialista
+              </WhatsAppCta>
             </article>
             <article>
               <p className="eyebrow">Já uso o sistema</p>
@@ -75,16 +72,26 @@ export default function ContactPage() {
                 Informe a tela, a ação realizada e a mensagem exibida. Não envie
                 senhas, certificado digital ou dados além do necessário.
               </p>
-              <a
+              {/* Horário e prazo só aparecem quando o time informar (src/lib/site.ts). */}
+              {SUPPORT_HOURS || MEASURED_RESPONSE_TIME ? (
+                <p className="contact-options__meta">
+                  {[
+                    SUPPORT_HOURS?.label,
+                    MEASURED_RESPONSE_TIME
+                      ? `Primeira resposta medida: ${MEASURED_RESPONSE_TIME}`
+                      : null,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </p>
+              ) : null}
+              <WhatsAppCta
+                message="Olá! Preciso de ajuda com o MoneySystem."
+                cta="contato-suporte"
                 className="button button--dark"
-                href={createWhatsAppUrl(
-                  "Olá! Preciso de ajuda com o MoneySystem.",
-                )}
-                target="_blank"
-                rel="noreferrer"
               >
-                Falar com suporte <ArrowIcon />
-              </a>
+                Falar com suporte
+              </WhatsAppCta>
             </article>
           </div>
         </section>

@@ -5,9 +5,14 @@ import { notFound } from "next/navigation";
 import { ArticleBody } from "@/components/ArticleBody";
 import { ArrowIcon } from "@/components/ArrowIcon";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ContentCta, topicFromHelpCategory } from "@/components/ContentCta";
+import { HelpFeedback } from "@/components/HelpFeedback";
+import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { WhatsAppCta } from "@/components/WhatsAppCta";
+import { helpCategoryIcon } from "@/components/help-icons";
 import {
   getArticlesByCategory,
   getHelpArticle,
@@ -15,7 +20,6 @@ import {
   helpArticles,
 } from "@/content/help";
 import { articleSchema } from "@/lib/schema";
-import { createWhatsAppUrl } from "@/lib/site";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -136,7 +140,10 @@ export default async function HelpArticlePage({ params }: PageProps) {
                   { label: article.title },
                 ]}
               />
-              <p className="eyebrow eyebrow--bright">{category.title}</p>
+              <p className="eyebrow eyebrow--bright eyebrow--icon">
+                <Icon name={helpCategoryIcon(category.slug)} size={16} />
+                {category.title}
+              </p>
               <h1>{article.title}</h1>
               <p>{article.summary}</p>
               <small>
@@ -154,22 +161,21 @@ export default async function HelpArticlePage({ params }: PageProps) {
               <div>
                 <strong>Precisa de uma pessoa?</strong>
                 <p>
-                  O suporte humano responde em até 5 minutos nos canais e
-                  períodos informados pela equipe.
+                  Fale com o suporte pelo WhatsApp e conte em qual tela a
+                  dúvida apareceu.
                 </p>
-                <a
-                  href={createWhatsAppUrl(
-                    `Olá! Preciso de ajuda com: ${article.title}`,
-                  )}
-                  target="_blank"
-                  rel="noreferrer"
+                <WhatsAppCta
+                  message={`Olá! Preciso de ajuda com: ${article.title}`}
+                  cta="ajuda-artigo-lateral"
+                  className="help-article-aside__whatsapp"
                 >
                   Falar com suporte
-                </a>
+                </WhatsAppCta>
               </div>
             </aside>
             <div>
               <ArticleBody sections={article.sections} />
+              <HelpFeedback path={path} />
               <aside className="help-concept-link">
                 <p className="eyebrow">{conceptLink.label}</p>
                 <h2>{conceptLink.title}</h2>
@@ -180,6 +186,13 @@ export default async function HelpArticlePage({ params }: PageProps) {
             </div>
           </div>
         </article>
+
+        <ContentCta
+          topic={topicFromHelpCategory(category.slug)}
+          source="ajuda"
+          placement="fim"
+          articleTitle={article.title}
+        />
 
         {related.length > 0 ? (
           <section className="related-help section section--warm">

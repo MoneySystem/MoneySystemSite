@@ -1,0 +1,698 @@
+/*
+ * Páginas internas (blog, ajuda, recursos, soluções, segurança, 404).
+ * Importado no topo de editorial.css. Tokens em motion.css; só transform e opacity animam.
+ */
+
+/* ---------- Base comum ---------- */
+
+.article-main {
+  min-width: 0;
+}
+
+.eyebrow--icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Com ícone, o ícone faz o papel do traço do fio (motion.css). */
+.eyebrow.eyebrow--icon::before {
+  display: none;
+}
+
+/* ---------- CTA contextual (ContentCta) ---------- */
+
+.content-cta__icon {
+  display: grid;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--verde-vivo);
+  color: var(--carbono);
+}
+
+.article-body > .content-cta--inline {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 3rem 0;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--green);
+  border-radius: var(--radius-md);
+  background: var(--green-tint);
+}
+
+.article-body > .content-cta--inline + section {
+  margin-top: 0;
+}
+
+.article-body .content-cta--inline .content-cta__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+
+.article-layout .article-body .content-cta--inline p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.article-layout .article-body .content-cta--inline .content-cta__eyebrow {
+  color: var(--green-ink);
+  font-size: var(--caption-size);
+  font-weight: 600;
+}
+
+.article-layout .article-body .content-cta--inline .content-cta__title {
+  margin: 4px 0 10px;
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.content-cta--inline .text-link {
+  color: var(--green-ink);
+  font-weight: 600;
+}
+
+.content-cta:is(.content-cta--band, .content-cta--support) {
+  padding-block: clamp(3rem, 7vw, 4.5rem);
+}
+
+.content-cta__inner {
+  display: grid;
+  align-items: center;
+  gap: 24px clamp(24px, 4vw, 48px);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.content-cta__inner h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.content-cta__inner p:not(.eyebrow) {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--muted-foreground, var(--dark-ink-2));
+}
+
+.content-cta__inner .content-cta__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: var(--caption-size);
+}
+
+@media (max-width: 760px) {
+  .content-cta__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .content-cta__inner .button {
+    justify-self: start;
+  }
+}
+
+/* ---------- Compartilhar e autor ---------- */
+
+.share-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3.5rem;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.share-links__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 8px 0 0;
+  color: var(--ink-2);
+  font-size: var(--caption-size);
+  font-weight: 600;
+}
+
+.share-links__item {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--caption-size);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--dur-1) var(--ease-out-quart);
+}
+
+.share-links__item:hover {
+  border-color: var(--green-ink);
+}
+
+.share-links__item .icon {
+  color: var(--green-ink);
+}
+
+.author-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-top: 32px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.author-box__avatar {
+  display: grid;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--carbono);
+  color: var(--verde-vivo);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.article-layout .author-box p {
+  margin: 0 0 10px;
+  color: var(--ink-2);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.article-layout .author-box .author-box__label {
+  margin: 0;
+  font-size: var(--caption-size);
+}
+
+.article-layout .author-box .author-box__name {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+/* ---------- Central de Ajuda ---------- */
+
+.help-search__field {
+  position: relative;
+}
+
+.help-search__kbd,
+.help-search__hint kbd {
+  display: inline-grid;
+  min-width: 26px;
+  height: 26px;
+  place-items: center;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink-2);
+  font: 600 0.8rem/1 var(--font-display);
+}
+
+.help-search__hint {
+  margin: 10px 0 0;
+  color: var(--dark-ink-2);
+  font-size: var(--caption-size);
+}
+
+.help-search__hint kbd {
+  min-width: 22px;
+  height: 22px;
+  margin-inline: 2px;
+}
+
+/* Atalho de teclado só faz sentido com teclado físico. */
+@media (hover: none), (pointer: coarse) {
+  .help-search__kbd,
+  .help-search__hint {
+    display: none;
+  }
+}
+
+.help-search__empty {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.help-search__empty-icon {
+  display: grid;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--green-tint);
+  color: var(--green-ink);
+}
+
+.help-search__results .help-search__empty p {
+  margin: 4px 0 10px;
+  color: var(--ink-2);
+  font-size: 0.9rem;
+}
+
+.help-search__results .help-search__empty-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.help-search__results .help-search__empty-links a {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  font-size: var(--caption-size);
+  font-weight: 600;
+}
+
+.help-search__results .help-search__empty-links a:hover {
+  border-color: var(--green-ink);
+  background: transparent;
+}
+
+.help-search__results .help-search__empty-links span {
+  font-weight: inherit;
+}
+
+.help-search__empty-links .arrow-icon {
+  width: 14px;
+}
+
+.category-card > h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.category-card__icon {
+  display: grid;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--green-tint);
+  color: var(--green-ink);
+}
+
+.help-article-aside__whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.help-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 3rem;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.help-feedback > .icon {
+  color: var(--green-ink);
+}
+
+.help-feedback .help-feedback__question {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.help-feedback__choices {
+  display: flex;
+  gap: 8px;
+}
+
+.help-feedback__choice {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--dur-1) var(--ease-out-quart);
+}
+
+.help-feedback__choice:hover,
+.help-feedback__choice[aria-pressed="true"] {
+  border-color: var(--green-ink);
+}
+
+.help-feedback__choice[aria-pressed="true"] {
+  background: var(--green-tint);
+}
+
+.help-feedback__choice:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.help-feedback__form {
+  display: grid;
+  flex-basis: 100%;
+  gap: 8px;
+}
+
+.help-feedback__form label {
+  color: var(--ink-2);
+  font-size: var(--caption-size);
+  font-weight: 600;
+}
+
+.help-feedback__form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+.help-feedback__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.help-feedback__actions small {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.help-feedback .help-feedback__error {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--caption-size);
+}
+
+/* ---------- Soluções por segmento: acento ---------- */
+
+.segment-page {
+  /* Valor padrão; a página sobrescreve com o matiz do segmento (solutions.ts). */
+  --acc: oklch(0.8 0.16 135);
+}
+
+.segment-page :is(.topic-hero, .solution-hero) {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Forma de fundo ("tapete" do Blobmaker, estática): só cor do acento, sem animação. */
+.segment-page :is(.topic-hero, .solution-hero)::before {
+  position: absolute;
+  z-index: -1;
+  top: -12%;
+  right: -8%;
+  width: min(62vw, 760px);
+  aspect-ratio: 1;
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  background: var(--acc);
+  content: "";
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.segment-page .solution-hero::before {
+  opacity: 0.12;
+}
+
+.segment-badge {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.segment-badge__tile {
+  display: grid;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--acc);
+  color: var(--carbono);
+}
+
+main.segment-page .segment-badge .segment-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 600;
+}
+
+.segment-badge .segment-eyebrow::before {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--acc);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--acc) 30%, transparent);
+  content: "";
+}
+
+.segment-page .segment-story {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding: 8px 14px;
+  border: 1px solid color-mix(in oklch, var(--acc) 55%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--acc) 16%, transparent);
+  color: inherit;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.segment-page .solution-hero__content > .segment-story {
+  margin: 0 0 24px;
+  color: var(--dark-ink);
+  font-size: 0.95rem;
+}
+
+.segment-page .segment-hero__content > .button {
+  margin-top: 28px;
+}
+
+/* ---------- Recursos ---------- */
+
+.resource-steps {
+  margin-bottom: 3.5rem;
+}
+
+.resource-steps h2 {
+  margin-bottom: 24px;
+  font-size: var(--heading-size);
+}
+
+.resource-steps ol {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  counter-reset: none;
+}
+
+.resource-steps li {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.resource-steps__number {
+  color: var(--green-ink);
+  font-size: var(--caption-size);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.resource-steps strong {
+  font-size: 1.125rem;
+}
+
+.resource-steps p {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+@media (max-width: 760px) {
+  .resource-steps ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.resource-help .related-help__grid > a {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 24px;
+}
+
+.resource-help .related-help__grid > a > .arrow-icon {
+  position: static;
+  color: var(--green-ink);
+}
+
+@media (max-width: 720px) {
+  .resource-help .related-help__grid > a {
+    grid-template-columns: minmax(0, 1fr) 24px;
+  }
+
+  .resource-help .related-help__grid > a > p {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .resource-help .related-help__grid > a > .arrow-icon {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* ---------- Segurança ---------- */
+
+.security-content h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.security-content h2 .icon {
+  color: var(--green-ink);
+}
+
+.security-contact {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  margin-top: 28px;
+  padding: 22px;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+}
+
+.security-contact p {
+  margin: 0;
+}
+
+/* ---------- Contato ---------- */
+
+.contact-options__meta {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--caption-size);
+}
+
+/* ---------- Rodapé ---------- */
+
+.site-footer__column .site-footer__support-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.site-footer__bottom .site-footer__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- 404 e erro ---------- */
+
+.not-found-page__icon {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  margin-bottom: 24px;
+  border-radius: 18px;
+  background: var(--carbono);
+  color: var(--verde-vivo);
+}
+
+.not-found-page .button-row {
+  margin-top: 28px;
+}
+
+.not-found-page__links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 40px 0 0;
+  padding: 24px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.not-found-page__links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--caption-size);
+  font-weight: 600;
+}
+
+.not-found-page__links a:hover {
+  border-color: var(--green-ink);
+}
+
+.not-found-page__links .icon {
+  color: var(--green-ink);
+}

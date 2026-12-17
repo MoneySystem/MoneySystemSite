@@ -1,18 +1,27 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ArrowIcon } from "@/components/ArrowIcon";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { SegmentPreview } from "@/components/SegmentPreview";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { WhatsAppCta } from "@/components/WhatsAppCta";
+import { automotiveSegment, segmentAccent } from "@/content/solutions";
 import { servicePageSchema } from "@/lib/schema";
 import {
   AUTOMOTIVE_WHATSAPP_MESSAGE,
+  MEASURED_RESPONSE_TIME,
 } from "@/lib/site";
+
+// Prazo de resposta só aparece quando o time medir (src/lib/site.ts). Até lá, nada de "até 5 min".
+const responseClaim = MEASURED_RESPONSE_TIME
+  ? `Primeira resposta em ${MEASURED_RESPONSE_TIME}`
+  : null;
 
 export const metadata: Metadata = {
   title: "Sistema para oficinas, autopeças, películas e PPF",
@@ -83,7 +92,7 @@ const automotiveFaq = [
   {
     question: "O atendimento é humano?",
     answer:
-      "Sim. O suporte é feito por pessoas, com resposta em até 5 minutos nos canais e períodos informados pela equipe.",
+      "Sim. O suporte é feito por pessoas da equipe MoneySystem, pelos canais oficiais de atendimento.",
   },
 ];
 
@@ -91,7 +100,11 @@ export default function AutomotiveSolutionPage() {
   return (
     <>
       <SiteHeader />
-      <main id="conteudo">
+      <main
+        id="conteudo"
+        className="segment-page"
+        style={{ "--acc": segmentAccent(automotiveSegment.accentHue) } as CSSProperties}
+      >
         <section className="solution-hero">
           <div className="container">
             <Breadcrumbs
@@ -103,9 +116,14 @@ export default function AutomotiveSolutionPage() {
             />
             <div className="solution-hero__grid">
               <div className="solution-hero__content">
-                <p className="eyebrow eyebrow--bright">
-                  Gestão para o setor automotivo
-                </p>
+                <div className="segment-badge">
+                  <span className="segment-badge__tile" aria-hidden="true">
+                    <Icon name={automotiveSegment.icon} size={24} />
+                  </span>
+                  <p className="eyebrow eyebrow--bright segment-eyebrow">
+                    Gestão para o setor automotivo
+                  </p>
+                </div>
                 <h1>
                   Seu negócio automotivo, do orçamento ao caixa, em ordem.
                 </h1>
@@ -113,13 +131,20 @@ export default function AutomotiveSolutionPage() {
                   Organize clientes, veículos, peças, estoque, serviços, ordens,
                   notas fiscais, garantias e financeiro no mesmo sistema.
                 </p>
-                <WhatsAppCta message={AUTOMOTIVE_WHATSAPP_MESSAGE}>
+                <p className="segment-story">
+                  <Icon name="clock" size={16} />
+                  <span>{automotiveSegment.story}</span>
+                </p>
+                <WhatsAppCta
+                  message={AUTOMOTIVE_WHATSAPP_MESSAGE}
+                  cta="solucao-automotivo-hero"
+                >
                   Falar com um especialista automotivo
                 </WhatsAppCta>
                 <ul className="hero__trust">
                   <li>Reunião completa, sem custo</li>
                   <li>Migração gratuita</li>
-                  <li>Resposta humana em até 5 min</li>
+                  <li>{responseClaim ?? "Suporte feito por pessoas"}</li>
                 </ul>
               </div>
               <div>
@@ -319,10 +344,17 @@ export default function AutomotiveSolutionPage() {
               </div>
               <div>
                 <strong>Atendimento</strong>
-                <span>Suporte 100% humano em até 5 minutos</span>
+                <span>
+                  {responseClaim
+                    ? `Suporte feito por pessoas · ${responseClaim.toLowerCase()}`
+                    : "Suporte feito por pessoas da equipe"}
+                </span>
               </div>
             </div>
-            <WhatsAppCta message={AUTOMOTIVE_WHATSAPP_MESSAGE}>
+            <WhatsAppCta
+              message={AUTOMOTIVE_WHATSAPP_MESSAGE}
+              cta="solucao-automotivo-migracao"
+            >
               Agendar minha reunião sem custo
             </WhatsAppCta>
           </div>
@@ -385,12 +417,14 @@ export default function AutomotiveSolutionPage() {
             </p>
             <WhatsAppCta
               message={AUTOMOTIVE_WHATSAPP_MESSAGE}
+              cta="solucao-automotivo-final"
               className="button button--light"
             >
               Falar com especialista automotivo
             </WhatsAppCta>
             <small>
-              Reunião sem custo · migração gratuita · resposta em até 5 minutos
+              Reunião sem custo · migração gratuita
+              {responseClaim ? ` · ${responseClaim.toLowerCase()}` : null}
             </small>
           </div>
         </section>

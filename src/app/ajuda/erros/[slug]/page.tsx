@@ -3,12 +3,14 @@ import { notFound } from "next/navigation";
 
 import { ArticleBody } from "@/components/ArticleBody";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ContentCta } from "@/components/ContentCta";
+import { HelpFeedback } from "@/components/HelpFeedback";
+import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getHelpError, helpErrors } from "@/content/help";
 import { articleSchema } from "@/lib/schema";
-import { createWhatsAppUrl } from "@/lib/site";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -68,7 +70,10 @@ export default async function HelpErrorArticlePage({ params }: PageProps) {
                   { label: article.title },
                 ]}
               />
-              <p className="eyebrow eyebrow--bright">Erro frequente</p>
+              <p className="eyebrow eyebrow--bright eyebrow--icon">
+                <Icon name="alert" size={16} />
+                Erro frequente
+              </p>
               <h1>{article.title}</h1>
               <p>{article.summary}</p>
             </div>
@@ -82,31 +87,19 @@ export default async function HelpErrorArticlePage({ params }: PageProps) {
                 afetado.
               </p>
             </aside>
-            <ArticleBody sections={article.sections} />
+            <div className="article-main">
+              <ArticleBody sections={article.sections} />
+              <HelpFeedback path={path} />
+            </div>
           </div>
         </article>
 
-        <section className="error-support">
-          <div className="container error-support__inner">
-            <div>
-              <h2>Ainda não resolveu?</h2>
-              <p>
-                Fale com nosso suporte humano e envie a mensagem completa do
-                erro. Respondemos em até 5 minutos.
-              </p>
-            </div>
-            <a
-              className="button button--light"
-              href={createWhatsAppUrl(
-                `Olá! Preciso de ajuda com o erro: ${article.title}`,
-              )}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Falar com suporte
-            </a>
-          </div>
-        </section>
+        <ContentCta
+          topic={article.slug.includes("estoque") ? "estoque" : "fiscal"}
+          source="erro"
+          placement="fim"
+          articleTitle={article.title}
+        />
       </main>
       <SiteFooter />
       <JsonLd data={structuredData} />

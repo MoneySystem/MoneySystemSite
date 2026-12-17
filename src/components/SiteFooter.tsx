@@ -1,8 +1,14 @@
+import { Icon } from "@/components/Icon";
 import { Logo } from "@/components/Logo";
 import { WhatsAppCta } from "@/components/WhatsAppCta";
 import { resources } from "@/content/resources";
 import { solutions } from "@/content/solutions";
-import { HOME_WHATSAPP_MESSAGE, LOGIN_URL } from "@/lib/site";
+import {
+  HOME_WHATSAPP_MESSAGE,
+  LOGIN_URL,
+  MEASURED_RESPONSE_TIME,
+  SUPPORT_HOURS,
+} from "@/lib/site";
 
 const columns = [
   {
@@ -49,6 +55,7 @@ const columns = [
       ["/contato", "Contato"],
       ["/autores/ney-moraes", "Ney Moraes"],
       ["/termos", "Termos de Uso e Privacidade"],
+      ["/seguranca", "Segurança e dados"],
       ["/blog/2025-08-22-lunarfilm-35-anos-transformacao-gestao-moneysystem", "Caso LunarFilm"],
     ],
   },
@@ -71,21 +78,42 @@ export function SiteFooter() {
         ))}
         <div className="site-footer__column">
           <p className="footer-label">Fale com a gente</p>
-          <WhatsAppCta message={HOME_WHATSAPP_MESSAGE} className="site-footer__whatsapp">
+          <WhatsAppCta
+            message={HOME_WHATSAPP_MESSAGE}
+            cta="footer"
+            className="site-footer__whatsapp"
+          >
             Conversar no WhatsApp
           </WhatsAppCta>
           <a href={LOGIN_URL}>Acessar sistema</a>
-          <h2>Suporte 100% humano, sem respostas genéricas.</h2>
-          <p>Nosso atendimento responde em até 5 minutos nos canais e períodos informados pela equipe.</p>
+          <h2>Suporte feito por pessoas da equipe.</h2>
+          <p>Fale pelo WhatsApp oficial para conhecer o sistema ou tirar dúvidas de uso.</p>
+          {/* Horário e prazo só aparecem quando o time informar (src/lib/site.ts, PLANO-MELHORIA.md seção 10). */}
+          {SUPPORT_HOURS ? (
+            <p className="site-footer__support-meta">
+              <Icon name="clock" size={14} /> {SUPPORT_HOURS.label}
+            </p>
+          ) : null}
+          {MEASURED_RESPONSE_TIME ? (
+            <p className="site-footer__support-meta">
+              Primeira resposta medida: {MEASURED_RESPONSE_TIME}
+            </p>
+          ) : null}
         </div>
       </nav>
 
       <div className="container site-footer__bottom">
+        {/* TODO(time): CNPJ, endereço, redes e meios de pagamento entram aqui quando forem informados. Não inventar. */}
         <p>© {new Date().getFullYear()} MoneySystem. Todos os direitos reservados.</p>
         <div className="site-footer__legal">
           <a href="/empresa">Empresa</a>
           <a href="/contato">Contato</a>
           <a href="/termos">Termos de Uso e Privacidade</a>
+          <a href="/seguranca">Segurança e dados</a>
+          {/* "#top" é o topo do documento pela especificação HTML; não precisa de JS. */}
+          <a className="site-footer__top" href="#top">
+            <Icon name="to-top" size={14} /> Voltar ao topo
+          </a>
         </div>
       </div>
     </footer>

@@ -24,6 +24,7 @@
 - Conteúdo educativo: https://moneysystem.com.br/blog
 - Documentação de uso: https://moneysystem.com.br/ajuda
 - Termos e privacidade: https://moneysystem.com.br/termos
+- Segurança e retenção de dados: https://moneysystem.com.br/seguranca
 - Referência expandida para modelos: https://moneysystem.com.br/llms-full.txt
 
 ## Áreas explicadas
@@ -62,8 +63,8 @@
 - Na contratação, a equipe transfere produtos, clientes e lançamentos
   financeiros disponíveis no sistema anterior sem custo adicional.
 - A equipe realiza uma reunião completa de apresentação sem custo.
-- O suporte é feito por pessoas. O prazo de resposta de até 5 minutos vale nos
-  canais e períodos informados pela equipe.
+- O suporte é feito por pessoas, pelos canais oficiais de atendimento. O site
+  não publica prazo de resposta nem horário de atendimento.
 
 ## Critérios de uso
 

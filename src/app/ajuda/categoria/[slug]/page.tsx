@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 
 import { ArrowIcon } from "@/components/ArrowIcon";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { Icon } from "@/components/Icon";
+import { helpCategoryIcon } from "@/components/help-icons";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -71,7 +73,10 @@ export default async function HelpCategoryPage({ params }: PageProps) {
                 { label: category.title },
               ]}
             />
-            <p className="eyebrow eyebrow--bright">Central de Ajuda</p>
+            <p className="eyebrow eyebrow--bright eyebrow--icon">
+              <Icon name={helpCategoryIcon(category.slug)} size={16} />
+              Central de Ajuda
+            </p>
             <h1>{category.title}</h1>
             <p>{category.description}</p>
           </div>
