@@ -1426,6 +1426,18 @@ a:hover .arrow-icon--down,
   padding-left: 1.35rem;
 }
 
+.article-body .inline-link {
+  color: var(--green-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.article-body .inline-link:hover {
+  text-decoration-thickness: 2px;
+}
+
 .article-body li::marker {
   color: var(--green-ink);
   font-weight: 720;

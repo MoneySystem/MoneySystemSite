@@ -35,11 +35,27 @@ const securityHeaders = [
   },
 ];
 
+/** Domínio oficial. Fixo de propósito: o destino não pode variar por ambiente. */
+const CANONICAL_ORIGIN = "https://moneysystem.com.br";
+
+/**
+ * Endereço de produção da Vercel que o Google indexou como cópia do site.
+ * Os endereços de preview já saem com `x-robots-tag: noindex` e ficam de fora.
+ */
+const DUPLICATE_HOST = "money-system-site\\.vercel\\.app";
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   async redirects() {
     return [
+      // Primeiro da lista: leva ao domínio oficial antes de qualquer outra regra.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: DUPLICATE_HOST }],
+        destination: `${CANONICAL_ORIGIN}/:path*`,
+        permanent: true,
+      },
       {
         source: "/terms",
         destination: "/termos",

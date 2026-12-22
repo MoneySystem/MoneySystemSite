@@ -14,7 +14,7 @@ import {
 } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "O sistema que coloca sua empresa em ordem",
+  title: "Sistema de gestão empresarial (ERP) | MoneySystem",
   description:
     "Organize financeiro, estoque, vendas, notas fiscais, serviços e equipe. Migração gratuita, reunião sem custo e suporte 100% humano.",
   alternates: { canonical: "/" },

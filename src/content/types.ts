@@ -1,3 +1,8 @@
+/**
+ * Em `paragraphs`, `bullets` e `note`, `[texto](/rota)` vira link interno
+ * (src/lib/inline-links.ts). Não use em `heading` nem em `numbered`: esses
+ * campos também alimentam o índice do artigo e o JSON-LD.
+ */
 export type ContentSection = {
   heading: string;
   paragraphs?: string[];

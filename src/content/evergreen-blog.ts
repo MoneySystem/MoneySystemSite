@@ -55,7 +55,7 @@ export const evergreenBlogPosts = [
       {
         heading: "ERP é uma base comum para a empresa",
         paragraphs: [
-          "ERP é a sigla de Enterprise Resource Planning, ou planejamento dos recursos da empresa. Em linguagem simples, é um sistema que organiza processos diferentes em um mesmo ambiente: o pedido feito pela equipe comercial pode atualizar o estoque, gerar um valor a receber, manter o histórico do cliente e preparar a emissão de um documento fiscal.",
+          "ERP é a sigla de Enterprise Resource Planning, ou planejamento dos recursos da empresa. Em linguagem simples, é um [sistema de gestão empresarial](/erp) que organiza processos diferentes em um mesmo ambiente: o pedido feito pela equipe comercial pode atualizar o estoque, gerar um valor a receber, manter o histórico do cliente e preparar a emissão de um documento fiscal.",
           "A principal ideia não é ter muitas telas. É evitar que a mesma informação seja digitada várias vezes e permitir que as áreas trabalhem com dados consistentes.",
         ],
       },
@@ -63,8 +63,8 @@ export const evergreenBlogPosts = [
         heading: "Quais áreas um ERP pode conectar",
         bullets: [
           "Vendas, propostas, pedidos e acompanhamento comercial.",
-          "Contas a pagar e receber, caixa, conciliação e DRE.",
-          "Produtos, entradas, saídas, inventário e compras.",
+          "[Contas a pagar e receber](/recursos/controle-financeiro), caixa, conciliação e DRE.",
+          "Produtos, [entradas, saídas, inventário](/recursos/controle-de-estoque) e compras.",
           "Clientes, fornecedores e histórico de relacionamento.",
           "Serviços, agenda, ordens de serviço e garantias.",
           "NF-e, NFC-e ou NFS-e, conforme a atividade, o plano e a configuração fiscal.",
@@ -85,7 +85,7 @@ export const evergreenBlogPosts = [
           "A empresa abriu uma filial ou aumentou a quantidade de usuários e processos.",
         ],
         paragraphs: [
-          "O tamanho da empresa não é o único critério. Uma operação pequena, mas com estoque, emissão fiscal e muitos serviços, pode sentir essa necessidade antes de uma empresa maior com rotina simples.",
+          "O tamanho da empresa não é o único critério. Uma [pequena empresa](/solucoes/pequenas-empresas) com estoque, emissão fiscal e muitos serviços pode sentir essa necessidade antes de uma empresa maior com rotina simples.",
         ],
       },
       {
@@ -179,7 +179,7 @@ export const evergreenBlogPosts = [
       {
         heading: "O funcionamento começa por dados organizados",
         paragraphs: [
-          "Um ERP funciona a partir de cadastros e movimentações. Clientes, fornecedores, produtos, serviços, contas, usuários e regras fiscais formam a base; vendas, compras, pagamentos, recebimentos e ordens de serviço formam o movimento diário.",
+          "Um ERP funciona a partir de cadastros e movimentações. Clientes, fornecedores, produtos, serviços, contas, usuários e regras fiscais formam a base; vendas, compras, pagamentos, recebimentos e [ordens de serviço](/recursos/ordem-de-servico) formam o movimento diário.",
           "Quando essa base é bem preparada, o sistema consegue relacionar uma operação às demais sem criar cópias desconectadas.",
         ],
       },
@@ -202,7 +202,7 @@ export const evergreenBlogPosts = [
       {
         heading: "Módulos compartilham a mesma informação",
         bullets: [
-          "O cadastro do cliente apoia venda, cobrança, nota e histórico.",
+          "O [cadastro do cliente](/recursos/clientes-e-vendas) apoia venda, cobrança, nota e histórico.",
           "O cadastro do produto apoia compra, venda, estoque e tributação.",
           "O plano de contas organiza pagamentos, recebimentos e análise financeira.",
           "A ordem de serviço reúne execução, materiais, responsáveis e entrega.",
@@ -223,7 +223,7 @@ export const evergreenBlogPosts = [
         heading: "Relatórios dependem do momento do registro",
         bullets: [
           "Informação lançada no momento correto melhora a visão do dia.",
-          "Categorias financeiras consistentes tornam a DRE mais útil.",
+          "Categorias financeiras consistentes tornam a [DRE](/recursos/fluxo-de-caixa-e-dre) mais útil.",
           "Entradas e saídas documentadas aumentam a confiança no estoque.",
           "Status atualizados mostram pedidos e serviços realmente pendentes.",
           "Conciliação e inventário revelam diferenças entre sistema e realidade.",
@@ -303,7 +303,7 @@ export const evergreenBlogPosts = [
       {
         heading: "A escolha começa por um diagnóstico",
         paragraphs: [
-          "Escolher um ERP significa encontrar um sistema compatível com a forma como a empresa vende, entrega, compra, recebe, paga e presta contas. Antes de comparar fornecedores, registre onde as informações se perdem, quais tarefas são repetidas e quais respostas demoram a aparecer.",
+          "Escolher um [ERP](/erp) significa encontrar um sistema compatível com a forma como a empresa vende, entrega, compra, recebe, paga e presta contas. Antes de comparar fornecedores, registre onde as informações se perdem, quais tarefas são repetidas e quais respostas demoram a aparecer.",
           "Esse diagnóstico evita contratar recursos impressionantes que não resolvem o problema principal.",
         ],
       },
@@ -322,14 +322,14 @@ export const evergreenBlogPosts = [
       {
         heading: "Valide a aderência ao Brasil e ao seu setor",
         bullets: [
-          "NF-e, NFC-e e NFS-e necessárias à operação.",
+          "[NF-e, NFC-e e NFS-e](/recursos/emissao-de-nota-fiscal) necessárias à operação.",
           "Regras por estado ou município e integrações com os autorizadores.",
           "Certificado, credenciamento e contingência quando aplicáveis.",
           "Cadastros tributários e apoio na configuração inicial.",
-          "Fluxos específicos, como ordem de serviço, veículo, garantia, lote ou filial.",
+          "Fluxos específicos, como [ordem de serviço](/recursos/ordem-de-servico), veículo, garantia, lote ou filial.",
         ],
         paragraphs: [
-          "O ERP transmite informações configuradas pela empresa, mas não substitui a definição tributária feita com a contabilidade. Confirme o cenário fiscal antes da contratação.",
+          "O ERP transmite informações configuradas pela empresa, mas não substitui a definição tributária feita com a contabilidade. Confirme o cenário fiscal antes da contratação e compare a rotina do seu setor com as [soluções por segmento](/solucoes).",
         ],
       },
       {
@@ -429,7 +429,7 @@ export const evergreenBlogPosts = [
       {
         heading: "A diferença principal é a integração",
         paragraphs: [
-          "Uma planilha registra aquilo que alguém preencheu naquele arquivo. Um ERP registra uma operação e pode relacioná-la às demais áreas. Essa integração é a diferença central: o pedido, o estoque, o recebimento e o cliente deixam de existir como versões independentes.",
+          "Uma planilha registra aquilo que alguém preencheu naquele arquivo. Um [ERP](/erp) registra uma operação e pode relacioná-la às demais áreas. Essa integração é a diferença central: o pedido, o estoque, o recebimento e o cliente deixam de existir como versões independentes.",
           "Por isso, a resposta não depende apenas do número de linhas. Depende da quantidade de processos e pessoas que precisam confiar na mesma informação.",
         ],
       },
@@ -450,7 +450,7 @@ export const evergreenBlogPosts = [
         heading: "Onde o ERP é mais adequado",
         bullets: [
           "Várias pessoas registram ou consultam as mesmas operações.",
-          "Uma venda precisa refletir no estoque e no financeiro.",
+          "Uma venda precisa refletir no [estoque](/recursos/controle-de-estoque) e no [financeiro](/recursos/controle-financeiro).",
           "Há contas, documentos e tarefas com vencimento.",
           "A empresa precisa de permissões e histórico de alterações.",
           "Filiais ou equipes trabalham sobre cadastros compartilhados.",
@@ -547,7 +547,7 @@ export const evergreenBlogPosts = [
       {
         heading: "Organização é saber o que acontece, quem cuida e quando termina",
         paragraphs: [
-          "Uma empresa organizada consegue acompanhar uma operação do início ao fim. Um pedido tem responsável, prazo, itens, condição de pagamento, entrega e resultado. Uma despesa tem origem, vencimento, categoria e comprovação.",
+          "Uma empresa organizada consegue acompanhar uma operação do início ao fim. Um [pedido de venda](/recursos/clientes-e-vendas) tem responsável, prazo, itens, condição de pagamento, entrega e resultado. Uma despesa tem origem, vencimento, categoria e comprovação.",
           "Quando essas informações ficam na memória, em mensagens ou em arquivos separados, o dono passa a administrar por interrupções. A organização começa ao transformar o trabalho em um fluxo visível.",
         ],
       },
@@ -596,9 +596,9 @@ export const evergreenBlogPosts = [
         bullets: [
           "Faturamento e vendas não concluídas.",
           "Recebimentos atrasados e compromissos futuros.",
-          "Saldo e projeção de caixa.",
+          "Saldo e [projeção de caixa](/recursos/fluxo-de-caixa-e-dre).",
           "Margem e resultado na DRE.",
-          "Giro, ruptura e divergência de estoque.",
+          "Giro, ruptura e [divergência de estoque](/recursos/controle-de-estoque).",
           "Prazo e quantidade de pedidos ou serviços pendentes.",
         ],
         paragraphs: [
@@ -608,7 +608,7 @@ export const evergreenBlogPosts = [
       {
         heading: "Centralize a informação oficial",
         paragraphs: [
-          "Defina onde cada informação deve ser registrada e evite duas fontes oficiais. Um ERP pode conectar as áreas, mas a empresa precisa combinar quando a operação é criada, quem atualiza o status e como as diferenças serão corrigidas.",
+          "Defina onde cada informação deve ser registrada e evite duas fontes oficiais. Um [ERP para pequenas empresas](/solucoes/pequenas-empresas) pode conectar as áreas, mas a empresa precisa combinar quando a operação é criada, quem atualiza o status e como as diferenças serão corrigidas.",
           "No MoneySystem, a implantação pode incluir transferência de produtos, clientes e lançamentos financeiros, além de uma reunião de apresentação do sistema. Confirme previamente o formato dos dados e o escopo aplicável à sua operação.",
         ],
         note:
@@ -671,7 +671,7 @@ export const evergreenBlogPosts = [
       {
         heading: "Fluxo de caixa é o calendário do dinheiro",
         paragraphs: [
-          "O fluxo de caixa organiza quando o dinheiro entra e quando precisa sair. Ele responde se a empresa terá recursos para pagar salários, fornecedores, impostos, aluguel e outras obrigações nas datas previstas.",
+          "O [fluxo de caixa](/recursos/fluxo-de-caixa-e-dre) organiza quando o dinheiro entra e quando precisa sair. Ele responde se a empresa terá recursos para pagar salários, fornecedores, impostos, aluguel e outras obrigações nas datas previstas.",
           "Uma empresa pode vender bem e ainda enfrentar falta de caixa se recebe em parcelas e paga seus custos antes. Por isso, valor e data precisam aparecer juntos.",
         ],
       },
@@ -728,7 +728,7 @@ export const evergreenBlogPosts = [
           "Usar saldo de caixa como sinônimo de lucro.",
         ],
         note:
-          "O MoneySystem organiza rotinas financeiras e DRE dentro do sistema de gestão empresarial. A classificação contábil, o regime tributário e a interpretação do resultado devem ser validados com o contador da empresa.",
+          "O MoneySystem organiza [rotinas financeiras](/recursos/controle-financeiro) e DRE dentro do sistema de gestão empresarial. A classificação contábil, o regime tributário e a interpretação do resultado devem ser validados com o contador da empresa.",
       },
     ],
   },
@@ -787,7 +787,7 @@ export const evergreenBlogPosts = [
       {
         heading: "Estoque confiável depende de movimento registrado",
         paragraphs: [
-          "Controle de estoque é saber o que existe, onde está, por que entrou ou saiu e qual quantidade está disponível. A contagem inicial é apenas um retrato; o saldo continua correto quando compras, vendas, consumo, devoluções, perdas e transferências são registradas.",
+          "[Controle de estoque](/recursos/controle-de-estoque) é saber o que existe, onde está, por que entrou ou saiu e qual quantidade está disponível. A contagem inicial é apenas um retrato; o saldo continua correto quando compras, vendas, consumo, devoluções, perdas e transferências são registradas.",
           "Se a equipe movimenta primeiro e anota depois, o sistema passa a mostrar uma realidade antiga.",
         ],
       },
@@ -810,7 +810,7 @@ export const evergreenBlogPosts = [
         bullets: [
           "Compra e recebimento do fornecedor.",
           "Venda e entrega ao cliente.",
-          "Material consumido em uma ordem de serviço.",
+          "Material consumido em uma [ordem de serviço](/recursos/ordem-de-servico).",
           "Devolução de cliente ou para fornecedor.",
           "Transferência entre locais ou filiais.",
           "Perda, avaria, vencimento ou uso interno.",
@@ -849,7 +849,7 @@ export const evergreenBlogPosts = [
           "Perdas, avarias e devoluções.",
         ],
         note:
-          "No MoneySystem, avalie como compras, vendas e ordens de serviço movimentam o estoque da sua operação. Confirme também a estrutura necessária para depósitos, filiais, unidades e produtos específicos.",
+          "No MoneySystem, avalie como compras, vendas e ordens de serviço movimentam o estoque da sua operação. Confirme também a estrutura necessária para depósitos, filiais, unidades e produtos específicos. Há páginas próprias para [autopeças](/solucoes/autopecas), [comércio](/solucoes/comercio) e [distribuidoras](/solucoes/distribuidoras).",
       },
     ],
   },
@@ -914,7 +914,7 @@ export const evergreenBlogPosts = [
       {
         heading: "Emitir nota é documentar corretamente uma operação",
         paragraphs: [
-          "A emissão fiscal começa antes do botão de transmitir. Cliente, item, serviço, valor, finalidade, local e tratamento tributário precisam representar a operação real. O documento é então enviado ao órgão responsável para validação e autorização.",
+          "A [emissão fiscal](/recursos/emissao-de-nota-fiscal) começa antes do botão de transmitir. Cliente, item, serviço, valor, finalidade, local e tratamento tributário precisam representar a operação real. O documento é então enviado ao órgão responsável para validação e autorização.",
           "O fluxo varia conforme NF-e, NFC-e ou NFS-e e conforme estado, município, atividade e regime da empresa.",
         ],
       },
@@ -923,7 +923,7 @@ export const evergreenBlogPosts = [
         bullets: [
           "NF-e: usada, em geral, em operações com mercadorias e autorizada pela administração tributária estadual.",
           "NFC-e: usada, em geral, em vendas presenciais ou ao consumidor final, conforme as regras do estado.",
-          "NFS-e: usada para prestação de serviços, com regras e ambiente definidos pelo município ou pelo padrão adotado.",
+          "NFS-e: usada para [prestação de serviços](/solucoes/prestadores-de-servico), com regras e ambiente definidos pelo município ou pelo padrão adotado.",
         ],
         paragraphs: [
           "Há outros documentos fiscais e exceções. A contabilidade deve indicar o documento aplicável a cada atividade e operação.",
@@ -1032,7 +1032,7 @@ export const evergreenBlogPosts = [
       {
         heading: "A ordem de serviço é o registro central do atendimento",
         paragraphs: [
-          "Uma ordem de serviço organiza o que foi solicitado, o que foi aprovado, quem executará, quais recursos serão usados e como ocorrerá a entrega. Ela reduz a dependência de mensagens soltas e ajuda cliente, equipe e gestão a trabalharem com o mesmo combinado.",
+          "Uma [ordem de serviço](/recursos/ordem-de-servico) organiza o que foi solicitado, o que foi aprovado, quem executará, quais recursos serão usados e como ocorrerá a entrega. Ela reduz a dependência de mensagens soltas e ajuda cliente, equipe e gestão a trabalharem com o mesmo combinado.",
           "A ordem não deve existir apenas para impressão. Seu status precisa representar o estágio real do trabalho.",
         ],
       },
@@ -1069,7 +1069,7 @@ export const evergreenBlogPosts = [
       {
         heading: "Ligue materiais, financeiro e documento fiscal",
         paragraphs: [
-          "Peças e materiais utilizados precisam gerar a movimentação de estoque correspondente. Serviços e produtos cobrados precisam chegar ao financeiro de acordo com a condição aprovada. A emissão fiscal deve refletir a operação e as regras validadas pela contabilidade.",
+          "Peças e materiais utilizados precisam gerar a [movimentação de estoque](/recursos/controle-de-estoque) correspondente. Serviços e produtos cobrados precisam chegar ao financeiro de acordo com a condição aprovada. A emissão fiscal deve refletir a operação e as regras validadas pela contabilidade.",
           "Essa ligação permite analisar não apenas quantas ordens foram concluídas, mas também custo, recebimento, margem e itens consumidos.",
         ],
       },
@@ -1097,7 +1097,7 @@ export const evergreenBlogPosts = [
           "Valores aprovados, faturados e recebidos.",
         ],
         note:
-          "Ao avaliar o MoneySystem para oficina, estética automotiva, películas, PPF ou outro prestador de serviço, peça para ver o fluxo completo de uma ordem semelhante às que sua equipe executa.",
+          "Ao avaliar o MoneySystem para [oficina](/solucoes/oficinas), estética automotiva, [películas e PPF](/solucoes/peliculas-e-ppf) ou outro [prestador de serviço](/solucoes/prestadores-de-servico), peça para ver o fluxo completo de uma ordem semelhante às que sua equipe executa.",
       },
     ],
   },

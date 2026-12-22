@@ -1,6 +1,8 @@
 import { Fragment, type ReactNode } from "react";
+import Link from "next/link";
 
 import type { ContentSection } from "@/content/types";
+import { parseInlineLinks } from "@/lib/inline-links";
 
 type ArticleBodyProps = {
   sections: ContentSection[];
@@ -8,6 +10,18 @@ type ArticleBodyProps = {
   /** Conteúdo extra (ex.: CTA contextual) inserido depois da seção `afterIndex`. */
   insert?: { afterIndex: number; node: ReactNode };
 };
+
+function InlineText({ text }: { text: string }) {
+  return parseInlineLinks(text).map((part, index) =>
+    part.href ? (
+      <Link className="inline-link" href={part.href} key={index}>
+        {part.text}
+      </Link>
+    ) : (
+      <Fragment key={index}>{part.text}</Fragment>
+    ),
+  );
+}
 
 export function ArticleBody({ sections, sectionIds, insert }: ArticleBodyProps) {
   return (
@@ -17,12 +31,16 @@ export function ArticleBody({ sections, sectionIds, insert }: ArticleBodyProps) 
           <section id={sectionIds?.[index]}>
             <h2>{section.heading}</h2>
             {section.paragraphs?.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+              <p key={paragraph}>
+                <InlineText text={paragraph} />
+              </p>
             ))}
             {section.bullets ? (
               <ul>
                 {section.bullets.map((item) => (
-                  <li key={item}>{item}</li>
+                  <li key={item}>
+                    <InlineText text={item} />
+                  </li>
                 ))}
               </ul>
             ) : null}
@@ -36,7 +54,9 @@ export function ArticleBody({ sections, sectionIds, insert }: ArticleBodyProps) 
             {section.note ? (
               <aside className="article-note">
                 <span>Importante</span>
-                <p>{section.note}</p>
+                <p>
+                  <InlineText text={section.note} />
+                </p>
               </aside>
             ) : null}
           </section>

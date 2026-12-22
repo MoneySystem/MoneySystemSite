@@ -21,7 +21,7 @@ const existingBlogPosts: BlogPost[] = [
       {
         heading: "O problema não é a falta de informação",
         paragraphs: [
-          "Pequenas e médias empresas costumam ter muitos dados e poucas respostas. Uma planilha mostra parte do financeiro, mensagens guardam pedidos, o estoque depende da memória da equipe e a emissão fiscal acontece em outra ferramenta.",
+          "[Pequenas](/solucoes/pequenas-empresas) e [médias empresas](/solucoes/medias-empresas) costumam ter muitos dados e poucas respostas. Uma planilha mostra parte do financeiro, mensagens guardam pedidos, o estoque depende da memória da equipe e a emissão fiscal acontece em outra ferramenta.",
           "O custo aparece na conferência: alguém precisa reunir tudo para descobrir o que foi vendido, o que entrou no caixa e o que ainda ficou pendente.",
         ],
       },
@@ -29,8 +29,8 @@ const existingBlogPosts: BlogPost[] = [
         heading: "O que um ERP precisa reunir",
         bullets: [
           "Clientes, fornecedores, produtos e serviços em cadastros organizados.",
-          "Vendas, pedidos e emissão de notas fiscais no mesmo fluxo.",
-          "Contas a pagar e receber, caixa e DRE para acompanhar o resultado.",
+          "Vendas, pedidos e [emissão de notas fiscais](/recursos/emissao-de-nota-fiscal) no mesmo fluxo.",
+          "[Contas a pagar e receber](/recursos/controle-financeiro), caixa e DRE para acompanhar o resultado.",
           "Estoque com entradas, saídas e histórico de movimentação.",
           "Agenda, ordens de serviço, garantias e responsabilidades da equipe.",
         ],
@@ -86,14 +86,14 @@ const existingBlogPosts: BlogPost[] = [
         heading: "Modernizar sem perder o histórico",
         paragraphs: [
           "Uma mudança de gestão precisa respeitar cadastros, rotinas e conhecimento acumulado. Por isso, a implantação começa pelo entendimento da operação e pela preparação dos dados que já fazem parte da empresa.",
-          "No MoneySystem, clientes, produtos, movimentações e processos passam a conversar dentro de uma mesma estrutura.",
+          "No [MoneySystem para películas e PPF](/solucoes/peliculas-e-ppf), clientes, produtos, movimentações e processos passam a conversar dentro de uma mesma estrutura.",
         ],
       },
       {
         heading: "O que muda quando a informação fica no lugar certo",
         bullets: [
           "O histórico do cliente pode ser consultado sem depender de conversas antigas.",
-          "Produtos e materiais usados na operação permanecem ligados ao estoque.",
+          "Produtos e materiais usados na operação permanecem ligados ao [estoque](/recursos/controle-de-estoque).",
           "Serviços, documentos e financeiro seguem uma sequência mais clara.",
           "A gestão ganha uma visão comum para acompanhar o negócio.",
         ],
@@ -127,7 +127,7 @@ const existingBlogPosts: BlogPost[] = [
         heading: "Pró-labore não é retirada livre",
         paragraphs: [
           "Pró-labore é a remuneração de quem trabalha na administração da empresa. Ele precisa ser tratado como uma despesa planejada, diferente da distribuição de lucros e das retiradas pessoais feitas sem critério.",
-          "Quando o sócio usa o caixa conforme a necessidade do mês, o resultado da empresa deixa de ser confiável.",
+          "Quando o sócio usa o caixa conforme a necessidade do mês, o [resultado da empresa](/recursos/fluxo-de-caixa-e-dre) deixa de ser confiável.",
         ],
       },
       {
@@ -149,7 +149,7 @@ const existingBlogPosts: BlogPost[] = [
           "Retiradas extraordinárias dos sócios.",
         ],
         paragraphs: [
-          "Registrar essas movimentações no financeiro e no DRE ajuda a separar desempenho empresarial de decisões pessoais.",
+          "Registrar essas movimentações no [financeiro](/recursos/controle-financeiro) e no DRE ajuda a separar desempenho empresarial de decisões pessoais.",
         ],
       },
       {
@@ -186,7 +186,7 @@ const existingBlogPosts: BlogPost[] = [
       {
         heading: "2. Olhar apenas para o saldo bancário",
         paragraphs: [
-          "Saldo mostra o presente, mas não revela boletos a vencer, vendas parceladas ou impostos futuros. O fluxo de caixa precisa reunir realizado e previsto.",
+          "Saldo mostra o presente, mas não revela boletos a vencer, vendas parceladas ou impostos futuros. O [fluxo de caixa](/recursos/fluxo-de-caixa-e-dre) precisa reunir realizado e previsto.",
         ],
       },
       {
@@ -198,7 +198,7 @@ const existingBlogPosts: BlogPost[] = [
       {
         heading: "4. Deixar dinheiro parado no estoque",
         paragraphs: [
-          "Excesso e falta são sintomas diferentes do mesmo problema: comprar sem uma leitura clara de giro e demanda. Acompanhe entradas, saídas e itens sem movimentação.",
+          "Excesso e falta são sintomas diferentes do mesmo problema: comprar sem uma leitura clara de giro e demanda. Acompanhe [entradas, saídas e itens sem movimentação](/recursos/controle-de-estoque).",
         ],
       },
       {
@@ -230,7 +230,7 @@ const existingBlogPosts: BlogPost[] = [
       {
         heading: "Um serviço movimenta várias áreas",
         paragraphs: [
-          "No mercado de películas e PPF, um orçamento aprovado altera a agenda, reserva material, envolve um aplicador, gera uma entrega e precisa chegar ao financeiro. Quando cada etapa está em uma ferramenta, a conferência fica para o final.",
+          "No mercado de películas e PPF, um orçamento aprovado altera a agenda, reserva material, envolve um aplicador, gera uma entrega e precisa chegar ao financeiro. Quando cada etapa está em uma ferramenta, a conferência fica para o final. O [sistema para películas automotivas e PPF](/solucoes/peliculas-e-ppf) do MoneySystem mantém essas etapas no mesmo histórico.",
         ],
       },
       {
@@ -247,7 +247,7 @@ const existingBlogPosts: BlogPost[] = [
       {
         heading: "Estoque e histórico deixam de ser ilhas",
         paragraphs: [
-          "Materiais usados no atendimento precisam refletir no estoque. O mesmo vale para o histórico: saber o que foi instalado, quando e em qual veículo ajuda no pós-venda e no atendimento de garantias.",
+          "Materiais usados no atendimento precisam refletir no [estoque](/recursos/controle-de-estoque). O mesmo vale para o histórico: saber o que foi instalado, quando e em qual veículo ajuda no pós-venda e no atendimento de garantias.",
         ],
       },
       {

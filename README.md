@@ -82,6 +82,8 @@ npm run check
 
 ## Rotas canônicas e legadas
 
+- `money-system-site.vercel.app/*` → `moneysystem.com.br/*` (308, preserva caminho e query
+  string); os endereços de preview da Vercel não são redirecionados
 - `/terms` → `/termos` (308)
 - `/anuncios` → `/ad` (308, preserva query string)
 - `/automotivo` → `/solucoes/automotivo` (308)
