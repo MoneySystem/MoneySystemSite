@@ -6,8 +6,11 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { WhatsAppCta } from "@/components/WhatsAppCta";
+import { startingPriceNote } from "@/content/plans";
 import { resources } from "@/content/resources";
 import { collectionPageSchema } from "@/lib/schema";
+import { HOME_WHATSAPP_MESSAGE } from "@/lib/site";
 
 const path = "/recursos";
 
@@ -37,6 +40,9 @@ export default function ResourcesPage() {
                   Recursos do MoneySystem
                 </p>
                 <h1>Cada área em ordem. A empresa inteira conectada.</h1>
+                <WhatsAppCta message={HOME_WHATSAPP_MESSAGE} cta="recursos-hero">
+                  Ver os recursos funcionando
+                </WhatsAppCta>
               </div>
               <p>
                 Entenda o papel de cada recurso, o problema que ele resolve e
@@ -155,6 +161,23 @@ export default function ResourcesPage() {
                 Consultar orientações <ArrowIcon />
               </span>
             </Link>
+          </div>
+        </section>
+        <section className="final-cta section">
+          <div className="container final-cta__inner open-frame">
+            <p className="eyebrow eyebrow--bright">Veja o sistema na sua rotina</p>
+            <h2>Mostre como sua empresa trabalha hoje.</h2>
+            <p>
+              A reunião é completa, sem custo e conduzida por uma pessoa da
+              equipe. {startingPriceNote}
+            </p>
+            <WhatsAppCta
+              message={HOME_WHATSAPP_MESSAGE}
+              cta="recursos-final"
+              className="button button--light"
+            >
+              Agendar minha reunião
+            </WhatsAppCta>
           </div>
         </section>
       </main>

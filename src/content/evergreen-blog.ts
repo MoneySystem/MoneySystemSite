@@ -2,6 +2,7 @@ export const evergreenBlogPosts = [
   {
     slug: "o-que-e-erp",
     title: "O que é ERP? Entenda o sistema que organiza as áreas da empresa",
+    seoTitle: "O que é ERP e para que serve?",
     excerpt:
       "Uma explicação clara sobre ERP, quais áreas ele conecta, quando uma empresa precisa dele e o que avaliar antes de adotar um sistema de gestão.",
     shortAnswer:
@@ -126,6 +127,7 @@ export const evergreenBlogPosts = [
   {
     slug: "como-funciona-um-erp",
     title: "Como funciona um ERP na prática? Do cadastro ao resultado da empresa",
+    seoTitle: "Como funciona um ERP na prática?",
     excerpt:
       "Veja como um ERP transforma cadastros e movimentações do dia a dia em estoque atualizado, contas organizadas, documentos e relatórios de gestão.",
     shortAnswer:
@@ -250,6 +252,7 @@ export const evergreenBlogPosts = [
   {
     slug: "como-escolher-um-erp",
     title: "Como escolher um ERP: checklist para decidir sem comprar complexidade",
+    seoTitle: "Como escolher um ERP: checklist",
     excerpt:
       "Um roteiro para comparar sistemas de gestão, validar emissão fiscal, implantação, suporte, segurança, custos e aderência à operação da empresa.",
     shortAnswer:
@@ -378,6 +381,7 @@ export const evergreenBlogPosts = [
   {
     slug: "erp-ou-planilha",
     title: "ERP ou planilha: qual é a melhor opção para controlar a empresa?",
+    seoTitle: "ERP ou planilha: qual usar na empresa?",
     excerpt:
       "Entenda quando a planilha ainda é suficiente, quando ela passa a gerar risco e o que muda ao centralizar a operação em um ERP.",
     shortAnswer:
@@ -493,6 +497,7 @@ export const evergreenBlogPosts = [
   {
     slug: "como-organizar-uma-empresa",
     title: "Como organizar uma empresa: um método simples para sair do improviso",
+    seoTitle: "Como organizar uma empresa: passo a passo",
     excerpt:
       "Um passo a passo para organizar processos, cadastros, responsabilidades, rotina financeira, estoque, equipe e indicadores sem criar burocracia desnecessária.",
     shortAnswer:
@@ -619,6 +624,7 @@ export const evergreenBlogPosts = [
   {
     slug: "como-controlar-fluxo-de-caixa",
     title: "Como controlar o fluxo de caixa e saber quanto dinheiro a empresa terá",
+    seoTitle: "Como controlar o fluxo de caixa da empresa",
     excerpt:
       "Aprenda a registrar entradas e saídas, projetar vencimentos, conferir o realizado e usar o fluxo de caixa sem confundi-lo com lucro.",
     shortAnswer:
@@ -735,6 +741,7 @@ export const evergreenBlogPosts = [
   {
     slug: "como-controlar-estoque",
     title: "Como controlar estoque: entradas, saídas, inventário e reposição",
+    seoTitle: "Como controlar estoque: passo a passo",
     excerpt:
       "Um guia prático para manter o saldo confiável, reduzir falta e excesso de produtos e ligar compras, vendas e uso de materiais.",
     shortAnswer:
@@ -856,6 +863,7 @@ export const evergreenBlogPosts = [
   {
     slug: "como-emitir-nota-fiscal",
     title: "Como emitir nota fiscal: preparação, tipos de nota e conferência",
+    seoTitle: "Como emitir nota fiscal: passo a passo",
     excerpt:
       "Entenda o fluxo básico de NF-e, NFC-e e NFS-e, o que preparar com a contabilidade e como reduzir erros antes da transmissão.",
     shortAnswer:
@@ -979,6 +987,7 @@ export const evergreenBlogPosts = [
   {
     slug: "como-organizar-ordens-de-servico",
     title: "Como organizar ordens de serviço do orçamento até a entrega",
+    seoTitle: "Como organizar ordens de serviço",
     excerpt:
       "Veja quais informações registrar, como definir etapas e de que forma ligar equipe, materiais, prazo, garantia, nota e financeiro.",
     shortAnswer:

@@ -1,10 +1,12 @@
 import type { BlogPost } from "./types";
 import { evergreenBlogPosts } from "./evergreen-blog";
+import { segmentBlogPosts } from "./segment-blog";
 
 const existingBlogPosts: BlogPost[] = [
   {
     slug: "2025-11-05-moneysystem-erp-completo-para-pequenas-empresas",
     title: "MoneySystem: O ERP Completo que Sua Empresa Precisa",
+    seoTitle: "ERP completo para pequenas empresas",
     excerpt:
       "Entenda como centralizar financeiro, estoque, vendas, serviços e emissão fiscal sem perder a visão do que realmente acontece na empresa.",
     publishedAt: "2025-11-05",
@@ -62,9 +64,11 @@ const existingBlogPosts: BlogPost[] = [
   {
     slug: "2025-08-22-lunarfilm-35-anos-transformacao-gestao-moneysystem",
     title: "LunarFilm: 35 Anos de História e Uma Transformação na Gestão",
+    seoTitle: "LunarFilm: case de gestão em películas",
     excerpt:
       "A história de uma empresa consolidada do mercado de películas que decidiu organizar a operação com o MoneySystem.",
     publishedAt: "2025-08-22",
+    updatedAt: "2026-12-21",
     author: "Ney Moraes",
     categories: ["Cases de Sucesso", "Mercado de Películas"],
     readingTime: "5 min de leitura",
@@ -78,7 +82,7 @@ const existingBlogPosts: BlogPost[] = [
       {
         heading: "Experiência de mercado e uma rotina cada vez maior",
         paragraphs: [
-          "A LunarFilm construiu uma história de 35 anos no mercado de películas. Com o crescimento da operação, manter clientes, produtos, serviços e números financeiros conectados passou a exigir uma organização compatível com essa trajetória.",
+          "A LunarFilm trabalha com películas desde 1990 e completou 35 anos em 2025. Com o crescimento da operação, manter clientes, produtos, serviços e números financeiros conectados passou a exigir uma organização compatível com essa trajetória.",
           "O desafio não era apagar o que funcionava, mas dar continuidade ao negócio com informações mais fáceis de acompanhar.",
         ],
       },
@@ -102,9 +106,10 @@ const existingBlogPosts: BlogPost[] = [
         heading: "Uma transformação feita com acompanhamento",
         paragraphs: [
           "Tecnologia sozinha não organiza uma empresa. Configuração, migração e orientação fazem parte do resultado. A experiência da LunarFilm reforça a importância de implantar o sistema junto com quem conhece a rotina.",
+          "Para deixar claro: a LunarFilm e o MoneySystem fazem parte do mesmo grupo.",
         ],
         note:
-          "A equipe MoneySystem oferece migração de produtos, clientes e lançamentos financeiros, reunião completa e suporte humano sem custo adicional de implantação.",
+          "A equipe MoneySystem oferece migração de produtos, clientes e lançamentos financeiros, reunião completa de apresentação e suporte feito por pessoas.",
       },
     ],
   },
@@ -267,6 +272,7 @@ function materializeEvergreenPost(
   return {
     slug: post.slug,
     title: post.title,
+    seoTitle: post.seoTitle,
     excerpt: post.excerpt,
     shortAnswer: post.shortAnswer,
     publishedAt: post.publishedAt,
@@ -293,6 +299,7 @@ function materializeEvergreenPost(
 }
 
 export const blogPosts: BlogPost[] = [
+  ...segmentBlogPosts,
   ...evergreenBlogPosts.map(materializeEvergreenPost),
   ...existingBlogPosts,
 ];

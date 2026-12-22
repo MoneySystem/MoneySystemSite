@@ -6,6 +6,7 @@ import { Icon } from "@/components/Icon";
 import { Logo } from "@/components/Logo";
 import { WhatsAppCta } from "@/components/WhatsAppCta";
 import type { AdLandingContent } from "@/content/ad-segments";
+import { startingPriceNote } from "@/content/plans";
 import {
   MEASURED_RESPONSE_TIME,
   SUPPORT_HOURS,
@@ -89,6 +90,7 @@ export function AdLanding({ content }: { content: AdLandingContent }) {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
+              <p className="ad-price">{startingPriceNote}</p>
             </div>
 
             <div className="ad-form-column">
@@ -146,17 +148,18 @@ export function AdLanding({ content }: { content: AdLandingContent }) {
         <section className="ad-case" aria-labelledby="ad-case-title">
           <div className="container ad-case__grid">
             <p className="ad-case__number" aria-hidden="true">
-              <strong>35</strong>
-              <span>anos de empresa da LunarFilm</span>
+              <strong>1990</strong>
+              <span>é o ano em que a LunarFilm começou</span>
             </p>
             <div>
               <p className="eyebrow">Caso de cliente</p>
               <h2 id="ad-case-title">
-                LunarFilm: 35 anos de empresa, migrou para o MoneySystem.
+                LunarFilm: no mercado desde 1990, migrou para o MoneySystem.
               </h2>
               <p>
                 Uma empresa consolidada no mercado de películas trocou de
-                sistema com o acompanhamento da equipe MoneySystem.
+                sistema com o acompanhamento da equipe MoneySystem. A LunarFilm
+                faz parte do mesmo grupo do MoneySystem.
               </p>
               <Link
                 className="text-link"

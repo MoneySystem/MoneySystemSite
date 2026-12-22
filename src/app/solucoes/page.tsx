@@ -6,8 +6,11 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { WhatsAppCta } from "@/components/WhatsAppCta";
+import { startingPriceNote } from "@/content/plans";
 import { solutions } from "@/content/solutions";
 import { collectionPageSchema } from "@/lib/schema";
+import { HOME_WHATSAPP_MESSAGE } from "@/lib/site";
 
 const path = "/solucoes";
 
@@ -48,6 +51,9 @@ export default function SolutionsPage() {
                   Soluções MoneySystem
                 </p>
                 <h1>O mesmo controle, aplicado à rotina do seu negócio.</h1>
+                <WhatsAppCta message={HOME_WHATSAPP_MESSAGE} cta="solucoes-hero">
+                  Falar sobre o meu segmento
+                </WhatsAppCta>
               </div>
               <p>
                 Cada setor combina produtos, serviços, documentos e equipe de
@@ -168,6 +174,23 @@ export default function SolutionsPage() {
                 Ver formas de contato <ArrowIcon />
               </span>
             </Link>
+          </div>
+        </section>
+        <section className="final-cta section">
+          <div className="container final-cta__inner open-frame">
+            <p className="eyebrow eyebrow--bright">Veja o sistema na sua rotina</p>
+            <h2>Conte qual é o seu segmento.</h2>
+            <p>
+              A reunião é completa, sem custo e conduzida por uma pessoa da
+              equipe. {startingPriceNote}
+            </p>
+            <WhatsAppCta
+              message={HOME_WHATSAPP_MESSAGE}
+              cta="solucoes-final"
+              className="button button--light"
+            >
+              Agendar minha reunião
+            </WhatsAppCta>
           </div>
         </section>
       </main>

@@ -51,6 +51,36 @@ export function ArticleBody({ sections, sectionIds, insert }: ArticleBodyProps) 
                 ))}
               </ol>
             ) : null}
+            {section.table ? (
+              <div
+                className={`comparison-table${section.table.head.length === 2 ? " comparison-table--fit" : ""}`}
+                role="region"
+                aria-label={section.table.caption}
+                tabIndex={0}
+              >
+                <table>
+                  <thead>
+                    <tr>
+                      {section.table.head.map((label) => (
+                        <th key={label} scope="col">
+                          {label}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {section.table.rows.map(([label, ...cells]) => (
+                      <tr key={label}>
+                        <th scope="row">{label}</th>
+                        {cells.map((cell, cellIndex) => (
+                          <td key={cellIndex}>{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
             {section.note ? (
               <aside className="article-note">
                 <span>Importante</span>

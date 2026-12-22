@@ -72,7 +72,7 @@ export const metadata: Metadata = {
     template: "%s | MoneySystem",
   },
   description:
-    "Vendas, financeiro, estoque, notas fiscais, serviços e equipe em um só lugar, com migração gratuita e suporte 100% humano.",
+    "Vendas, financeiro, estoque, notas fiscais, serviços e equipe em um só lugar, com migração gratuita e suporte feito por pessoas.",
   applicationName: SITE_NAME,
   authors: [{ name: "MoneySystem", url: SITE_URL }],
   creator: "MoneySystem",

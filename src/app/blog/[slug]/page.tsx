@@ -68,7 +68,7 @@ export async function generateMetadata({
   const isNeyMoraes = post.author === "Ney Moraes";
 
   return {
-    title: post.title,
+    title: post.seoTitle ?? post.title,
     description: post.excerpt,
     keywords: post.entities,
     authors: [
@@ -265,6 +265,20 @@ export default async function BlogPostPage({ params }: PageProps) {
                     : undefined
                 }
               />
+              {post.sources?.length ? (
+                <aside className="article-sources">
+                  <p className="eyebrow">Fontes consultadas</p>
+                  <ul>
+                    {post.sources.map((source) => (
+                      <li key={source.href}>
+                        <a href={source.href} target="_blank" rel="noreferrer">
+                          {source.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </aside>
+              ) : null}
               <ShareLinks url={absoluteUrl(path)} title={post.title} />
               <AuthorBox author={post.author} />
             </div>

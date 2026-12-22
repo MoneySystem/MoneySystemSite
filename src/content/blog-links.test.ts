@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { blogPosts } from "@/content/blog";
 import { resources } from "@/content/resources";
 import { solutions } from "@/content/solutions";
+import { helpArticles, helpErrors } from "@/content/help";
 import { parseInlineLinks } from "@/lib/inline-links";
 
 const PRODUCT_ROUTES = new Set([
@@ -51,6 +52,40 @@ describe.each(blogPosts)("links do post $slug", (post) => {
     ];
     expect(plain.flatMap(hrefs)).toEqual([]);
   });
+});
+
+it("os links das páginas de segmento existem", () => {
+  const routes = new Set([
+    ...PRODUCT_ROUTES,
+    ...blogPosts.map(({ slug }) => `/blog/${slug}`),
+    ...helpArticles.map(({ slug }) => `/ajuda/${slug}`),
+    ...helpErrors.map(({ slug }) => `/ajuda/erros/${slug}`),
+  ]);
+  const links = solutions.flatMap(({ sections, related }) => [
+    ...sections.flatMap(({ paragraphs, bullets, note }) =>
+      [...(paragraphs ?? []), ...(bullets ?? []), note ?? ""].flatMap(hrefs),
+    ),
+    ...related.map(({ href }) => href),
+  ]);
+  expect(links.filter((href) => !routes.has(href))).toEqual([]);
+});
+
+it("toda tabela tem o mesmo número de colunas em todas as linhas", () => {
+  const tables = [...blogPosts, ...solutions, ...helpArticles, ...helpErrors]
+    .flatMap(({ sections }) => sections)
+    .flatMap(({ table }) => (table ? [table] : []));
+  expect(tables.length).toBeGreaterThan(0);
+  for (const { head, rows } of tables) {
+    expect(rows.filter((row) => row.length !== head.length)).toEqual([]);
+  }
+});
+
+it("os slugs relacionados existem e o título do Google cabe com a marca", () => {
+  const slugs = new Set(blogPosts.map(({ slug }) => slug));
+  for (const post of blogPosts) {
+    expect((post.relatedSlugs ?? []).filter((slug) => !slugs.has(slug))).toEqual([]);
+    if (post.seoTitle) expect(`${post.seoTitle} | MoneySystem`.length).toBeLessThanOrEqual(60);
+  }
 });
 
 it("os posts do mercado de películas levam à página de películas", () => {

@@ -107,6 +107,9 @@ export default function ErpPage() {
                   Conteúdo da Equipe MoneySystem · Atualizado em{" "}
                   <time dateTime="2026-07-28">28 de julho de 2026</time>
                 </p>
+                <WhatsAppCta message={HOME_WHATSAPP_MESSAGE} cta="erp-hero">
+                  Ver o ERP na minha rotina
+                </WhatsAppCta>
               </div>
               <p>
                 Uma explicação direta sobre integração, implantação, escolha e
@@ -408,6 +411,7 @@ export default function ErpPage() {
             </p>
             <WhatsAppCta
               message={HOME_WHATSAPP_MESSAGE}
+              cta="erp-final"
               className="button button--light"
             >
               Agendar minha reunião

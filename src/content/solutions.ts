@@ -1,6 +1,7 @@
 import type { IconName } from "@/components/Icon";
 
-import type { ContentSection } from "./types";
+import { annualBillingMonths, planPrice, plans } from "./plans";
+import type { ContentSection, ContentTable } from "./types";
 import type { ContentFaq, ContentLink } from "./resources";
 
 export type SolutionContent = {
@@ -12,6 +13,8 @@ export type SolutionContent = {
   shortAnswer: string[];
   sections: ContentSection[];
   faqs: ContentFaq[];
+  /** H2 do cartão de resposta direta. */
+  answerHeading?: string;
   related: ContentLink[];
   entities: string[];
   /** Matiz OKLCH do acento do segmento (±50° em torno do verde da marca, ~135). */
@@ -22,6 +25,20 @@ export type SolutionContent = {
   story: string;
 };
 
+/** Planos que atendem lojas e prestadores; Distribuidoras tem página própria. */
+const planTable: ContentTable = {
+  caption: "Planos do MoneySystem com preço mensal, preço anual e destaques",
+  head: ["Plano", "Mensal", "Anual", "Destaques"],
+  rows: plans
+    .filter((plan) => plan.name !== "Distribuidoras")
+    .map((plan) => [
+      plan.name,
+      planPrice.format(plan.monthlyPrice),
+      planPrice.format(plan.monthlyPrice * annualBillingMonths),
+      plan.features.join(" · "),
+    ]),
+};
+
 const commonMigration =
   "Na contratação, a equipe MoneySystem transfere produtos, clientes e lançamentos financeiros do sistema anterior sem custo adicional, conforme os dados disponíveis.";
 
@@ -29,9 +46,12 @@ const solution = (
   content: Omit<SolutionContent, "faqs"> & {
     audienceQuestion: string;
     audienceAnswer: string;
+    /** Perguntas próprias do segmento, no lugar das duas genéricas. */
+    ownFaqs?: ContentFaq[];
   },
 ): SolutionContent => {
-  const { audienceQuestion, audienceAnswer, ...solutionContent } = content;
+  const { audienceQuestion, audienceAnswer, ownFaqs, ...solutionContent } =
+    content;
 
   return {
     ...solutionContent,
@@ -40,15 +60,17 @@ const solution = (
         question: audienceQuestion,
         answer: audienceAnswer,
       },
-      {
-        question: "É preciso cadastrar tudo novamente?",
-        answer: commonMigration,
-      },
-      {
-        question: "Como conhecer o MoneySystem?",
-        answer:
-          "A equipe faz uma reunião completa e sem custo para entender a operação, apresentar o sistema de ponta a ponta e responder às dúvidas.",
-      },
+      ...(ownFaqs ?? [
+        {
+          question: "É preciso cadastrar tudo novamente?",
+          answer: commonMigration,
+        },
+        {
+          question: "Como conhecer o MoneySystem?",
+          answer:
+            "A equipe faz uma reunião completa e sem custo para entender a operação, apresentar o sistema de ponta a ponta e responder às dúvidas.",
+        },
+      ]),
     ],
   };
 };
@@ -69,7 +91,8 @@ export const solutions: SolutionContent[] = [
     ],
     sections: [
       { heading: "Da entrada à entrega", numbered: ["Cadastre cliente e veículo.", "Prepare orçamento e ordem de serviço.", "Defina serviços, responsáveis e prazos.", "Registre peças e materiais utilizados.", "Conclua com documentos e financeiro."] },
-      { heading: "Informação para a equipe inteira", paragraphs: ["Agenda, ordens, estoque e histórico deixam de depender de conversas isoladas.", "A gestão acompanha o andamento e consulta o resultado da operação no mesmo sistema."] },
+      { heading: "Informação para a equipe inteira", paragraphs: ["Agenda, [ordens de serviço](/recursos/ordem-de-servico), [estoque](/recursos/controle-de-estoque) e histórico deixam de depender de conversas isoladas.", "A gestão acompanha o andamento e consulta o resultado da operação no mesmo sistema."] },
+      { heading: "Peças e mão de obra pedem notas diferentes", paragraphs: ["Em geral, a peça vendida segue as regras do ICMS e a mão de obra segue as do ISS. Quando o atendimento separa os dois desde o orçamento, a nota sai sem retrabalho.", "Entenda [qual nota a oficina emite para peças e para serviço](/blog/nota-fiscal-oficina-pecas-e-mao-de-obra) e veja a [emissão fiscal no MoneySystem](/recursos/emissao-de-nota-fiscal), disponível a partir do plano Ouro."] },
     ],
     related: [
       { href: "/recursos/ordem-de-servico", label: "Ordem de serviço" },
@@ -111,26 +134,86 @@ export const solutions: SolutionContent[] = [
     accentHue: 175,
     icon: "sun",
     story: "Quinta, 10h: o cliente volta e pergunta até quando vale a garantia da película.",
-    title: "Sistema para películas automotivas e PPF",
+    title: "Sistema para películas automotivas, insulfilm e PPF",
     metaTitle: "Sistema para insulfilm, películas e PPF",
-    description: "Ligue orçamento, agenda, ordem de serviço, materiais, garantia, nota e financeiro.",
+    description: "Orçamento, agenda, aplicador, material, garantia, nota e recebimento de cada carro no mesmo histórico.",
     eyebrow: "MoneySystem para películas e PPF",
+    answerHeading: "O que um sistema para loja de película precisa fazer?",
     shortAnswer: [
-      "Empresas de películas e PPF precisam relacionar cliente, veículo, orçamento, agenda, aplicador, material utilizado, garantia e recebimento.",
-      "O MoneySystem mantém essas informações no mesmo histórico e ajuda a acompanhar o serviço do agendamento ao resultado financeiro.",
+      "Um sistema para películas e PPF precisa ligar cliente, veículo, orçamento, agenda, aplicador, material usado, garantia e recebimento.",
+      "No MoneySystem, tudo isso fica no histórico do mesmo serviço. Quando o cliente volta, a equipe consulta o que foi aplicado, em qual carro e com qual garantia, sem procurar em conversa antiga ou caderno.",
     ],
     sections: [
-      { heading: "Um serviço movimenta várias áreas", paragraphs: ["O orçamento aprovado altera a agenda, reserva trabalho da equipe e consome materiais do estoque.", "Ao concluir, a empresa ainda precisa registrar documentos, garantia e financeiro."] },
       { heading: "O fluxo da aplicação", numbered: ["Cadastre cliente e veículo.", "Registre orçamento e aprovação.", "Abra a ordem e defina responsável.", "Vincule os materiais usados.", "Conclua com garantia, nota e recebimento."] },
+      {
+        heading: "Como consultar a garantia de uma película?",
+        paragraphs: [
+          "O registro da garantia fica junto do cliente, do veículo e do serviço executado. Se o carro volta com bolha ou descolamento, a consulta parte do histórico, e não da lembrança de quem atendeu.",
+          "Vale registrar na conclusão o que a sua loja promete: produto aplicado, data, prazo e condições. É essa informação que resolve a conversa meses depois.",
+        ],
+      },
+      {
+        heading: "Como saber o material usado em cada carro?",
+        paragraphs: [
+          "As películas e os materiais do atendimento são vinculados à [ordem de serviço](/recursos/ordem-de-servico) e saem do [estoque](/recursos/controle-de-estoque). Assim dá para comparar o que foi vendido com o que foi consumido.",
+        ],
+        note: "Cada loja controla película de um jeito: por rolo, metro ou peça. Mostre o seu na reunião para a equipe confirmar como ele fica no sistema.",
+      },
+      {
+        heading: "Do orçamento ao caixa: o que fica registrado",
+        table: {
+          caption: "O que fica registrado em cada etapa da aplicação de película ou PPF",
+          head: ["Etapa", "O que fica registrado", "O que você responde depois"],
+          rows: [
+            ["Orçamento", "Cliente, veículo, serviço e valor", "O que foi combinado e aprovado"],
+            ["Agenda", "Data e aplicador responsável", "Quem faz o quê, e quando"],
+            ["Ordem de serviço", "Serviço, prazo e materiais", "O que foi aplicado em cada carro"],
+            ["Entrega", "Garantia e nota fiscal", "Até onde vai o compromisso da loja"],
+            ["Financeiro", "Recebimento, despesas e DRE", "Quanto entrou e quanto sobrou"],
+          ],
+        },
+      },
+      {
+        heading: "Quanto custa o sistema para loja de película?",
+        paragraphs: [
+          "A reunião de apresentação e a migração de produtos, clientes e lançamentos financeiros não têm custo adicional. No pagamento anual, você tem 12 meses pelo valor de 10.",
+        ],
+        table: planTable,
+        note: "Confirme na reunião qual plano cobre a rotina da sua loja, incluindo ordem de serviço, estoque e o tipo de nota que você emite.",
+      },
+      {
+        heading: "Quem já usa no mercado de películas",
+        paragraphs: [
+          "A LunarFilm trabalha com películas desde 1990 e migrou a gestão para o MoneySystem. As duas empresas fazem parte do mesmo grupo. [Leia a história da LunarFilm](/blog/2025-08-22-lunarfilm-35-anos-transformacao-gestao-moneysystem).",
+        ],
+      },
     ],
     related: [
       { href: "/recursos/ordem-de-servico", label: "Ordem de serviço" },
-      { href: "/recursos/controle-de-estoque", label: "Controle de materiais" },
+      { href: "/blog/quanto-custa-sistema-para-loja-de-insulfilm", label: "Quanto custa um sistema para loja de insulfilm" },
       { href: "/blog/2025-08-22-lunarfilm-35-anos-transformacao-gestao-moneysystem", label: "Case LunarFilm" },
     ],
-    entities: ["MoneySystem", "Películas Automotivas", "PPF", "Insulfilm", "Ordem de Serviço"],
+    entities: ["MoneySystem", "Películas Automotivas", "PPF", "Insulfilm", "Ordem de Serviço", "Garantia"],
     audienceQuestion: "O sistema mantém o histórico do veículo e da garantia?",
-    audienceAnswer: "Clientes, veículos, serviços, produtos e registros de garantia podem permanecer centralizados no histórico da operação.",
+    audienceAnswer: "Sim. Clientes, veículos, serviços, produtos e registros de garantia ficam centralizados no histórico da operação.",
+    ownFaqs: [
+      {
+        question: "Serve para quem faz insulfilm e PPF na mesma loja?",
+        answer: "Sim. Orçamento, ordem de serviço, materiais e garantia são registrados por serviço, então insulfilm e PPF seguem o mesmo fluxo e ficam no histórico do mesmo carro.",
+      },
+      {
+        question: "O sistema emite a nota da aplicação?",
+        answer: "A emissão fiscal está disponível a partir do plano Ouro. O documento certo depende da operação e da configuração fiscal da empresa, confirmadas com a contabilidade e com a equipe na implantação.",
+      },
+      {
+        question: "Preciso recadastrar meus clientes?",
+        answer: commonMigration,
+      },
+      {
+        question: "Dá para consultar a loja pelo WhatsApp?",
+        answer: "Sim, nos planos Diamante e Distribuidoras. A Mony, IA do MoneySystem, responde perguntas sobre a empresa pelo WhatsApp, como os gastos do mês.",
+      },
+    ],
   }),
   solution({
     slug: "prestadores-de-servico",
@@ -199,6 +282,7 @@ export const solutions: SolutionContent[] = [
     ],
     sections: [
       { heading: "Informação do pedido à entrega", bullets: ["Clientes, produtos e pedidos.", "Estoque e faturamento.", "Rotas, frota e manifesto de transporte.", "Recebimentos, despesas e resultado."] },
+      { heading: "Entrega com frota própria também pede manifesto", paragraphs: ["Quem emite NF-e e entrega em veículo próprio ou arrendado precisa olhar para o MDF-e antes de o caminhão sair. Veja [quando o manifesto é obrigatório na entrega própria](/blog/mdf-e-entrega-com-frota-propria)."] },
       { heading: "Mony para consultas pelo WhatsApp", paragraphs: ["A Mony está disponível nos planos Diamante e Distribuidoras.", "Ela permite fazer perguntas sobre os dados da empresa pelo WhatsApp, como os gastos do mês, e receber uma resposta com contexto."] },
     ],
     related: [

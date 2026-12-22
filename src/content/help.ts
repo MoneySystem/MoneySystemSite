@@ -111,7 +111,7 @@ export const helpArticles: HelpArticle[] = [
         bullets: [
           "Reunião completa e sem custo para apresentar o sistema.",
           "Migração sem custo adicional de produtos, clientes e lançamentos financeiros na contratação.",
-          "Suporte 100% humano sempre que precisar.",
+          "Suporte feito por pessoas sempre que precisar.",
         ],
       },
       {
@@ -500,15 +500,22 @@ export const helpArticles: HelpArticle[] = [
     slug: "nfs-e-prestador-servico",
     title: "NFS-e para prestadores de serviço",
     summary:
-      "O que confirmar no município antes de emitir uma nota de serviço.",
+      "O que mudou para o Simples Nacional e o que confirmar antes de emitir uma nota de serviço.",
     category: "notas-fiscais-e-tributacoes",
-    updatedAt,
+    updatedAt: "2026-12-21",
     keywords: ["NFS-e", "serviço", "prefeitura", "ISS"],
     sections: [
       {
-        heading: "A emissão depende do município",
+        heading: "Simples Nacional: padrão nacional desde novembro de 2026",
         paragraphs: [
-          "NFS-e segue regras e integrações municipais. Confirme credenciamento, usuário, certificado, códigos de serviço e regime antes de configurar.",
+          "Desde 1º de novembro de 2026, microempresas e empresas de pequeno porte do Simples Nacional que prestam serviço sujeito à NFS-e devem usar o Emissor Nacional, segundo a Resolução CGSN nº 191/2026, publicada pela Receita Federal.",
+          "Se a sua empresa está no Simples, confirme com a contabilidade e com o suporte MoneySystem como a emissão deve ser feita no seu caso antes de configurar.",
+        ],
+      },
+      {
+        heading: "Demais empresas: confira a regra do município",
+        paragraphs: [
+          "Fora do Simples, a NFS-e ainda pode seguir regras e integrações municipais. Confirme credenciamento, usuário, certificado, códigos de serviço e regime antes de configurar.",
         ],
       },
       {
@@ -525,39 +532,6 @@ export const helpArticles: HelpArticle[] = [
         heading: "Em caso de dúvida",
         paragraphs: [
           "Peça à contabilidade os parâmetros por escrito e envie ao suporte MoneySystem. Isso reduz interpretações diferentes durante a configuração.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "rejeicao-866-troco-guia",
-    title: "Rejeição 866: guia sobre o valor do troco",
-    summary:
-      "Entenda por que pagamento e troco podem impedir a autorização da NFC-e.",
-    category: "notas-fiscais-e-tributacoes",
-    updatedAt,
-    keywords: ["866", "rejeição", "troco", "NFC-e"],
-    sections: [
-      {
-        heading: "O que a rejeição indica",
-        paragraphs: [
-          "A SEFAZ identificou incompatibilidade entre total da nota, valores pagos e troco informado.",
-        ],
-      },
-      {
-        heading: "Como conferir",
-        numbered: [
-          "Some todas as formas de pagamento.",
-          "Compare o total com o valor da NFC-e.",
-          "Se o pagamento for maior, informe a diferença como troco.",
-          "Se não houver troco, corrija os valores de pagamento.",
-          "Transmita novamente o mesmo documento corrigido.",
-        ],
-      },
-      {
-        heading: "Exemplo",
-        paragraphs: [
-          "Em uma venda de R$ 90,00 com pagamento de R$ 100,00, o troco deve ser R$ 10,00. Se o pagamento for exatamente R$ 90,00, não deve existir troco positivo.",
         ],
       },
     ],
@@ -949,7 +923,7 @@ export const helpArticles: HelpArticle[] = [
       {
         heading: "Em caso de dúvida",
         paragraphs: [
-          "O suporte é 100% humano. Envie o contexto e a tela em que a dúvida apareceu para receber uma orientação mais objetiva.",
+          "O suporte é feito por pessoas. Envie o contexto e a tela em que a dúvida apareceu para receber uma orientação mais objetiva.",
         ],
       },
     ],
@@ -963,7 +937,7 @@ export const helpErrors: HelpArticle[] = [
     summary:
       "Corrija a diferença entre o total da NFC-e, os pagamentos e o troco.",
     category: "erros",
-    updatedAt,
+    updatedAt: "2026-12-21",
     keywords: ["866", "troco", "NFC-e", "rejeição"],
     sections: [
       {
@@ -980,6 +954,12 @@ export const helpErrors: HelpArticle[] = [
           "Informe como troco apenas a diferença positiva.",
           "Se não houver troco, ajuste o pagamento ao total.",
           "Salve e transmita novamente.",
+        ],
+      },
+      {
+        heading: "Exemplo",
+        paragraphs: [
+          "Em uma venda de R$ 90,00 com pagamento de R$ 100,00, o troco deve ser R$ 10,00. Se o pagamento for exatamente R$ 90,00, não deve existir troco positivo.",
         ],
       },
       {

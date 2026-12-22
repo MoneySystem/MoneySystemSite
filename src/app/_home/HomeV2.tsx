@@ -49,7 +49,7 @@ export function HomeV2() {
         <section className="v2-hero" data-theme="dark">
           <div className="container v2-hero__grid">
             <div className="v2-hero__copy">
-              <p className="eyebrow">O sistema que coloca sua empresa em ordem</p>
+              <p className="eyebrow">Sistema de gestão empresarial (ERP) online</p>
               <h1>Sua empresa não precisa morar na sua cabeça.</h1>
               <p className="v2-hero__lead">
                 O que hoje está no caderno, no post-it e no WhatsApp entra num lugar só,
@@ -173,10 +173,11 @@ export function HomeV2() {
             <blockquote className="v2-case">
               <p className="eyebrow eyebrow--ink">Caso real</p>
               <p className="v2-case__quote">
-                A LunarFilm, com 35 anos de empresa, migrou para o MoneySystem e passou a ver
+                A LunarFilm, no mercado de películas desde 1990, migrou para o MoneySystem e passou a ver
                 clientes, materiais e serviços no mesmo lugar.
               </p>
               <footer>
+                <p>A LunarFilm faz parte do mesmo grupo do MoneySystem.</p>
                 <a className="text-link" href="/blog/2025-08-22-lunarfilm-35-anos-transformacao-gestao-moneysystem">
                   Ler a história da LunarFilm <ArrowIcon />
                 </a>

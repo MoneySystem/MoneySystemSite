@@ -37,5 +37,7 @@ export const PAGES = [
   "/solucoes/oficinas",
   "/blog",
   "/ajuda",
+  "/solucoes/peliculas-e-ppf",
+  "/blog/quanto-custa-sistema-para-loja-de-insulfilm",
   "/recursos/controle-financeiro",
 ] as const;

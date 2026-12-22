@@ -12,6 +12,7 @@ import { SegmentPreview } from "@/components/SegmentPreview";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { WhatsAppCta } from "@/components/WhatsAppCta";
+import { distributorPriceNote, startingPriceNote } from "@/content/plans";
 import {
   getSolution,
   segmentAccent,
@@ -82,6 +83,11 @@ export default async function SolutionPage({ params }: PageProps) {
                 <WhatsAppCta message={message} cta={`solucao-${solution.slug}-hero`}>
                   Falar sobre minha empresa
                 </WhatsAppCta>
+                <p className="segment-price">
+                  {solution.slug === "distribuidoras"
+                    ? distributorPriceNote
+                    : startingPriceNote}
+                </p>
               </div>
               <SegmentPreview slug={solution.slug} />
             </div>
@@ -101,7 +107,9 @@ export default async function SolutionPage({ params }: PageProps) {
             <div>
               <section className="answer-card answer-card--compact">
                 <p className="eyebrow">Resposta direta</p>
-                <h2>Como o sistema entra nessa rotina?</h2>
+                <h2>
+                  {solution.answerHeading ?? "Como o sistema entra nessa rotina?"}
+                </h2>
                 {solution.shortAnswer.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}

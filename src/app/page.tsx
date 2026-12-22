@@ -16,7 +16,7 @@ import {
 export const metadata: Metadata = {
   title: "Sistema de gestão empresarial (ERP) | MoneySystem",
   description:
-    "Organize financeiro, estoque, vendas, notas fiscais, serviços e equipe. Migração gratuita, reunião sem custo e suporte 100% humano.",
+    "Organize financeiro, estoque, vendas, notas fiscais, serviços e equipe. Migração gratuita, reunião sem custo e suporte feito por pessoas.",
   alternates: { canonical: "/" },
 };
 

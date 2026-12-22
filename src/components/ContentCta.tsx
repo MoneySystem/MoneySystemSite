@@ -166,6 +166,18 @@ export function ContentCta({
               sistema. Não envie senhas nem o arquivo do certificado.
             </p>
             <SupportPromise />
+            {source === "erro" ? (
+              <p className="content-cta__prospect">
+                Ainda não usa o MoneySystem?{" "}
+                <WhatsAppCta
+                  message={SALES_COPY[topic].message}
+                  cta="ajuda-erro-comercial"
+                  className="text-link"
+                >
+                  Conheça o sistema em uma reunião sem custo
+                </WhatsAppCta>
+              </p>
+            ) : null}
           </div>
           <WhatsAppCta message={message} cta={cta} className="button button--primary">
             Falar com o suporte

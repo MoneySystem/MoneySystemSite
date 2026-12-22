@@ -207,8 +207,7 @@ export function HomeV1() {
               <article>
                 <h3>Você fala com uma pessoa.</h3>
                 <p>
-                  O suporte é 100% humano e responde em até 5 minutos nos canais
-                  e períodos informados pela equipe.
+                  O suporte é feito por pessoas da nossa equipe, pelo WhatsApp.
                 </p>
                 <a className="text-link home-migration__help" href="/ajuda">
                   Consultar a Central de Ajuda <ArrowIcon />
@@ -427,7 +426,7 @@ export function HomeV1() {
               description={
                 <p>
                   Se sua dúvida for específica, uma pessoa da nossa equipe
-                  responde em até 5 minutos.
+                  responde.
                 </p>
               }
             />

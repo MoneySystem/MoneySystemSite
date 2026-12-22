@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { ArrowIcon } from "@/components/ArrowIcon";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ContentCta } from "@/components/ContentCta";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -74,6 +75,7 @@ export default function HelpErrorsPage() {
             ))}
           </div>
         </section>
+        <ContentCta topic="fiscal" source="erro" placement="fim" />
       </main>
       <SiteFooter />
       <JsonLd data={structuredData} />

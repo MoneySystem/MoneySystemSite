@@ -4007,3 +4007,74 @@ a:hover .arrow-icon--down,
     transition: none !important;
   }
 }
+
+/* O ano tem quatro dígitos: menor e sem o espaçamento apertado dos números curtos. */
+.automotive-case .case-section__index span {
+  font-size: clamp(4.5rem, 8vw, 7rem);
+  letter-spacing: -0.04em;
+}
+
+.ad-case__number {
+  flex-direction: column;
+}
+
+.ad-case__number strong {
+  font-size: clamp(4.5rem, 8vw, 6.5rem);
+}
+
+.ad-case__number span {
+  max-width: 24ch;
+}
+
+/* Deixa a tabela rolar dentro da coluna, sem alargar a página no celular. */
+.topic-page__grid > * {
+  min-width: 0;
+}
+
+/* Duas colunas cabem no celular sem rolagem. */
+.comparison-table--fit table {
+  min-width: 0;
+}
+
+/* Preço de entrada e chamadas nas páginas de recurso, segmento e landing. */
+.knowledge-hero__grid .button {
+  margin-top: 1.75rem;
+}
+
+.segment-page .segment-price {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.ad-hero__content > p.ad-price {
+  margin-top: 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.content-cta__prospect {
+  margin-top: 1rem;
+}
+
+.content-cta__prospect .text-link {
+  color: inherit;
+}
+
+.article-sources {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.article-sources ul {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  padding-left: 1.35rem;
+}
+
+.article-sources a {
+  color: var(--green-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

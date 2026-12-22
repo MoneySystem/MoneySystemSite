@@ -56,6 +56,12 @@ const nextConfig: NextConfig = {
         destination: `${CANONICAL_ORIGIN}/:path*`,
         permanent: true,
       },
+      // Duas páginas tratavam da mesma rejeição; ficou a da seção de erros.
+      {
+        source: "/ajuda/rejeicao-866-troco-guia",
+        destination: "/ajuda/erros/rejeicao-866-troco-incorreto",
+        permanent: true,
+      },
       {
         source: "/terms",
         destination: "/termos",

@@ -51,10 +51,18 @@
 - Joalherias: https://moneysystem.com.br/solucoes/joalherias
 - Setor automotivo: https://moneysystem.com.br/solucoes/automotivo
 
+## Guias por segmento
+
+- Quanto custa um sistema para loja de insulfilm: https://moneysystem.com.br/blog/quanto-custa-sistema-para-loja-de-insulfilm
+- Nota fiscal de oficina, peças e mão de obra: https://moneysystem.com.br/blog/nota-fiscal-oficina-pecas-e-mao-de-obra
+- MDF-e na entrega com frota própria: https://moneysystem.com.br/blog/mdf-e-entrega-com-frota-propria
+- Como trocar de sistema de gestão: https://moneysystem.com.br/blog/como-trocar-de-sistema-de-gestao-sem-perder-dados
+
 ## Condições comerciais públicas
 
-- Planos atuais apresentados no site: Prata, Ouro, Diamante, Distribuidoras e
-  Customizado.
+- Mensalidade dos planos: Prata R$ 190, Ouro R$ 290, Diamante R$ 790 e
+  Distribuidoras R$ 1.190. No pagamento anual, 12 meses pelo valor de 10.
+- Projetos customizados são combinados sob consulta.
 - A emissão fiscal está disponível a partir do plano Ouro. A adequação de NF-e,
   NFC-e ou NFS-e depende da operação e da configuração fiscal da empresa.
 - A Mony é a IA do MoneySystem no WhatsApp. Ela permite consultar informações

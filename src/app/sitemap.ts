@@ -21,7 +21,7 @@ const UPDATED = {
   resourcesHub: "2026-07-28",
   resources: "2026-12-17",
   solutionsHub: "2026-07-28",
-  solutions: "2026-12-17",
+  solutions: "2026-12-21",
   help: "2026-12-17",
   helpErrors: "2026-07-28",
   company: "2026-12-17",

@@ -363,8 +363,8 @@ export default function AutomotiveSolutionPage() {
         <section className="automotive-case section section--warm">
           <div className="container automotive-case__grid">
             <div className="case-section__index">
-              <span>35</span>
-              <p>anos de mercado</p>
+              <span>1990</span>
+              <p>início da LunarFilm</p>
             </div>
             <div>
               <p className="eyebrow">História do setor</p>
@@ -373,7 +373,8 @@ export default function AutomotiveSolutionPage() {
               </h2>
               <p>
                 Veja como uma empresa do mercado de películas modernizou a
-                rotina com o MoneySystem.
+                rotina com o MoneySystem. A LunarFilm faz parte do mesmo grupo
+                do MoneySystem.
               </p>
               <Link
                 className="text-link"

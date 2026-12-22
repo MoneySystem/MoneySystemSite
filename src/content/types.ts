@@ -1,3 +1,10 @@
+/** A primeira célula de cada linha é o cabeçalho da linha. */
+export type ContentTable = {
+  caption: string;
+  head: string[];
+  rows: string[][];
+};
+
 /**
  * Em `paragraphs`, `bullets` e `note`, `[texto](/rota)` vira link interno
  * (src/lib/inline-links.ts). Não use em `heading` nem em `numbered`: esses
@@ -9,6 +16,7 @@ export type ContentSection = {
   bullets?: string[];
   numbered?: string[];
   note?: string;
+  table?: ContentTable;
 };
 
 export type BlogFaq = {
@@ -19,6 +27,8 @@ export type BlogFaq = {
 export type BlogPost = {
   slug: string;
   title: string;
+  /** Título da aba e do Google quando o H1 é longo demais (até ~46 caracteres). */
+  seoTitle?: string;
   excerpt: string;
   shortAnswer?: string;
   publishedAt: string;
@@ -29,6 +39,8 @@ export type BlogPost = {
   entities?: string[];
   relatedSlugs?: string[];
   faqs?: BlogFaq[];
+  /** Fontes externas citadas no texto, listadas no fim do artigo. */
+  sources?: { label: string; href: string }[];
   sections: ContentSection[];
 };
 
