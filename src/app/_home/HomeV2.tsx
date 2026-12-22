@@ -64,7 +64,7 @@ export function HomeV2() {
                 </a>
               </div>
               <ul className="v2-hero__trust" aria-label="Diferenciais">
-                <li><Icon name="check" size={16} />Reunião completa, sem custo</li>
+                <li><Icon name="check" size={16} />Teste grátis em qualquer plano</li>
                 <li><Icon name="check" size={16} />Migração gratuita dos dados</li>
                 <li><Icon name="check" size={16} />Atendimento feito por pessoas</li>
               </ul>

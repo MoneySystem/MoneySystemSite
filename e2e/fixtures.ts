@@ -34,6 +34,7 @@ export { expect };
 export const PAGES = [
   "/",
   "/ad",
+  "/ad/peliculas-e-ppf",
   "/solucoes/oficinas",
   "/blog",
   "/ajuda",

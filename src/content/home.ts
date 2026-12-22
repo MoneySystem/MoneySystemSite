@@ -1,6 +1,6 @@
 import { getBlogPost } from "@/content/blog";
 import type { BlogPost } from "@/content/types";
-import { plans } from "./plans";
+import { plans, trialPeriodText } from "./plans";
 
 export {
   annualBillingMonths,
@@ -42,9 +42,9 @@ export const faqs = [
       "Adotamos medidas técnicas e organizacionais proporcionais ao serviço para reduzir riscos de acesso, alteração, perda ou divulgação indevida. Os detalhes estão na página de segurança e nos Termos de Uso e Privacidade.",
   },
   {
-    question: "Posso conhecer o sistema antes de contratar?",
+    question: "Posso testar o sistema antes de contratar?",
     answer:
-      "Sim. Fazemos uma reunião completa e sem custo para entender sua operação, apresentar o MoneySystem de ponta a ponta e responder às suas dúvidas.",
+      `Sim. O teste é grátis em qualquer plano, inclusive o mais completo. ${trialPeriodText} Também fazemos uma reunião sem custo para entender sua operação e apresentar o MoneySystem de ponta a ponta.`,
   },
   {
     question: "Vou precisar cadastrar tudo novamente?",
@@ -54,7 +54,7 @@ export const faqs = [
   {
     question: "O MoneySystem emite notas fiscais?",
     answer:
-      "Sim. A emissão fiscal está disponível a partir do plano Ouro. Na reunião, confirmamos os documentos e as regras necessários para sua empresa.",
+      "Sim, NF-e, NFC-e e NFS-e, inclusive no padrão nacional. A emissão fiscal está disponível a partir do plano Ouro. Na reunião, confirmamos os documentos e as regras necessários para sua empresa.",
   },
   {
     question: "O sistema atende o meu segmento?",

@@ -114,6 +114,7 @@ export const resources: ResourceContent[] = [
         heading: "Informações essenciais do estoque",
         bullets: [
           "Cadastro consistente de produtos e materiais.",
+          "Unidade certa para cada item: bobina, metragem e várias outras.",
           "Histórico de entradas, saídas e ajustes.",
           "Saldo disponível e conferência por inventário.",
           "Relação entre o item movimentado e a operação correspondente.",
@@ -132,6 +133,11 @@ export const resources: ResourceContent[] = [
         question: "Qual sistema controla entradas e saídas de estoque?",
         answer:
           "O MoneySystem registra produtos, entradas, saídas, saldos, ajustes e inventário, mantendo o histórico das movimentações.",
+      },
+      {
+        question: "Dá para controlar estoque por metro ou bobina?",
+        answer:
+          "Sim. O MoneySystem trabalha com bobina, metragem e várias outras unidades de medida, além da unidade simples.",
       },
       {
         question: "O estoque pode acompanhar uma venda?",
@@ -166,7 +172,7 @@ export const resources: ResourceContent[] = [
     eyebrow: "Emissão fiscal",
     shortAnswer: [
       "A emissão fiscal transforma uma venda ou prestação de serviço em um documento fiscal conforme o cadastro, a operação e as regras aplicáveis à empresa.",
-      "No MoneySystem, a emissão de notas fiscais está disponível a partir do plano Ouro. O cenário fiscal e os documentos necessários são confirmados com a equipe durante a implantação.",
+      "No MoneySystem, a emissão de NF-e, NFC-e e NFS-e, inclusive no padrão nacional, está disponível a partir do plano Ouro. O cenário fiscal e os documentos necessários são confirmados com a equipe durante a implantação.",
     ],
     sections: [
       {
@@ -190,7 +196,7 @@ export const resources: ResourceContent[] = [
       {
         question: "O MoneySystem emite nota fiscal?",
         answer:
-          "Sim. A emissão fiscal está disponível a partir do plano Ouro, conforme o documento e a configuração aplicável à empresa.",
+          "Sim: NF-e, NFC-e e NFS-e, inclusive a NFS-e de padrão nacional. A emissão fiscal está disponível a partir do plano Ouro, conforme a configuração aplicável à empresa.",
       },
       {
         question: "O sistema calcula qual tributação devo usar?",

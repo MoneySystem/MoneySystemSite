@@ -4,7 +4,7 @@
 
 O objetivo atual é gerar um lead comercial em `https://moneysystem.com.br/ad`.
 A conversão ocorre somente quando a pessoa preenche o formulário, clica em
-**Quero ver como funciona** e o Google Sheets confirma que o contato foi salvo.
+**Quero testar grátis** e o Google Sheets confirma que o contato foi salvo.
 
 - Evento padrão: `lead_created`
 - Dados do evento: `{ "type": "customer_action" }`

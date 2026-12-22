@@ -1,6 +1,11 @@
 import type { IconName } from "@/components/Icon";
 
-import { annualBillingMonths, planPrice, plans } from "./plans";
+import {
+  annualBillingMonths,
+  planPrice,
+  plans,
+  trialPeriodText,
+} from "./plans";
 import type { ContentSection, ContentTable } from "./types";
 import type { ContentFaq, ContentLink } from "./resources";
 
@@ -136,11 +141,11 @@ export const solutions: SolutionContent[] = [
     story: "Quinta, 10h: o cliente volta e pergunta até quando vale a garantia da película.",
     title: "Sistema para películas automotivas, insulfilm e PPF",
     metaTitle: "Sistema para insulfilm, películas e PPF",
-    description: "Orçamento, agenda, aplicador, material, garantia, nota e recebimento de cada carro no mesmo histórico.",
+    description: "Controle bobina e metragem, agenda, garantia, nota e recebimento de cada carro no mesmo histórico. Teste grátis em qualquer plano.",
     eyebrow: "MoneySystem para películas e PPF",
     answerHeading: "O que um sistema para loja de película precisa fazer?",
     shortAnswer: [
-      "Um sistema para películas e PPF precisa ligar cliente, veículo, orçamento, agenda, aplicador, material usado, garantia e recebimento.",
+      "Um sistema para películas e PPF precisa controlar bobina e metragem e ligar cliente, veículo, orçamento, agenda, aplicador, material usado, garantia e recebimento.",
       "No MoneySystem, tudo isso fica no histórico do mesmo serviço. Quando o cliente volta, a equipe consulta o que foi aplicado, em qual carro e com qual garantia, sem procurar em conversa antiga ou caderno.",
     ],
     sections: [
@@ -153,11 +158,12 @@ export const solutions: SolutionContent[] = [
         ],
       },
       {
-        heading: "Como saber o material usado em cada carro?",
+        heading: "Como controlar bobina e metragem de película?",
         paragraphs: [
+          "O estoque do MoneySystem trabalha com bobina, metragem e várias outras unidades de medida. Você cadastra cada película na unidade que a sua loja usa, sem adaptar a rotina ao sistema.",
           "As películas e os materiais do atendimento são vinculados à [ordem de serviço](/recursos/ordem-de-servico) e saem do [estoque](/recursos/controle-de-estoque). Assim dá para comparar o que foi vendido com o que foi consumido.",
         ],
-        note: "Cada loja controla película de um jeito: por rolo, metro ou peça. Mostre o seu na reunião para a equipe confirmar como ele fica no sistema.",
+        note: "Use o teste grátis para cadastrar uma bobina sua e lançar um serviço de verdade. É o jeito mais rápido de ver se o controle bate com o que sobra na prateleira.",
       },
       {
         heading: "Do orçamento ao caixa: o que fica registrado",
@@ -176,7 +182,7 @@ export const solutions: SolutionContent[] = [
       {
         heading: "Quanto custa o sistema para loja de película?",
         paragraphs: [
-          "A reunião de apresentação e a migração de produtos, clientes e lançamentos financeiros não têm custo adicional. No pagamento anual, você tem 12 meses pelo valor de 10.",
+          "O teste é grátis em qualquer plano, inclusive o Diamante. A reunião de apresentação e a migração de produtos, clientes e lançamentos financeiros não têm custo adicional. No pagamento anual, você tem 12 meses pelo valor de 10.",
         ],
         table: planTable,
         note: "Confirme na reunião qual plano cobre a rotina da sua loja, incluindo ordem de serviço, estoque e o tipo de nota que você emite.",
@@ -202,8 +208,16 @@ export const solutions: SolutionContent[] = [
         answer: "Sim. Orçamento, ordem de serviço, materiais e garantia são registrados por serviço, então insulfilm e PPF seguem o mesmo fluxo e ficam no histórico do mesmo carro.",
       },
       {
+        question: "Dá para testar antes de contratar?",
+        answer: `Sim. O teste é grátis em qualquer plano, inclusive o mais completo. ${trialPeriodText}`,
+      },
+      {
+        question: "O estoque controla bobina e metragem?",
+        answer: "Sim. Dá para controlar por bobina, por metragem e por várias outras unidades de medida, conforme a sua loja trabalha.",
+      },
+      {
         question: "O sistema emite a nota da aplicação?",
-        answer: "A emissão fiscal está disponível a partir do plano Ouro. O documento certo depende da operação e da configuração fiscal da empresa, confirmadas com a contabilidade e com a equipe na implantação.",
+        answer: "Sim, a partir do plano Ouro, inclusive NFS-e no padrão nacional. O documento certo depende da operação e da configuração fiscal da empresa, confirmadas com a contabilidade e com a equipe na implantação.",
       },
       {
         question: "Preciso recadastrar meus clientes?",

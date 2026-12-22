@@ -18,7 +18,7 @@ export const segmentBlogPosts: BlogPost[] = [
     excerpt:
       "Preços reais, o que muda entre um sistema só de película e um sistema de gestão completo, e as perguntas para fazer antes de assinar.",
     shortAnswer:
-      "Em dezembro de 2026, encontramos sistemas para loja de insulfilm com preço público a partir de R$ 69,90 por mês, nos programas só de película, e a partir de R$ 119 por mês no plano anual, em sistema de gestão geral. No MoneySystem, os planos começam em R$ 190 por mês, e a emissão de nota fiscal entra a partir do plano Ouro, de R$ 290.",
+      "Em dezembro de 2026, encontramos sistemas para loja de insulfilm com preço público a partir de R$ 69,90 por mês, nos programas só de película, e a partir de R$ 119 por mês no plano anual, em sistema de gestão geral. No MoneySystem, os planos começam em R$ 190 por mês, a emissão de nota fiscal entra a partir do plano Ouro, de R$ 290, e o teste é grátis em qualquer plano.",
     publishedAt: "2026-12-21",
     author: "Equipe MoneySystem",
     categories: ["Películas e PPF", "Gestão Empresarial"],
@@ -65,7 +65,7 @@ export const segmentBlogPosts: BlogPost[] = [
             ]),
         },
         paragraphs: [
-          "No pagamento anual, você tem 12 meses pelo valor de 10. A reunião de apresentação não tem custo.",
+          "No pagamento anual, você tem 12 meses pelo valor de 10. O teste é grátis em qualquer plano, inclusive o Diamante, e o estoque controla bobina, metragem e outras unidades de medida.",
         ],
       },
       {
@@ -174,7 +174,7 @@ export const segmentBlogPosts: BlogPost[] = [
       {
         heading: "Onde o sistema ajuda",
         paragraphs: [
-          "No MoneySystem, produtos e serviços fazem parte do mesmo atendimento, e a [emissão fiscal](/recursos/emissao-de-nota-fiscal) está disponível a partir do plano Ouro. Na reunião, a equipe confirma quais documentos a sua oficina precisa emitir e como ficam no seu município e regime.",
+          "No MoneySystem, produtos e serviços fazem parte do mesmo atendimento. A [emissão fiscal](/recursos/emissao-de-nota-fiscal), disponível a partir do plano Ouro, inclui a NFS-e de padrão nacional. Você pode testar grátis com um atendimento da sua oficina antes de contratar.",
         ],
       },
     ],

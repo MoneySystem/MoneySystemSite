@@ -20,7 +20,7 @@ const BRAZILIAN_AREA_CODES = new Set([
 ]);
 
 /** Versão do texto de consentimento exibido no passo 1 (vai para a planilha). */
-export const LEAD_CONSENT_VERSION = "ad-lgpd-2026-12";
+export const LEAD_CONSENT_VERSION = "ad-lgpd-2026-12-teste";
 /** Origem padrão do formulário da /ad. Páginas de segmento usam `ad-<segmento>-form`. */
 export const DEFAULT_LEAD_ORIGIN = "ad-form";
 const LEAD_ORIGIN_PATTERN = /^ad(?:-[a-z0-9]+)*-form$/;
@@ -367,7 +367,7 @@ export function buildLeadWhatsAppMessage(input: {
   const details = [branchText, invoiceText].filter(Boolean).join(" e ");
 
   if (!details) {
-    return `${intro} Quero receber a demonstração e falar com uma pessoa da equipe.`;
+    return `${intro} Quero testar o sistema grátis e falar com uma pessoa da equipe.`;
   }
 
   return `${intro} Minha empresa ${details}. Quero falar com um especialista.`;

@@ -19,7 +19,7 @@ const UPDATED = {
   home: "2026-12-21",
   erp: "2026-07-28",
   resourcesHub: "2026-07-28",
-  resources: "2026-12-17",
+  resources: "2026-12-21",
   solutionsHub: "2026-07-28",
   solutions: "2026-12-21",
   help: "2026-12-17",

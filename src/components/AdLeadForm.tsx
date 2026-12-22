@@ -108,7 +108,7 @@ function ProgressIndicator({ step }: { step: 1 | 2 }) {
     <div className="lead-progress">
       <p className="lead-form__step">
         <span>Passo {step} de 2</span>
-        <span>{step === 1 ? "Reunião sem custo" : "Opcional"}</span>
+        <span>{step === 1 ? "Só nome e WhatsApp" : "Opcional"}</span>
       </p>
       <div
         className="lead-progress__track"
@@ -347,7 +347,7 @@ export function AdLeadForm({
             <span aria-hidden="true">✓</span> Recebemos seus dados.
           </p>
           <h2 ref={detailsHeadingRef} tabIndex={-1}>
-            Ajude a preparar sua demonstração
+            Ajude a preparar seu teste
           </h2>
           <p>
             Duas respostas rápidas para a equipe chegar preparada. Se preferir,
@@ -396,11 +396,10 @@ export function AdLeadForm({
     >
       <ProgressIndicator step={1} />
       <div className="lead-form__heading">
-        <p className="eyebrow">Demonstração sem custo</p>
-        <h2>Veja o MoneySystem na sua operação.</h2>
+        <h2>Comece seu teste grátis</h2>
         <p>
-          Deixe seu nome e WhatsApp. Depois do envio, você segue para o
-          WhatsApp e fala com uma pessoa da nossa equipe.
+          Vale para qualquer plano. Uma pessoa da equipe libera o teste com
+          você pelo WhatsApp.
         </p>
       </div>
 
@@ -427,7 +426,7 @@ export function AdLeadForm({
       </div>
 
       <div className="form-field">
-        <label htmlFor="lead-whatsapp">Número do WhatsApp</label>
+        <label htmlFor="lead-whatsapp">WhatsApp com DDD</label>
         <input
           ref={whatsappRef}
           id="lead-whatsapp"
@@ -440,12 +439,9 @@ export function AdLeadForm({
           autoComplete="tel"
           aria-invalid={Boolean(errors.whatsapp)}
           aria-describedby={
-            errors.whatsapp ? "lead-whatsapp-error" : "lead-whatsapp-hint"
+            errors.whatsapp ? "lead-whatsapp-error" : undefined
           }
         />
-        <p className="field-hint" id="lead-whatsapp-hint">
-          Inclua o DDD.
-        </p>
         {errors.whatsapp ? (
           <p className="field-error" id="lead-whatsapp-error">
             {errors.whatsapp}
@@ -475,7 +471,7 @@ export function AdLeadForm({
 
       <p className="lead-form__privacy" id="lead-consent">
         Ao enviar, você concorda que a equipe MoneySystem use seu nome e
-        WhatsApp para falar com você sobre a demonstração. Para medir os
+        WhatsApp para falar com você sobre o teste e o sistema. Para medir os
         anúncios, os pixels da Meta e da OpenAI registram o envio e podem
         receber seu telefone e nome em formato de hash (codificados, sem o
         número aberto).{" "}
@@ -492,7 +488,7 @@ export function AdLeadForm({
       >
         {submitting
           ? "Enviando seus dados…"
-          : "Receber a demonstração no WhatsApp"}
+          : "Quero testar grátis"}
       </button>
       {microcopy}
       <noscript>

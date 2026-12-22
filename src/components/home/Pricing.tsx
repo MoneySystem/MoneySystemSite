@@ -77,6 +77,7 @@ export function Pricing() {
       </div>
 
       <div className="pricing-v2__notes">
+        <p><Icon name="check" size={16} />Teste grátis em qualquer plano, inclusive o mais completo.</p>
         <p><Icon name="check" size={16} />Reunião completa e migração de produtos, clientes e lançamentos sem custo em todos os planos.</p>
         {CANCELLATION_POLICY ? <p><Icon name="shield" size={16} />{CANCELLATION_POLICY}</p> : null}
         <p>

@@ -62,9 +62,12 @@
 
 - Mensalidade dos planos: Prata R$ 190, Ouro R$ 290, Diamante R$ 790 e
   Distribuidoras R$ 1.190. No pagamento anual, 12 meses pelo valor de 10.
+- Teste grátis em qualquer plano; o período é combinado com a equipe.
 - Projetos customizados são combinados sob consulta.
-- A emissão fiscal está disponível a partir do plano Ouro. A adequação de NF-e,
-  NFC-e ou NFS-e depende da operação e da configuração fiscal da empresa.
+- A emissão fiscal está disponível a partir do plano Ouro, incluindo NFS-e no
+  padrão nacional. A adequação de NF-e, NFC-e ou NFS-e depende da operação e da
+  configuração fiscal da empresa.
+- O estoque trabalha com bobina, metragem e outras unidades de medida.
 - A Mony é a IA do MoneySystem no WhatsApp. Ela permite consultar informações
   da empresa por perguntas, como os gastos do mês, e está disponível apenas nos
   planos Diamante e Distribuidoras.

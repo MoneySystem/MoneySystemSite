@@ -1,13 +1,13 @@
 import Link from "next/link";
 
 import { AdLeadForm } from "@/components/AdLeadForm";
-import { ArrowIcon } from "@/components/ArrowIcon";
 import { Icon } from "@/components/Icon";
 import { Logo } from "@/components/Logo";
 import { WhatsAppCta } from "@/components/WhatsAppCta";
-import type { AdLandingContent } from "@/content/ad-segments";
-import { startingPriceNote } from "@/content/plans";
+import { TRIAL_STEPS, type AdLandingContent } from "@/content/ad-segments";
+import { planPrice, plans, pricesNote, trialNote } from "@/content/plans";
 import {
+  createWhatsAppUrl,
   MEASURED_RESPONSE_TIME,
   SUPPORT_HOURS,
   type SupportHours,
@@ -82,15 +82,24 @@ export function AdLanding({ content }: { content: AdLandingContent }) {
         <section className="ad-hero">
           <div className="container ad-hero__grid">
             <div className="ad-hero__content">
-              <p className="eyebrow">{content.eyebrow}</p>
+              <p className="ad-offer">
+                <Icon name="circle-check" size={18} />
+                {trialNote.replace(/\.$/, "")}
+              </p>
               <h1>{content.h1}</h1>
               <p>{content.subtitle}</p>
-              <ul aria-label="Diferenciais da conversa">
+            </div>
+
+            <div className="ad-hero__extras">
+              <ul aria-label="O que está incluído">
                 {content.highlights.map((item) => (
-                  <li key={item}>{item}</li>
+                  <li key={item}>
+                    <Icon name="check" size={16} />
+                    {item}
+                  </li>
                 ))}
               </ul>
-              <p className="ad-price">{startingPriceNote}</p>
+              <p className="ad-price">{pricesNote}</p>
             </div>
 
             <div className="ad-form-column">
@@ -128,6 +137,20 @@ export function AdLanding({ content }: { content: AdLandingContent }) {
           </div>
         </section>
 
+        <section className="ad-trial" aria-labelledby="ad-trial-title">
+          <div className="container">
+            <h2 id="ad-trial-title">Como funciona o teste</h2>
+            <ol>
+              {TRIAL_STEPS.map((step) => (
+                <li key={step.title}>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
         {content.segment && content.segment.steps.length ? (
           <section className="ad-flow" aria-labelledby="ad-flow-title">
             <div className="container ad-flow__grid">
@@ -144,6 +167,61 @@ export function AdLanding({ content }: { content: AdLandingContent }) {
             </div>
           </section>
         ) : null}
+
+        <section className="ad-results" aria-labelledby={benefitsId}>
+          <div className="container">
+            <div className="ad-results__heading">
+              <p className="eyebrow">{content.benefitsEyebrow}</p>
+              <h2 id={benefitsId}>{content.benefitsTitle}</h2>
+            </div>
+            <div
+              className={`ad-results__grid ad-results__grid--${content.benefits.length}`}
+            >
+              {content.benefits.map((benefit, index) => (
+                <article key={benefit.title}>
+                  <span>
+                    <Icon name={benefit.icon} size={22} />
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3>{benefit.title}</h3>
+                  <p>{benefit.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ad-plans" aria-labelledby="ad-plans-title">
+          <div className="container">
+            <div className="ad-results__heading">
+              <p className="eyebrow">Planos</p>
+              <h2 id="ad-plans-title">Teste qualquer um, até o mais completo.</h2>
+            </div>
+            <ul>
+              {plans
+                .filter((plan) => plan.name !== "Distribuidoras")
+                .map((plan) => (
+                  <li key={plan.name}>
+                    <div>
+                      <h3>{plan.name}</h3>
+                      <p className="ad-plans__price">
+                        <strong>{planPrice.format(plan.monthlyPrice)}</strong>
+                        <span>/mês</span>
+                      </p>
+                    </div>
+                    <ul>
+                      {plan.features.map((feature) => (
+                        <li key={feature}>
+                          <Icon name="check" size={16} />
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        </section>
 
         <section className="ad-case" aria-labelledby="ad-case-title">
           <div className="container ad-case__grid">
@@ -171,25 +249,38 @@ export function AdLanding({ content }: { content: AdLandingContent }) {
           </div>
         </section>
 
-        <section className="ad-results" aria-labelledby={benefitsId}>
-          <div className="container">
-            <div className="ad-results__heading">
-              <p className="eyebrow">{content.benefitsEyebrow}</p>
-              <h2 id={benefitsId}>{content.benefitsTitle}</h2>
-            </div>
-            <div
-              className={`ad-results__grid ad-results__grid--${content.benefits.length}`}
-            >
-              {content.benefits.map((benefit, index) => (
-                <article key={benefit.title}>
-                  <span>
-                    <Icon name={benefit.icon} size={22} />
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3>{benefit.title}</h3>
-                  <p>{benefit.text}</p>
-                </article>
+        <section className="ad-faq" aria-labelledby="ad-faq-title">
+          <div className="container ad-faq__grid">
+            <h2 id="ad-faq-title">Antes de testar, o que perguntam.</h2>
+            <div className="faq-list">
+              {content.faqs.map((faq) => (
+                <details key={faq.question}>
+                  <summary>
+                    <span>{faq.question}</span>
+                    <span aria-hidden="true">+</span>
+                  </summary>
+                  <p>{faq.answer}</p>
+                </details>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ad-final" aria-labelledby="ad-final-title">
+          <div className="container">
+            <h2 id="ad-final-title">Teste com a sua rotina e decida depois.</h2>
+            <p>O teste é grátis em qualquer plano. {pricesNote}</p>
+            <div className="ad-final__actions">
+              <a className="button button--primary" href="#lead-form">
+                <span>Quero testar grátis</span>
+              </a>
+              <WhatsAppCta
+                className="button button--ghost-light"
+                message={content.whatsappMessage}
+                cta={`${content.whatsappRef}-final`}
+              >
+                Tirar dúvida no WhatsApp
+              </WhatsAppCta>
             </div>
           </div>
         </section>
@@ -202,10 +293,24 @@ export function AdLanding({ content }: { content: AdLandingContent }) {
         </div>
       </footer>
 
-      <a className="button button--primary ad-sticky-cta" href="#lead-form">
-        <span>Receber a demonstração</span>
-        <ArrowIcon direction="down" />
-      </a>
+      <div className="ad-sticky-cta">
+        <a className="button button--primary" href="#lead-form">
+          Quero testar grátis
+        </a>
+        <a
+          className="button button--dark"
+          href={createWhatsAppUrl(
+            content.whatsappMessage,
+            `${content.whatsappRef}-fixo`,
+          )}
+          data-cta={`${content.whatsappRef}-fixo`}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Chamar no WhatsApp"
+        >
+          <Icon name="whatsapp" size={24} />
+        </a>
+      </div>
     </div>
   );
 }

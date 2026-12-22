@@ -1,5 +1,7 @@
 import type { IconName } from "@/components/Icon";
 
+import { pricesNote, trialPeriodText } from "./plans";
+import type { ContentFaq } from "./resources";
 import { getSolution, type SolutionContent } from "./solutions";
 
 /**
@@ -25,6 +27,7 @@ export type AdLandingContent = {
   h1: string;
   subtitle: string;
   highlights: string[];
+  faqs: ContentFaq[];
   benefitsEyebrow: string;
   benefitsTitle: string;
   benefits: AdBenefit[];
@@ -44,48 +47,82 @@ export type AdLandingContent = {
 };
 
 const DEFAULT_HIGHLIGHTS = [
-  "Demonstração focada no seu segmento",
-  "Migração gratuita na contratação",
-  "Sem compromisso",
+  "Migração dos seus dados sem custo na contratação",
+  "NFS-e nacional, NF-e e NFC-e a partir do plano Ouro",
+  "Atendimento feito por pessoas",
+];
+
+/** Passos do teste. Só o que a equipe confirmou: sem prazo nem condição inventada. */
+export const TRIAL_STEPS = [
+  {
+    title: "Deixe nome e WhatsApp.",
+    text: "É só isso para começar. A conversa segue no WhatsApp.",
+  },
+  {
+    title: "Escolha o plano e teste.",
+    text: `Uma pessoa da equipe entende sua rotina e libera o teste no plano que você quiser, até o mais completo. ${trialPeriodText}`,
+  },
+  {
+    title: "Gostou? A gente leva seus dados.",
+    text: "Na contratação, transferimos produtos, clientes e lançamentos financeiros do sistema atual sem custo adicional.",
+  },
+];
+
+const COMMON_FAQS: ContentFaq[] = [
+  {
+    question: "Como funciona o teste grátis?",
+    answer: `Você pode testar qualquer plano, inclusive o mais completo. Uma pessoa da equipe conversa com você pelo WhatsApp, entende sua rotina e libera o teste. ${trialPeriodText}`,
+  },
+  {
+    question: "Quanto custa depois do teste?",
+    answer: `${pricesNote} No pagamento anual, você tem 12 meses pelo valor de 10.`,
+  },
+  {
+    question: "O sistema emite nota fiscal?",
+    answer:
+      "Sim, a partir do plano Ouro: NF-e, NFC-e e NFS-e, inclusive no padrão nacional. A tributação da sua empresa é confirmada com a contabilidade.",
+  },
+  {
+    question: "Vou ter que cadastrar tudo de novo?",
+    answer:
+      "Não. Na contratação, a equipe transfere sem custo adicional os produtos, clientes e lançamentos financeiros disponíveis no seu sistema atual.",
+  },
 ];
 
 export const genericAdContent: AdLandingContent = {
   slug: null,
   path: "/ad",
-  metaTitle: "Gestão para negócios automotivos",
+  metaTitle: "Sistema automotivo: teste grátis",
   metaDescription:
-    "Organize serviços, estoque, financeiro e emissão fiscal do seu negócio automotivo com o MoneySystem.",
+    "Teste grátis o sistema que organiza serviços, estoque, financeiro e nota fiscal do seu negócio automotivo.",
   eyebrow: "Para oficinas, centros automotivos e estética automotiva",
-  h1: "Seu negócio automotivo, do orçamento ao caixa, em ordem.",
+  h1: "Seu negócio automotivo em ordem, do orçamento ao caixa.",
   subtitle:
-    "Centralize serviços, estoque, financeiro e emissão fiscal. Veja na prática como o MoneySystem se adapta à sua operação, sem compromisso.",
+    "Ordem de serviço, estoque, nota fiscal e financeiro no mesmo sistema. Teste na sua rotina antes de decidir.",
   highlights: DEFAULT_HIGHLIGHTS,
-  benefitsEyebrow: "Uma conversa direta sobre sua operação",
-  benefitsTitle: "Veja como a rotina automotiva pode ficar mais simples.",
+  faqs: COMMON_FAQS,
+  benefitsEyebrow: "O que muda no dia a dia",
+  benefitsTitle: "Você registra uma vez. O resto acompanha.",
+  // Sem link para as landings de segmento: o clique perderia as UTMs do anúncio.
   benefits: [
     {
       icon: "wrench",
-      title: "Do orçamento à ordem de serviço.",
-      text: "Atendimento, execução e cobrança ficam conectados.",
+      title: "Oficina e centro automotivo",
+      text: "Orçamento, ordem de serviço, peças usadas, nota e caixa no mesmo atendimento.",
     },
     {
-      icon: "package",
-      title: "Peças e produtos sob controle.",
-      text: "Estoque e movimentações ficam visíveis para a equipe.",
+      icon: "film",
+      title: "Insulfilm, películas e PPF",
+      text: "Estoque por bobina e metragem, agenda do aplicador e garantia no histórico do carro.",
     },
     {
-      icon: "database",
-      title: "Mude sem começar do zero.",
-      text: "Produtos, clientes e lançamentos financeiros podem ser transferidos.",
-    },
-    {
-      icon: "users",
-      title: "Receba uma demonstração do seu cenário.",
-      text: "Quem atende é gente, e a conversa é sem compromisso.",
+      icon: "cog",
+      title: "Autopeças",
+      text: "Venda no balcão que baixa o estoque, gera a nota e entra no financeiro.",
     },
   ],
   whatsappMessage:
-    "Olá! Vim pelo anúncio do MoneySystem e quero ver uma demonstração para o meu negócio automotivo.",
+    "Olá! Vim pelo anúncio do MoneySystem e quero testar grátis no meu negócio automotivo.",
   whatsappRef: "ad-whatsapp",
   formRef: "ad-form",
 };
@@ -94,6 +131,8 @@ type SegmentCopy = Pick<
   AdLandingContent,
   "metaTitle" | "h1" | "subtitle" | "benefitsTitle" | "benefits" | "whatsappMessage"
 > & {
+  /** Dúvida própria do segmento, antes das comuns. */
+  ownFaqs: ContentFaq[];
   slug: "oficinas" | "autopecas" | "peliculas-e-ppf";
   eyebrow?: string;
 };
@@ -101,11 +140,10 @@ type SegmentCopy = Pick<
 const SEGMENT_COPY: SegmentCopy[] = [
   {
     slug: "oficinas",
-    metaTitle: "Sistema para oficina: demonstração",
-    // Opção A do plano (PLANO-MELHORIA.md, 5.1).
-    h1: "Sua oficina com orçamento, peças e caixa num só lugar.",
+    metaTitle: "Sistema para oficina: teste grátis",
+    h1: "Orçamento, peças e caixa da sua oficina num só lugar.",
     subtitle:
-      "Em 20 minutos, mostramos no seu caso como emitir OS e nota, controlar o estoque de peças e ver o caixa no celular. Sem compromisso.",
+      "Abra a OS, dê baixa nas peças, emita a nota e veja o caixa no celular. Teste na sua oficina antes de decidir.",
     benefitsTitle: "Da entrada do carro ao recebimento, no mesmo sistema.",
     benefits: [
       {
@@ -125,14 +163,21 @@ const SEGMENT_COPY: SegmentCopy[] = [
       },
     ],
     whatsappMessage:
-      "Olá! Tenho uma oficina, vim pelo anúncio do MoneySystem e quero ver uma demonstração.",
+      "Olá! Tenho uma oficina, vim pelo anúncio do MoneySystem e quero testar grátis.",
+    ownFaqs: [
+      {
+        question: "Peça e mão de obra ficam separadas?",
+        answer:
+          "Sim. Produtos e serviços fazem parte da mesma ordem de serviço, em itens próprios, e seguem para o estoque, a nota e o financeiro.",
+      },
+    ],
   },
   {
     slug: "autopecas",
-    metaTitle: "Sistema para autopeças: demonstração",
-    h1: "Sua autopeças com estoque, vendas e notas num só lugar.",
+    metaTitle: "Sistema para autopeças: teste grátis",
+    h1: "Estoque, balcão e nota da sua autopeças num só lugar.",
     subtitle:
-      "Na demonstração, mostramos no seu caso como cada venda baixa o estoque, gera a nota e entra no financeiro. Sem compromisso.",
+      "Cada venda baixa o estoque, gera a nota e entra no financeiro. Teste na sua loja antes de decidir.",
     benefitsTitle: "Menos conferência entre o balcão e a gestão.",
     benefits: [
       {
@@ -152,14 +197,21 @@ const SEGMENT_COPY: SegmentCopy[] = [
       },
     ],
     whatsappMessage:
-      "Olá! Tenho uma autopeças, vim pelo anúncio do MoneySystem e quero ver uma demonstração.",
+      "Olá! Tenho uma autopeças, vim pelo anúncio do MoneySystem e quero testar grátis.",
+    ownFaqs: [
+      {
+        question: "Serve para quem vende peça e também instala?",
+        answer:
+          "Sim. O sistema organiza venda de produtos, prestação de serviços ou os dois no mesmo atendimento.",
+      },
+    ],
   },
   {
     slug: "peliculas-e-ppf",
-    metaTitle: "Sistema para películas e PPF: demonstração",
-    h1: "Películas e PPF com agenda, materiais e garantia num só lugar.",
+    metaTitle: "Sistema para insulfilm e PPF: teste grátis",
+    h1: "Bobina, agenda e garantia da sua loja de película num só lugar.",
     subtitle:
-      "Na demonstração, mostramos no seu caso como ligar orçamento, agenda, material usado, garantia, nota e recebimento. Sem compromisso.",
+      "Saiba quanto resta de cada bobina, quem aplica o quê e até quando vale a garantia. Teste na sua loja antes de decidir.",
     benefitsTitle: "Cada aplicação conectada da agenda ao caixa.",
     benefits: [
       {
@@ -169,8 +221,8 @@ const SEGMENT_COPY: SegmentCopy[] = [
       },
       {
         icon: "film",
-        title: "Material baixado por aplicação.",
-        text: "Películas e materiais usados saem do estoque vinculados à ordem de serviço.",
+        title: "Bobina e metragem no estoque.",
+        text: "Controle por bobina, metragem e outras unidades. O material usado sai do estoque pela ordem de serviço.",
       },
       {
         icon: "shield",
@@ -179,7 +231,14 @@ const SEGMENT_COPY: SegmentCopy[] = [
       },
     ],
     whatsappMessage:
-      "Olá! Trabalho com películas/PPF, vim pelo anúncio do MoneySystem e quero ver uma demonstração.",
+      "Olá! Trabalho com películas/PPF, vim pelo anúncio do MoneySystem e quero testar grátis.",
+    ownFaqs: [
+      {
+        question: "O estoque controla bobina e metragem?",
+        answer:
+          "Sim. Dá para controlar por bobina, por metragem e por várias outras unidades de medida, conforme a sua loja trabalha.",
+      },
+    ],
   },
 ];
 
@@ -200,14 +259,16 @@ function buildSegment(copy: SegmentCopy): AdLandingContent {
     throw new Error(`Segmento sem solução correspondente: ${copy.slug}`);
   }
 
+  const { ownFaqs, ...pageCopy } = copy;
+
   return {
     ...genericAdContent,
-    ...copy,
+    ...pageCopy,
+    faqs: [COMMON_FAQS[0], ...ownFaqs, ...COMMON_FAQS.slice(1)],
     slug: copy.slug,
     path: `/ad/${copy.slug}`,
     metaDescription: solution.description,
     eyebrow: copy.eyebrow ?? solution.eyebrow,
-    benefitsEyebrow: solution.title,
     segment: {
       name: solution.title,
       pain: solution.shortAnswer[0],

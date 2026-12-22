@@ -186,7 +186,7 @@ describe("passo 1: criação só com nome e WhatsApp", () => {
   it("monta mensagem sem respostas do passo 2", () => {
     const message = buildLeadWhatsAppMessage({ nome: "Ney" });
     expect(message).toBe(
-      "Olá! Sou Ney e acabei de preencher o formulário do MoneySystem. Quero receber a demonstração e falar com uma pessoa da equipe.",
+      "Olá! Sou Ney e acabei de preencher o formulário do MoneySystem. Quero testar o sistema grátis e falar com uma pessoa da equipe.",
     );
   });
 });

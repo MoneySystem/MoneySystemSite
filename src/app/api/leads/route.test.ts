@@ -185,7 +185,7 @@ describe("POST /api/leads", () => {
     const whatsappText = decodeURIComponent(
       new URL(result.whatsappUrl).searchParams.get("text") ?? "",
     );
-    expect(whatsappText).toContain("Quero receber a demonstração");
+    expect(whatsappText).toContain("Quero testar o sistema grátis");
     expect(whatsappText).toMatch(/Ref: ad-oficinas-form$/);
 
     const [, options] = vi.mocked(fetch).mock.calls[0];

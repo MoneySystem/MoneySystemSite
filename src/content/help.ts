@@ -97,7 +97,7 @@ export const helpArticles: HelpArticle[] = [
     summary:
       "Entenda como escolher o plano e o que confirmar antes da contratação.",
     category: "duvidas-comerciais",
-    updatedAt,
+    updatedAt: "2026-12-21",
     keywords: ["plano", "preço", "contrato", "cobrança", "mensalidade"],
     sections: [
       {
@@ -109,6 +109,7 @@ export const helpArticles: HelpArticle[] = [
       {
         heading: "O que está incluído na entrada",
         bullets: [
+          "Teste grátis em qualquer plano, com período combinado com a equipe.",
           "Reunião completa e sem custo para apresentar o sistema.",
           "Migração sem custo adicional de produtos, clientes e lançamentos financeiros na contratação.",
           "Suporte feito por pessoas sempre que precisar.",
@@ -509,7 +510,7 @@ export const helpArticles: HelpArticle[] = [
         heading: "Simples Nacional: padrão nacional desde novembro de 2026",
         paragraphs: [
           "Desde 1º de novembro de 2026, microempresas e empresas de pequeno porte do Simples Nacional que prestam serviço sujeito à NFS-e devem usar o Emissor Nacional, segundo a Resolução CGSN nº 191/2026, publicada pela Receita Federal.",
-          "Se a sua empresa está no Simples, confirme com a contabilidade e com o suporte MoneySystem como a emissão deve ser feita no seu caso antes de configurar.",
+          "O MoneySystem emite NFS-e no padrão nacional. Se a sua empresa está no Simples e ainda usa a configuração antiga, fale com o suporte para ajustar e confirme a tributação com a contabilidade.",
         ],
       },
       {

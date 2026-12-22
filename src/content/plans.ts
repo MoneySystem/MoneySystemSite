@@ -66,8 +66,23 @@ const monthlyPriceOf = (name: string) => {
   return planPrice.format(plan.monthlyPrice);
 };
 
-/** Preço de entrada, para o topo das páginas de segmento e das landings. */
-export const startingPriceNote = `Planos a partir de ${monthlyPriceOf("Prata")} por mês. Com nota fiscal, a partir de ${monthlyPriceOf("Ouro")}.`;
+/** Oferta confirmada pelo dono em 21/12/2026: vale para todos os planos. */
+export const trialNote = "Teste grátis em qualquer plano.";
+
+/**
+ * Duração do teste, ex.: "14 dias". PENDENTE DO TIME: enquanto for null, o site
+ * diz que o período é combinado na conversa e não promete prazo.
+ */
+export const TRIAL_LENGTH: string | null = null;
+
+export const trialPeriodText = TRIAL_LENGTH
+  ? `São ${TRIAL_LENGTH} de teste.`
+  : "O período é combinado na conversa.";
+
+export const pricesNote = `Planos a partir de ${monthlyPriceOf("Prata")} por mês. Com nota fiscal, a partir de ${monthlyPriceOf("Ouro")}.`;
+
+/** Teste e preço de entrada, para o topo das páginas de segmento e das landings. */
+export const startingPriceNote = `${trialNote} ${pricesNote}`;
 
 /** Rotas, frota e manifesto só existem no plano Distribuidoras. */
-export const distributorPriceNote = `Plano Distribuidoras: ${monthlyPriceOf("Distribuidoras")} por mês, com rotas, frota e manifesto de transporte.`;
+export const distributorPriceNote = `${trialNote} Plano Distribuidoras: ${monthlyPriceOf("Distribuidoras")} por mês, com rotas, frota e manifesto de transporte.`;

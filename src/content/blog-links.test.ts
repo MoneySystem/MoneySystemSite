@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { blogPosts } from "@/content/blog";
 import { resources } from "@/content/resources";
+import { startingPriceNote, trialNote } from "@/content/plans";
 import { solutions } from "@/content/solutions";
 import { helpArticles, helpErrors } from "@/content/help";
 import { parseInlineLinks } from "@/lib/inline-links";
@@ -86,6 +87,11 @@ it("os slugs relacionados existem e o título do Google cabe com a marca", () =>
     expect((post.relatedSlugs ?? []).filter((slug) => !slugs.has(slug))).toEqual([]);
     if (post.seoTitle) expect(`${post.seoTitle} | MoneySystem`.length).toBeLessThanOrEqual(60);
   }
+});
+
+it("a oferta de teste e os preços vêm de plans.ts", () => {
+  expect(startingPriceNote).toContain(trialNote);
+  expect(startingPriceNote).toMatch(/R\$\s190 .*R\$\s290/);
 });
 
 it("os posts do mercado de películas levam à página de películas", () => {
