@@ -11,6 +11,7 @@ import {
   MEASURED_RESPONSE_TIME,
   SUPPORT_HOURS,
   type SupportHours,
+  WHATSAPP_NUMBER,
 } from "@/lib/site";
 
 import "@/app/ad/ad.css";
@@ -103,7 +104,11 @@ export function AdLanding({ content }: { content: AdLandingContent }) {
             </div>
 
             <div className="ad-form-column">
-              <AdLeadForm origem={content.formRef} supportNote={supportNote} />
+              <AdLeadForm
+                origem={content.formRef}
+                supportNote={supportNote}
+                whatsappNumber={WHATSAPP_NUMBER}
+              />
               <div className="ad-door">
                 <p className="ad-door__label">Prefere conversar agora?</p>
                 <WhatsAppCta

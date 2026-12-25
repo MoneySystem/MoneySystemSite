@@ -8,7 +8,10 @@ import {
   useState,
 } from "react";
 
-import { normalizeBrazilianWhatsApp } from "@/lib/lead";
+import {
+  buildLeadFallbackWhatsAppMessage,
+  normalizeBrazilianWhatsApp,
+} from "@/lib/lead";
 import { trackMetaEvent } from "@/lib/meta-pixel";
 import { trackOpenAIAdsEvent } from "@/lib/openai-ads-pixel";
 
@@ -44,10 +47,17 @@ type AdLeadFormProps = {
   origem?: string;
   /** Horário/tempo de resposta, só quando o time tiver fornecido. */
   supportNote?: string | null;
+  /** Vem do servidor: `WHATSAPP_NUMBER` não existe no navegador. */
+  whatsappNumber: string;
 };
 
-const GENERIC_ERROR =
-  "Não conseguimos enviar seus dados agora. Confira sua conexão e tente novamente.";
+const REDIRECT_ERROR =
+  "Não conseguimos enviar seus dados agora. Estamos abrindo o WhatsApp para você falar direto com a equipe.";
+const OFFLINE_ERROR =
+  "Você parece estar sem internet. Quando a conexão voltar, tente novamente ou chame a equipe no WhatsApp.";
+
+/** Tempo para ler o aviso antes de abrir o WhatsApp. */
+const REDIRECT_DELAY_MS = 2_500;
 
 function maskWhatsApp(value: string) {
   let digits = value.replace(/\D/g, "");
@@ -172,6 +182,7 @@ function ChoiceField({
 export function AdLeadForm({
   origem = "ad-form",
   supportNote = null,
+  whatsappNumber,
 }: AdLeadFormProps) {
   const [nome, setNome] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
@@ -183,6 +194,8 @@ export function AdLeadForm({
   const [step, setStep] = useState<Step>("contact");
   const [submitting, setSubmitting] = useState(false);
   const [whatsappUrl, setWhatsappUrl] = useState("");
+  const [fallbackUrl, setFallbackUrl] = useState("");
+  const redirectTimer = useRef<number | undefined>(undefined);
   const startedAt = useRef(0);
   const honeypot = useRef("");
   const submissionId = useRef("");
@@ -193,6 +206,7 @@ export function AdLeadForm({
 
   useEffect(() => {
     startedAt.current = Date.now();
+    return () => window.clearTimeout(redirectTimer.current);
   }, []);
 
   useEffect(() => {
@@ -229,6 +243,32 @@ export function AdLeadForm({
     return Object.keys(nextErrors).length === 0;
   }
 
+  /** O envio falhou: oferece o WhatsApp para o contato não se perder. */
+  function offerWhatsApp(message: string) {
+    const text = `${buildLeadFallbackWhatsAppMessage(nome)}\n\nRef: ${origem}-falha`;
+    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+    setFallbackUrl(url);
+    setErrors({ form: message });
+    return url;
+  }
+
+  function redirectToWhatsApp() {
+    // Sem internet, sair da página só mostraria o erro do navegador.
+    if (navigator.onLine === false) {
+      offerWhatsApp(OFFLINE_ERROR);
+      return;
+    }
+    const url = offerWhatsApp(REDIRECT_ERROR);
+    redirectTimer.current = window.setTimeout(() => {
+      // Mesmo evento do clique no botão, que o MetaPixel mede sozinho.
+      trackMetaEvent("Contact", {
+        content_name: "Redirecionamento automático",
+        content_category: `${origem}-falha`,
+      });
+      window.location.assign(url);
+    }, REDIRECT_DELAY_MS);
+  }
+
   function trackLeadOnce(leadId: string | undefined) {
     if (leadTracked.current) return;
     leadTracked.current = true;
@@ -249,8 +289,10 @@ export function AdLeadForm({
 
   async function handleContactSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    window.clearTimeout(redirectTimer.current);
     if (submitting || !validateContact()) return;
 
+    setFallbackUrl("");
     setSubmitting(true);
     setErrors({});
 
@@ -270,15 +312,15 @@ export function AdLeadForm({
         if (response.status === 400 && result?.errors) {
           setErrors(result.errors);
         } else if (response.status === 403) {
-          setErrors({
-            form: "Não conseguimos validar este envio. Recarregue a página e tente novamente.",
-          });
+          offerWhatsApp(
+            "Não conseguimos validar este envio. Recarregue a página e tente novamente ou chame a equipe no WhatsApp.",
+          );
         } else if (response.status === 429) {
-          setErrors({
-            form: "Já recebemos uma tentativa recente. Aguarde alguns minutos e envie novamente.",
-          });
+          offerWhatsApp(
+            "Houve muitas tentativas em pouco tempo. Aguarde alguns minutos ou chame a equipe no WhatsApp.",
+          );
         } else {
-          setErrors({ form: GENERIC_ERROR });
+          redirectToWhatsApp();
         }
         return;
       }
@@ -287,7 +329,7 @@ export function AdLeadForm({
       trackLeadOnce(result.leadId ?? result.submissionId);
       setStep("details");
     } catch {
-      setErrors({ form: GENERIC_ERROR });
+      redirectToWhatsApp();
     } finally {
       setSubmitting(false);
     }
@@ -467,6 +509,16 @@ export function AdLeadForm({
         <p className="form-error" role="alert" aria-live="assertive">
           {errors.form}
         </p>
+      ) : null}
+      {errors.form && fallbackUrl ? (
+        <a
+          className="button button--primary button--full lead-form__fallback"
+          href={fallbackUrl}
+          data-cta={`${origem}-falha`}
+          onClick={() => window.clearTimeout(redirectTimer.current)}
+        >
+          Chamar no WhatsApp
+        </a>
       ) : null}
 
       <p className="lead-form__privacy" id="lead-consent">

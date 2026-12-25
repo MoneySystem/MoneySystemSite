@@ -373,6 +373,16 @@ export function buildLeadWhatsAppMessage(input: {
   return `${intro} Minha empresa ${details}. Quero falar com um especialista.`;
 }
 
+/**
+ * Mensagem de quando o envio do formulário falhou: o lead não está na planilha,
+ * então a conversa não pode dizer que ele foi recebido.
+ */
+export function buildLeadFallbackWhatsAppMessage(nome: string) {
+  const name = nome.trim();
+  const greeting = name ? `Olá! Sou ${name}.` : "Olá!";
+  return `${greeting} Tentei enviar o formulário do site e não consegui. Quero testar o MoneySystem grátis.`;
+}
+
 function answerCell(value: boolean | undefined) {
   if (value === undefined) return "";
   return value ? "Sim" : "Não";

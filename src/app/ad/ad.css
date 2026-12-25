@@ -91,6 +91,13 @@
   color: var(--dark);
 }
 
+/* Saída pelo WhatsApp quando o envio falha */
+
+.ad-page .lead-form__fallback {
+  margin-bottom: 1rem;
+  border-radius: var(--radius-md);
+}
+
 /* Consentimento LGPD: legível, antes do botão */
 
 .ad-page .lead-form__privacy {
