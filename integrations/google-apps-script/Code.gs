@@ -33,11 +33,24 @@ var LEAD_COLUMN = {
   POSSUI_FILIAIS: 5,
   EMITE_NF: 6,
   SUBMISSION_ID: 9,
-  ORIGEM: 20,
-  CONSENTIMENTO: 21,
   ATUALIZADO_EM: 22,
 };
-var LEAD_NEW_HEADERS = ["origem", "consentimento", "atualizado_em"];
+var LEAD_NEW_HEADERS = [
+  "submission_id",
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_content",
+  "utm_term",
+  "gclid",
+  "fbclid",
+  "msclkid",
+  "referrer",
+  "landing_url",
+  "origem",
+  "consentimento",
+  "atualizado_em",
+];
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
@@ -63,6 +76,7 @@ function doPost(e) {
     }
 
     var sh = getLeadSheet_(spreadsheet);
+    ensureLeadColumns_(sh);
 
     if (action === "update") {
       return handleLeadUpdate_(sh, data);
@@ -208,6 +222,17 @@ function getLeadSheet_(spreadsheet) {
   return sheets[0];
 }
 
+/**
+ * A planilha original termina na coluna H. Ler uma coluna que não existe dá
+ * erro, então cria as que faltam até a última usada.
+ */
+function ensureLeadColumns_(sh) {
+  var missing = LEAD_COLUMN.ATUALIZADO_EM - sh.getMaxColumns();
+  if (missing > 0) {
+    sh.insertColumnsAfter(sh.getMaxColumns(), missing);
+  }
+}
+
 function findLeadRow_(sh, submissionId) {
   if (!submissionId || sh.getLastRow() < 1) return null;
 
@@ -228,7 +253,12 @@ function ensureLeadHeaders_(sh) {
   var firstCell = sh.getRange(1, 1).getValue();
   if (typeof firstCell !== "string" || !firstCell) return;
 
-  var range = sh.getRange(1, LEAD_COLUMN.ORIGEM, 1, LEAD_NEW_HEADERS.length);
+  var range = sh.getRange(
+    1,
+    LEAD_COLUMN.SUBMISSION_ID,
+    1,
+    LEAD_NEW_HEADERS.length
+  );
   var current = range.getValues()[0];
   var changed = false;
 

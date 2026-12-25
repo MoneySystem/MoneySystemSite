@@ -18,7 +18,18 @@ type Cell = unknown;
 class FakeSheet {
   rows: Cell[][] = [];
 
-  constructor(private readonly name: string) {}
+  constructor(
+    private readonly name: string,
+    private maxColumns = 26,
+  ) {}
+
+  getMaxColumns() {
+    return this.maxColumns;
+  }
+
+  insertColumnsAfter(_after: number, howMany: number) {
+    this.maxColumns += howMany;
+  }
 
   getName() {
     return this.name;
@@ -39,6 +50,10 @@ class FakeSheet {
   }
 
   getRange(row: number, column: number, numRows = 1, numColumns = 1) {
+    // Como no Google Planilhas: fora da grade dá erro.
+    if (column + numColumns - 1 > this.maxColumns) {
+      throw new Error("The coordinates of the range are outside the sheet.");
+    }
     return {
       getValue: () => this.rows[row - 1]?.[column - 1] ?? "",
       setValue: (value: Cell) => {
@@ -76,8 +91,8 @@ class FakeSheet {
   }
 }
 
-function setup(options: { secret?: string; header?: boolean } = {}) {
-  const leads = new FakeSheet("Leads");
+function setup(options: { secret?: string; header?: boolean; columns?: number } = {}) {
+  const leads = new FakeSheet("Leads", options.columns);
   if (options.header) {
     leads.appendRow(["Data", "Nome", "WhatsApp"]);
   }
@@ -224,6 +239,18 @@ describe("Code.gs", () => {
       "atualizado_em",
     ]);
     expect(leads.rows[1][8]).toBe(submissionId);
+  });
+
+  it("cria as colunas que faltam numa planilha que termina na H", () => {
+    const { post, leads } = setup({ header: true, columns: 8 });
+    expect(post(createBody).ok).toBe(true);
+    expect(
+      post({ action: "update", submission_id: submissionId, emite_nf: "Sim" })
+        .updated,
+    ).toBe(true);
+    expect(leads.getMaxColumns()).toBe(22);
+    expect(leads.rows).toHaveLength(2);
+    expect(leads.rows[0][8]).toBe("submission_id");
   });
 
   it("grava feedback na aba Feedback, sem tocar nos leads", () => {
