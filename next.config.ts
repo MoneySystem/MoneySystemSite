@@ -22,7 +22,9 @@ const securityHeaders = [
     value: [
       "default-src 'self'",
       "base-uri 'self'",
-      "form-action 'self'",
+      // O Pixel da Meta envia eventos grandes por formulário dentro de um iframe.
+      "form-action 'self' https://www.facebook.com",
+      "frame-src 'self' https://www.facebook.com",
       "frame-ancestors 'self'",
       "font-src 'self' data:",
       "style-src 'self' 'unsafe-inline'",
